@@ -704,6 +704,230 @@
     }, 120);
   }
 
+  function chartMotivation(host) {
+    host.innerHTML = "";
+    host.classList.add("anim-chart", "mp-mot-host");
+    var frame = document.createElement("div");
+    frame.className = "chart-frame";
+    host.appendChild(frame);
+
+    function step(html, delay) {
+      var n = document.createElement("div");
+      n.className = "mp-step";
+      n.style.setProperty("--d", delay + "ms");
+      n.innerHTML = html;
+      return n;
+    }
+
+    function layeredNet(counts, colors, cls) {
+      var W = 148, H = 72, padX = 10, padY = 6;
+      var layers = counts.map(function (n, li) {
+        var x = padX + (li / (counts.length - 1)) * (W - padX * 2);
+        var pts = [];
+        for (var i = 0; i < n; i++) {
+          var y = padY + ((i + 0.5) / n) * (H - padY * 2);
+          pts.push({ x: x, y: y, c: colors[li] || "" });
+        }
+        return pts;
+      });
+      var edges = [];
+      for (var L = 0; L < layers.length - 1; L++) {
+        layers[L].forEach(function (a) {
+          layers[L + 1].forEach(function (b) {
+            edges.push(
+              '<line class="e" x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) +
+              '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '"></line>'
+            );
+          });
+        });
+      }
+      var nodes = [];
+      layers.forEach(function (layer) {
+        layer.forEach(function (p) {
+          nodes.push(
+            '<circle class="n ' + p.c + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.8"></circle>'
+          );
+        });
+      });
+      return (
+        '<svg class="mp-net' + (cls ? " " + cls : "") + '" viewBox="0 0 ' + W + " " + H +
+        '" aria-hidden="true">' + edges.join("") + nodes.join("") + "</svg>"
+      );
+    }
+
+    function netSvg(kind) {
+      if (kind === "probe") {
+        // linear decision: features → Wx+b → Yes / No
+        var feats = "";
+        var edges = "";
+        for (var i = 0; i < 6; i++) {
+          var y = 10 + i * 9;
+          feats +=
+            '<rect x="6" y="' + y + '" width="22" height="6" rx="2" fill="#c48978" opacity="' +
+            (0.45 + i * 0.08).toFixed(2) + '"></rect>';
+          edges +=
+            '<line class="e" x1="30" y1="' + (y + 3) + '" x2="52" y2="38"></line>';
+        }
+        return (
+          '<svg class="mp-net is-probe" viewBox="0 0 148 76" aria-hidden="true">' +
+            '<text x="17" y="8" text-anchor="middle" fill="#6b555a" font-size="6.5" font-weight="700" font-family="Noto Sans,sans-serif">h</text>' +
+            feats + edges +
+            '<rect x="46" y="28" width="28" height="20" rx="7" fill="#7b1e2b"></rect>' +
+            '<text x="60" y="41" text-anchor="middle" fill="#fff" font-size="6.2" font-weight="700" font-family="Noto Sans,sans-serif">Wx+b</text>' +
+            '<path d="M74 32 C84 22, 92 18, 102 16" fill="none" stroke="#c45c6a" stroke-width="1.5"></path>' +
+            '<path d="M74 44 C84 54, 92 58, 102 60" fill="none" stroke="#5a8f6a" stroke-width="1.5"></path>' +
+            '<polygon points="100,13 108,16 100,19" fill="#c45c6a"></polygon>' +
+            '<polygon points="100,57 108,60 100,63" fill="#5a8f6a"></polygon>' +
+            '<rect x="110" y="8" width="32" height="16" rx="8" fill="#c45c6a"></rect>' +
+            '<text x="126" y="19" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif">Yes</text>' +
+            '<rect x="110" y="52" width="32" height="16" rx="8" fill="#5a8f6a"></rect>' +
+            '<text x="126" y="63" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif">No</text>' +
+            '<text x="60" y="74" text-anchor="middle" fill="#6b555a" font-size="6.5" font-weight="700" font-family="Noto Sans,sans-serif">decision</text>' +
+          "</svg>"
+        );
+      }
+      // dense MLP / VLM backbone: many nodes, fully connected layer-by-layer
+      return layeredNet([5, 7, 7, 5, 3], ["gold", "soft", "", "soft", ""]);
+    }
+
+    var root = document.createElement("div");
+    root.className = "mp-mot";
+    frame.appendChild(root);
+
+    root.appendChild(step(
+      '<div class="mp-mot-input">' +
+        '<div class="mp-cxr" aria-hidden="true">' +
+          '<img src="static/images/cxr_input.png" alt="">' +
+          '<span class="mp-cxr-scan"></span>' +
+          '<span class="mp-cxr-tag">CXR</span>' +
+        "</div>" +
+        "<div>" +
+          '<p class="mp-mot-q">Are the lungs affected?</p>' +
+          '<div class="mp-mot-opts"><span>A) Yes</span><span>B) No</span></div>' +
+        "</div>" +
+      "</div>",
+      0
+    ));
+
+    var cols = document.createElement("div");
+    cols.className = "mp-mot-cols mp-step";
+    cols.style.setProperty("--d", "120ms");
+    root.appendChild(cols);
+
+    var prev = document.createElement("div");
+    prev.className = "mp-mot-col";
+    prev.innerHTML = '<div class="mp-mot-head">Previous Works</div>';
+    prev.appendChild(step(
+      '<div class="mp-block is-mllm">' +
+        "<h4>Multimodal Large Language Models</h4>" +
+        '<div class="mp-flow">' +
+          '<div class="mp-data" aria-hidden="true">' +
+            '<div class="mp-data-stack">' +
+              '<span></span><span></span><span></span><span></span><span></span>' +
+              '<span></span><span></span><span></span><span></span><span></span>' +
+              '<span></span><span></span><span></span><span></span><span></span>' +
+            "</div>" +
+            '<em>Lots of data</em>' +
+          "</div>" +
+          '<span class="mp-flow-op"><i class="fas fa-plus"></i></span>' +
+          '<div class="mp-flow-net is-train">' +
+            '<span class="mp-badge is-train" title="Trainable"><i class="fas fa-fire"></i></span>' +
+            netSvg("vlm") +
+            "<em>General Model</em>" +
+          "</div>" +
+          '<span class="mp-flow-op is-arrow"><i class="fas fa-arrow-right"></i></span>' +
+          '<div class="mp-flow-net is-frozen">' +
+            '<span class="mp-badge is-frozen" title="Frozen"><i class="fas fa-snowflake"></i></span>' +
+            netSvg("vlm") +
+            "<em>Medical Model</em>" +
+          "</div>" +
+        "</div>" +
+      "</div>",
+      220
+    ));
+    prev.appendChild(step('<div class="mp-arrow"><i class="fas fa-plus"></i></div>', 280));
+    prev.appendChild(step(
+      '<div class="mp-block is-agents">' +
+        "<h4>Multi-Agentic Frameworks</h4>" +
+        '<div class="mp-agents">' +
+          '<span class="mp-agent"><i class="fas fa-robot"></i></span>' +
+          '<span class="mp-link"><i class="fas fa-exchange-alt"></i></span>' +
+          '<span class="mp-agent"><i class="fas fa-robot"></i></span>' +
+          '<span class="mp-link"><i class="fas fa-exchange-alt"></i></span>' +
+          '<span class="mp-agent"><i class="fas fa-robot"></i></span>' +
+        "</div>" +
+      "</div>",
+      340
+    ));
+    prev.appendChild(step('<div class="mp-arrow"><i class="fas fa-arrow-down"></i></div>', 400));
+    prev.appendChild(step(
+      '<div class="mp-out is-bad">' +
+        "<h4>Multiple-Choice VQA Predictions</h4>" +
+        '<div class="mp-choices">' +
+          '<span class="mp-choice is-wrong"><i class="fas fa-times mark"></i> A Yes</span>' +
+          '<span class="mp-choice">B No</span>' +
+        "</div>" +
+        '<p class="mp-verdict">Incorrect prediction</p>' +
+      "</div>",
+      520
+    ));
+
+    var split = document.createElement("div");
+    split.className = "mp-mot-split";
+    split.setAttribute("aria-hidden", "true");
+
+    var ours = document.createElement("div");
+    ours.className = "mp-mot-col is-ours";
+    ours.innerHTML = '<div class="mp-mot-head">Our Work</div>';
+    ours.appendChild(step(
+      '<div class="mp-block">' +
+        '<span class="mp-badge is-frozen" title="Frozen"><i class="fas fa-snowflake"></i></span>' +
+        "<h4>Vision Language Model</h4>" +
+        netSvg("vlm") +
+      "</div>",
+      260
+    ));
+    ours.appendChild(step('<div class="mp-arrow"><i class="fas fa-arrow-down"></i></div>', 320));
+    ours.appendChild(step(
+      '<div class="mp-block is-reps">' +
+        "<h4>Internal Hidden Representations</h4>" +
+        '<div class="mp-layers">' +
+          '<span class="mp-layer"><i class="fas fa-snowflake flake"></i></span>' +
+          '<span class="mp-layer"><i class="fas fa-snowflake flake"></i></span>' +
+          '<span class="mp-layer"><i class="fas fa-snowflake flake"></i></span>' +
+        "</div>" +
+      "</div>",
+      400
+    ));
+    ours.appendChild(step('<div class="mp-arrow"><i class="fas fa-arrow-down"></i></div>', 460));
+    ours.appendChild(step(
+      '<div class="mp-block is-probe">' +
+        '<span class="mp-badge is-train" title="Trainable"><i class="fas fa-fire"></i></span>' +
+        "<h4>Linear Classifier</h4>" +
+        netSvg("probe") +
+      "</div>",
+      540
+    ));
+    ours.appendChild(step('<div class="mp-arrow"><i class="fas fa-arrow-down"></i></div>', 600));
+    ours.appendChild(step(
+      '<div class="mp-out is-good">' +
+        "<h4>Multiple-Choice VQA Predictions</h4>" +
+        '<div class="mp-choices">' +
+          '<span class="mp-choice">A Yes</span>' +
+          '<span class="mp-choice is-right"><i class="fas fa-check mark"></i> B No</span>' +
+        "</div>" +
+        '<p class="mp-verdict">Correct prediction</p>' +
+      "</div>",
+      700
+    ));
+
+    cols.appendChild(prev);
+    cols.appendChild(split);
+    cols.appendChild(ours);
+
+    watch(host, function () { host.classList.add("is-in"); });
+  }
+
   var map = {
     stacked: chartStacked,
     finetune: chartFinetune,
@@ -711,7 +935,8 @@
     order: chartOrder,
     learning: chartLearning,
     delta: chartDelta,
-    ablation: chartAblation
+    ablation: chartAblation,
+    motivation: chartMotivation
   };
 
   function init() {

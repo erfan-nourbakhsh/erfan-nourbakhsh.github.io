@@ -957,6 +957,478 @@
         vertical-align: -0.24em;
       }
       table.paper-table { font-size: 0.72rem; }
+      .mp-mot-cols { grid-template-columns: 1fr; }
+      .mp-mot-split { display: none; }
+    }
+
+    .mp-mot-host .chart-frame { padding: 1rem 0.9rem 1.1rem; overflow: hidden; }
+    .mp-mot { display: grid; gap: 0.95rem; }
+    .mp-mot > .mp-step:first-child {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .mp-mot-input {
+      display: grid;
+      grid-template-columns: 118px auto;
+      gap: 0.85rem;
+      align-items: center;
+      width: max-content;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(123, 30, 43, 0.16);
+      background:
+        radial-gradient(120% 80% at 0% 0%, rgba(123,30,43,0.06), transparent 55%),
+        linear-gradient(165deg, #fff 0%, #f8eef0 100%);
+    }
+    .mp-mot-input > div:last-child {
+      min-width: 0;
+      max-width: 16rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .mp-cxr {
+      position: relative;
+      width: 118px; height: 118px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(26,15,18,0.18);
+      background: #0c0c0e;
+      box-shadow: 0 10px 24px rgba(26,15,18,0.18);
+    }
+    .mp-cxr img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) brightness(1.05);
+      transform: scale(1.02);
+    }
+    .mp-cxr::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        180deg,
+        transparent 0 2px,
+        rgba(255,255,255,0.035) 2px 3px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .mp-cxr-scan {
+      position: absolute; left: -10%; right: -10%; height: 28%;
+      top: -30%;
+      background: linear-gradient(180deg,
+        transparent,
+        rgba(180, 230, 255, 0.08) 30%,
+        rgba(180, 230, 255, 0.35) 50%,
+        rgba(180, 230, 255, 0.08) 70%,
+        transparent);
+      mix-blend-mode: screen;
+      z-index: 2;
+      opacity: 0;
+    }
+    .mp-mot-host.is-in .mp-cxr-scan {
+      opacity: 1;
+      animation: mpScan 2.8s ease-in-out 0.35s infinite;
+    }
+    @keyframes mpScan {
+      0% { top: -30%; }
+      100% { top: 105%; }
+    }
+    .mp-cxr-tag {
+      position: absolute; left: 6px; bottom: 6px; z-index: 3;
+      font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.85);
+      background: rgba(12,12,14,0.55);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 0.12rem 0.4rem;
+      backdrop-filter: blur(4px);
+    }
+    .mp-mot-q {
+      margin: 0 0 0.5rem;
+      font-family: Castoro, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--ink);
+      text-align: center;
+    }
+    .mp-mot-opts {
+      display: flex; gap: 0.45rem; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mp-mot-opts span {
+      display: inline-flex; align-items: center;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700;
+      border: 1px solid rgba(26, 15, 18, 0.12);
+      background: #fff;
+      color: #3d2a2f;
+    }
+    .mp-mot-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: stretch;
+    }
+    .mp-mot-split {
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(123, 30, 43, 0.4) 0 5px,
+        transparent 5px 11px
+      );
+      border-radius: 2px;
+      margin: 0.25rem 0;
+    }
+    .mp-mot-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+    .mp-mot-head {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+      background: var(--teal-deep);
+      border-radius: 11px;
+      padding: 0.5rem 0.65rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 18px rgba(123,30,43,0.18);
+      white-space: nowrap;
+    }
+    .mp-mot-col.is-ours .mp-mot-head {
+      background: linear-gradient(135deg, var(--teal-deep), #5c1520);
+    }
+    .mp-block {
+      position: relative;
+      border-radius: 14px;
+      padding: 0.85rem 0.75rem 0.8rem;
+      border: 1px solid rgba(26, 15, 18, 0.1);
+      background: linear-gradient(165deg, #fffaf5, #fff1e6);
+      text-align: center;
+      overflow: hidden;
+    }
+    .mp-block.is-probe {
+      background: linear-gradient(165deg, #fff, #f6e9eb);
+      border-color: rgba(123, 30, 43, 0.2);
+    }
+    .mp-block.is-reps {
+      background: linear-gradient(165deg, #f7fbfe, #e8f1f8);
+      border: 1.5px dashed rgba(107, 159, 196, 0.6);
+    }
+    .mp-block.is-agents {
+      background: linear-gradient(165deg, #f7fbf7, #e8f3ea);
+    }
+    .mp-block.is-mllm { padding-bottom: 0.9rem; }
+    .mp-block h4 {
+      margin: 0 0 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .mp-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .mp-data {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      min-width: 64px;
+    }
+    .mp-data-stack {
+      display: grid;
+      grid-template-columns: repeat(5, 9px);
+      gap: 3px;
+      padding: 0.4rem;
+      border-radius: 10px;
+      background: rgba(123, 30, 43, 0.06);
+      border: 1px solid rgba(123, 30, 43, 0.12);
+    }
+    .mp-data-stack span {
+      width: 9px; height: 9px;
+      border-radius: 2px;
+      background: #c48978;
+    }
+    .mp-data-stack span:nth-child(3n) { background: #c45c6a; }
+    .mp-data-stack span:nth-child(4n) { background: #7b1e2b; }
+    .mp-data-stack span:nth-child(5n) { background: #a88990; }
+    .mp-mot-host.is-in .mp-data-stack span {
+      animation: mpData 1.4s ease-in-out infinite;
+    }
+    .mp-mot-host.is-in .mp-data-stack span:nth-child(odd) { animation-delay: 0.15s; }
+    .mp-mot-host.is-in .mp-data-stack span:nth-child(3n) { animation-delay: 0.3s; }
+    @keyframes mpData {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    .mp-data em,
+    .mp-flow-net em {
+      font-style: normal;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #6b555a;
+      white-space: nowrap;
+    }
+    .mp-flow-net.is-train em { color: #c45c6a; }
+    .mp-flow-net.is-frozen em { color: #3d7aa8; }
+    .mp-flow-op {
+      display: grid;
+      place-items: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #7b1e2b;
+      font-size: 0.78rem;
+      flex: 0 0 auto;
+    }
+    .mp-flow-op.is-arrow { color: rgba(123, 30, 43, 0.55); }
+    .mp-flow-net {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.4rem 0.15rem 0.1rem;
+    }
+    .mp-flow-net .mp-badge {
+      position: absolute;
+      top: -0.05rem;
+      right: -0.15rem;
+    }
+    .mp-net {
+      width: 148px; height: 72px;
+      margin: 0 auto;
+      display: block;
+    }
+    .mp-flow-net .mp-net {
+      width: 88px;
+      height: 46px;
+    }
+    .mp-net.is-probe { width: 156px; height: 80px; }
+    .mp-net .n { fill: #7b1e2b; }
+    .mp-net .n.soft { fill: #c45c6a; }
+    .mp-net .n.gold { fill: #c48978; }
+    .mp-net .n.out { fill: #5a8f6a; }
+    .mp-net .e { stroke: rgba(123,30,43,0.28); stroke-width: 0.9; }
+    .mp-net .n {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .mp-mot-host.is-in .mp-net .n {
+      animation: mpNode 1.8s ease-in-out infinite;
+    }
+    .mp-mot-host.is-in .mp-net .n:nth-child(3n) { animation-delay: 0.2s; }
+    .mp-mot-host.is-in .mp-net .n:nth-child(3n+1) { animation-delay: 0.4s; }
+    @keyframes mpNode {
+      0%, 100% { opacity: 0.72; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .mp-agents {
+      display: flex; justify-content: center; align-items: center; gap: 0.35rem;
+      min-height: 44px; flex-wrap: wrap;
+    }
+    .mp-agent {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      display: grid; place-items: center;
+      background: #5a8f6a;
+      color: #fff;
+      font-size: 0.82rem;
+      flex: 0 0 auto;
+      box-shadow: 0 6px 14px rgba(90,143,106,0.28);
+    }
+    .mp-mot-host.is-in .mp-agent {
+      animation: mpAgent 2.2s ease-in-out infinite;
+    }
+    .mp-mot-host.is-in .mp-agent:nth-child(2) { animation-delay: 0.25s; }
+    .mp-mot-host.is-in .mp-agent:nth-child(3) { animation-delay: 0.5s; }
+    @keyframes mpAgent {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .mp-link {
+      color: rgba(90,143,106,0.7);
+      font-size: 0.75rem;
+    }
+    .mp-badge {
+      position: absolute;
+      top: 0.4rem; right: 0.45rem;
+      width: 1.7rem; height: 1.7rem;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.82rem;
+      z-index: 2;
+    }
+    .mp-badge.is-frozen {
+      background: radial-gradient(circle at 35% 30%, #fff, #d7ebf8 55%, #9ec4df);
+      color: #3d7aa8;
+      box-shadow: 0 0 0 1px rgba(107,159,196,0.35), 0 6px 14px rgba(107,159,196,0.28);
+    }
+    .mp-badge.is-train {
+      background: radial-gradient(circle at 35% 30%, #ffe6c8, #f0a070 45%, #c45c6a);
+      color: #7b1e2b;
+      box-shadow: 0 0 0 1px rgba(196,92,106,0.35), 0 6px 16px rgba(196,92,106,0.35);
+    }
+    .mp-mot-host.is-in .mp-badge.is-frozen {
+      animation: mpSnow 3s ease-in-out infinite;
+    }
+    .mp-mot-host.is-in .mp-badge.is-train {
+      animation: mpFire 0.9s ease-in-out infinite;
+    }
+    @keyframes mpSnow {
+      0%, 100% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 0 rgba(107,159,196,0)); }
+      50% { transform: rotate(18deg) scale(1.08); filter: drop-shadow(0 0 6px rgba(107,159,196,0.55)); }
+    }
+    @keyframes mpFire {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 2px rgba(196,92,106,0.4)); }
+      50% { transform: translateY(-2px) scale(1.12); filter: drop-shadow(0 0 10px rgba(196,92,106,0.75)); }
+    }
+    .mp-layers {
+      display: flex; justify-content: center; gap: 0.55rem; margin-top: 0.35rem;
+      min-height: 52px; align-items: flex-end;
+    }
+    .mp-layer {
+      width: 18px;
+      border-radius: 6px 6px 4px 4px;
+      background: linear-gradient(180deg, #c5dced, #6b9fc4 60%, #3d7aa8);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 4px 10px rgba(61,122,168,0.2);
+      height: 28px;
+    }
+    .mp-layer:nth-child(2) { height: 38px; }
+    .mp-layer:nth-child(3) { height: 48px; }
+    .mp-layer .flake {
+      position: absolute; top: -0.7rem; left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem; color: #6b9fc4;
+    }
+    .mp-mot-host.is-in .mp-layer {
+      animation: mpLayer 1.6s ease-in-out infinite;
+    }
+    .mp-mot-host.is-in .mp-layer:nth-child(2) { animation-delay: 0.15s; }
+    .mp-mot-host.is-in .mp-layer:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes mpLayer {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+    }
+    .mp-arrow {
+      text-align: center;
+      color: rgba(123, 30, 43, 0.42);
+      font-size: 0.85rem;
+      line-height: 1;
+      margin: -0.05rem 0;
+    }
+    .mp-out {
+      border-radius: 14px;
+      padding: 0.75rem 0.65rem 0.85rem;
+      border: 1px solid rgba(26, 15, 18, 0.1);
+      text-align: center;
+      margin-top: auto;
+    }
+    .mp-out.is-bad { background: linear-gradient(165deg, #fff7f8, #ffe8eb); border-color: rgba(196, 92, 106, 0.35); }
+    .mp-out.is-good { background: linear-gradient(165deg, #f5faf6, #e4f1e7); border-color: rgba(90, 143, 106, 0.35); }
+    .mp-out h4 {
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #5a454a;
+    }
+    .mp-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      width: 100%;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+    .mp-choice {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      justify-content: center;
+      padding: 0.45rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700;
+      border: 1px solid rgba(26, 15, 18, 0.12);
+      background: #fff;
+      color: #5a454a;
+    }
+    .mp-verdict {
+      margin: 0.55rem 0 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mp-out.is-bad .mp-verdict { color: #c45c6a; }
+    .mp-out.is-good .mp-verdict { color: #5a8f6a; }
+    .mp-choice.is-wrong {
+      background: #c45c6a; border-color: #c45c6a; color: #fff;
+      box-shadow: 0 8px 18px rgba(196, 92, 106, 0.28);
+    }
+    .mp-choice.is-right {
+      background: #5a8f6a; border-color: #5a8f6a; color: #fff;
+      box-shadow: 0 8px 18px rgba(90, 143, 106, 0.28);
+    }
+    .mp-mot-host.is-in .mp-choice.is-wrong {
+      animation: mpShake 0.55s ease 1.1s both;
+    }
+    .mp-mot-host.is-in .mp-choice.is-right {
+      animation: mpPop 0.55s cubic-bezier(0.22,1,0.36,1) 1.25s both;
+    }
+    @keyframes mpShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    @keyframes mpPop {
+      0% { transform: scale(0.86); }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .mp-choice .mark { font-size: 0.95rem; }
+    .mp-step {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    .mp-mot-host.is-in .mp-step { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .mp-mot-host.is-in .mp-cxr-scan,
+      .mp-mot-host.is-in .mp-net .n,
+      .mp-mot-host.is-in .mp-agent,
+      .mp-mot-host.is-in .mp-badge.is-frozen,
+      .mp-mot-host.is-in .mp-badge.is-train,
+      .mp-mot-host.is-in .mp-layer,
+      .mp-mot-host.is-in .mp-data-stack span,
+      .mp-mot-host.is-in .mp-choice.is-wrong,
+      .mp-mot-host.is-in .mp-choice.is-right { animation: none !important; opacity: 1; }
+    }
+    @media screen and (max-width: 900px) {
+      .mp-mot-cols { grid-template-columns: 1fr; }
+      .mp-mot-split { display: none; }
+    }
+    @media screen and (max-width: 768px) {
+      .mp-mot-input { grid-template-columns: 96px auto; gap: 0.7rem; padding: 0.75rem 0.85rem; }
+      .mp-cxr { width: 96px; height: 96px; }
+      .mp-mot-q { font-size: 0.95rem; }
+      .mp-net { width: 132px; height: 64px; }
+      .mp-net.is-probe { width: 140px; height: 72px; }
     }
   </style>
 </head>
@@ -1062,15 +1534,12 @@
       <p class="section-kicker">Introduction</p>
       <h2>Motivation</h2>
     </div>
-    <div class="paper-figure is-medium">
-      <div class="frame">
-        <img class="live-fig" src="static/images/motivation.png"
-             alt="Prior methods generate free-text answers; MedProb probes frozen layer representations with a linear classifier.">
-      </div>
+    <div class="paper-figure is-wide">
+      <div class="anim-chart" data-chart="motivation" aria-label="Animated motivation: previous works vs MedProb probing"></div>
       <p class="fig-caption">
         <span class="fig-label">Figure 1.</span>
-        Prior methods (left) give a medical image and question to a VLM or multi-agent system, which then generates a free-text answer.
-        MedProb (right) keeps the VLM frozen, extracts hidden representations from each layer, and predicts the multiple-choice answer with a linear classifier.
+        Prior methods (left) feed image and question to a VLM or multi-agent system and often get the choice wrong.
+        MedProb (right) keeps the VLM frozen, reads hidden representations, and predicts with a linear classifier.
       </p>
     </div>
   </div>
