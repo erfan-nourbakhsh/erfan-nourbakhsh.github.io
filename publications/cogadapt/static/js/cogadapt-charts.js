@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a0f12", muted: "#6b555a", grid: "rgba(123,30,43,0.10)",
-    ours: "#7b1e2b", soft: "#c45c6a", gold: "#c48978", gray: "#a88990",
-    deep: "#5c1520", mid: "#8a4a55"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(13,148,136,0.12)",
+    ours: "#0d9488", soft: "#2dd4bf", gold: "#5eead4", gray: "#94a3b8",
+    dark: "#0f766e", peach: "#ecfdf5", fill: "#ccfbf1", line: "#5eead4"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

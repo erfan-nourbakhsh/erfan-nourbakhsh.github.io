@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a0f12", muted: "#6b555a", grid: "rgba(123,30,43,0.10)",
-    ours: "#7b1e2b", soft: "#c45c6a", gold: "#c48978", gray: "#a88990",
-    dark: "#5c1520", peach: "#fbf0f1", fill: "#f8e8ea", line: "#b86f5e"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(2,132,199,0.12)",
+    ours: "#0284c7", soft: "#38bdf8", gold: "#7dd3fc", gray: "#94a3b8",
+    dark: "#0369a1", peach: "#e0f2fe", fill: "#bae6fd", line: "#7dd3fc"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -201,7 +201,7 @@
       var bg = el("rect", {
         x: 8, y: 4, width: rowW - 8, height: rowH - 10, rx: 14,
         fill: row.ours ? "#fff8f9" : "#fff",
-        stroke: row.ours ? "rgba(123,30,43,0.32)" : "rgba(123,30,43,0.10)",
+        stroke: row.ours ? "rgba(2,132,199,0.32)" : "rgba(2,132,199,0.10)",
         "stroke-width": row.ours ? 1.6 : 1,
         class: "blk-bg", opacity: 0
       });
@@ -296,7 +296,7 @@
           }, [n.t]));
           if (n.sub) {
             ng.appendChild(el("text", {
-              x: cx, y: boxY + 30, "text-anchor": "middle", fill: n.ours ? "#f6e9eb" : C.muted,
+              x: cx, y: boxY + 30, "text-anchor": "middle", fill: n.ours ? "#f0f9ff" : C.muted,
               "font-size": 8.5, "font-weight": 600, "font-family": "Noto Sans,sans-serif"
             }, [n.sub]));
           }
@@ -356,7 +356,7 @@
     /* legend */
     var leg = el("g", { class: "kd-fade", opacity: 0, transform: "translate(360,18)" });
     leg.appendChild(el("rect", { x: 0, y: 0, width: 260, height: 36, rx: 8, fill: "#fff",
-      stroke: "rgba(123,30,43,0.18)" }));
+      stroke: "rgba(2,132,199,0.18)" }));
     leg.appendChild(el("circle", { cx: 28, cy: 18, r: 8, fill: "#d9e8f4" }));
     leg.appendChild(el("text", { x: 28, y: 22, "text-anchor": "middle", "font-size": 11 }, ["❄"]));
     leg.appendChild(el("text", { x: 44, y: 22, fill: C.ink, "font-size": 12, "font-weight": 700,
@@ -424,15 +424,15 @@
     }));
     var defs = ui.svg.querySelector("defs");
     var grad = el("linearGradient", { id: "kdGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
-    grad.appendChild(el("stop", { offset: "0%", "stop-color": "#5c1520" }));
-    grad.appendChild(el("stop", { offset: "100%", "stop-color": "#7b1e2b" }));
+    grad.appendChild(el("stop", { offset: "0%", "stop-color": "#0369a1" }));
+    grad.appendChild(el("stop", { offset: "100%", "stop-color": "#0284c7" }));
     defs.appendChild(grad);
     hub.appendChild(el("text", {
       x: 130, y: 42, "text-anchor": "middle", fill: "#fff", "font-size": 16,
       "font-weight": 700, "font-family": "Castoro, Georgia, serif"
     }, ["Knowledge Transfer"]));
     hub.appendChild(el("text", {
-      x: 130, y: 68, "text-anchor": "middle", fill: "#f6e9eb", "font-size": 11,
+      x: 130, y: 68, "text-anchor": "middle", fill: "#f0f9ff", "font-size": 11,
       "font-weight": 600, "font-family": "Noto Sans,sans-serif"
     }, ["KL α=0.7 · T=4  +  CE β=0.3"]));
     ui.svg.appendChild(hub);
@@ -543,8 +543,8 @@
     var legend = document.createElement("div");
     legend.className = "chart-legend";
     legend.innerHTML =
-      '<span><i style="background:#a88990"></i>Prior / baselines</span>' +
-      '<span><i style="background:#7b1e2b"></i>KD-OCT (ours)</span>';
+      '<span><i style="background:#94a3b8"></i>Prior / baselines</span>' +
+      '<span><i style="background:#0284c7"></i>KD-OCT (ours)</span>';
     ui.wrap.insertBefore(legend, ui.svg);
 
     for (var i = 0; i <= 5; i++) {
@@ -838,8 +838,8 @@
     }, ["OCT scans"]));
     ui.svg.appendChild(stack);
 
-    var trainSet = chip(ui.svg, 200, 95, 150, 40, "Training Set", { fill: "#f6e9eb", stroke: C.ours });
-    var testSet = chip(ui.svg, 200, 175, 150, 40, "Test Set", { fill: "#f6e9eb", stroke: C.ours });
+    var trainSet = chip(ui.svg, 200, 95, 150, 40, "Training Set", { fill: "#f0f9ff", stroke: C.ours });
+    var testSet = chip(ui.svg, 200, 175, 150, 40, "Test Set", { fill: "#f0f9ff", stroke: C.ours });
     arrow(ui.svg, 140, 140, trainSet.x, trainSet.cy);
     arrow(ui.svg, 140, 155, testSet.x, testSet.cy);
 
@@ -891,7 +891,7 @@
     var tx = 180, gap = 14;
     row1.forEach(function (step) {
       var b = chip(ui.svg, tx, 66, step.w, 32, step.t, {
-        fill: step.t === "RandAugment" ? "#efe0e3" : C.fill,
+        fill: step.t === "RandAugment" ? "#bae6fd" : C.fill,
         stroke: step.t === "RandAugment" ? C.ours : C.line, fs: 10
       });
       boxes1.push(b);
@@ -984,7 +984,7 @@
     var tBoxes = [];
     tta.forEach(function (lab, i) {
       var y = 338 + i * 34;
-      tBoxes.push(chip(ui.svg, 160, y, 540, 28, lab, { fs: 11, fill: i === 0 ? "#f6e9eb" : "#fff" }));
+      tBoxes.push(chip(ui.svg, 160, y, 540, 28, lab, { fs: 11, fill: i === 0 ? "#f0f9ff" : "#fff" }));
     });
     var forkX = 130;
     var forkY = (tBoxes[0].cy + tBoxes[tBoxes.length - 1].cy) / 2;
@@ -1044,7 +1044,7 @@
       x: 62, y: 72, "text-anchor": "middle", fill: C.muted, "font-size": 11,
       "font-weight": 700, "font-family": "Noto Sans,sans-serif", class: "sc-fade", opacity: 0
     }, ["384×384"]));
-    var inet = chip(ui.svg, 130, 90, 110, 40, "ImageNet", { fill: "#efe0e3", stroke: C.ours, fs: 12 });
+    var inet = chip(ui.svg, 130, 90, 110, 40, "ImageNet", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
     arrow(ui.svg, tin.r, tin.cy, inet.x, inet.cy);
     ui.svg.appendChild(el("text", {
       x: inet.cx, y: inet.b + 14, "text-anchor": "middle", fill: C.muted, "font-size": 10,
@@ -1105,7 +1105,7 @@
     arrow(ui.svg, stageBoxes[0].cx, stageBoxes[0].b, stageBoxes[2].cx, stageBoxes[2].y);
 
     var pool = chip(ui.svg, 780, 78, 90, 32, "AvgPool", { fs: 12 });
-    var fc = chip(ui.svg, 770, 128, 110, 32, "FC 1536→3", { fs: 11, fill: "#efe0e3", stroke: C.ours });
+    var fc = chip(ui.svg, 770, 128, 110, 32, "FC 1536→3", { fs: 11, fill: "#bae6fd", stroke: C.ours });
     arrowPath(ui.svg,
       "M " + stageBoxes[3].r + " " + stageBoxes[3].cy +
       " L " + (stageBoxes[3].r + 20) + " " + stageBoxes[3].cy +
@@ -1123,9 +1123,9 @@
       arrow(ui.svg, fc.r, fc.cy, c.x, c.cy);
     });
 
-    chip(ui.svg, 40, 390, 120, 36, "Focal Loss", { fill: "#efe0e3", stroke: C.ours, fs: 12 });
-    chip(ui.svg, 180, 390, 80, 36, "SWA", { fill: "#efe0e3", stroke: C.ours, fs: 12 });
-    chip(ui.svg, 280, 390, 160, 36, "Heavy Aug + TTA", { fill: "#efe0e3", stroke: C.ours, fs: 12 });
+    chip(ui.svg, 40, 390, 120, 36, "Focal Loss", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
+    chip(ui.svg, 180, 390, 80, 36, "SWA", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
+    chip(ui.svg, 280, 390, 160, 36, "Heavy Aug + TTA", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
     ui.svg.appendChild(el("text", {
       x: 520, y: 412, fill: C.muted, "font-size": 11, "font-weight": 600,
       "font-family": "Noto Sans,sans-serif", class: "sc-fade", opacity: 0

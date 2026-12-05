@@ -2,12 +2,12 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a0f12", muted: "#6b555a", grid: "rgba(123,30,43,0.10)",
-    ours: "#7b1e2b", soft: "#c45c6a", gold: "#c48978", gray: "#a88990",
-    dark: "#5c1520", blue: "#6b9fc4", green: "#5a8f6a"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(5,150,105,0.12)",
+    ours: "#059669", soft: "#34d399", gold: "#6ee7b7", gray: "#94a3b8",
+    dark: "#047857", peach: "#d1fae5", fill: "#a7f3d0", line: "#34d399"
   };
   var MODELS = ["Qwen2.5-7B", "Llama-3.1-8B", "Mistral-7B", "Llama-3.1-70B", "Qwen2.5-72B"];
-  var MCOL = ["#7b1e2b", "#5a8f6a", "#c48978", "#c45c6a", "#5c1520"];
+  var MCOL = ["#059669", "#5a8f6a", "#6ee7b7", "#34d399", "#047857"];
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, attrs, kids) {
@@ -301,22 +301,22 @@
                 '<path d="M0,1.2 L9,5 L0,8.8 Z" fill="#5a8f6a"/>' +
               "</marker>" +
             "</defs>" +
-            '<g stroke="rgba(123,30,43,0.09)" stroke-dasharray="2 3" stroke-width="1">' +
+            '<g stroke="rgba(5,150,105,0.09)" stroke-dasharray="2 3" stroke-width="1">' +
               '<line x1="36" y1="28" x2="178" y2="28"/>' +
               '<line x1="36" y1="48" x2="178" y2="48"/>' +
               '<line x1="36" y1="68" x2="178" y2="68"/>' +
             "</g>" +
-            '<line x1="36" y1="88" x2="178" y2="88" stroke="#7b1e2b" stroke-opacity="0.35" stroke-width="1.4"/>' +
-            '<line x1="36" y1="18" x2="36" y2="88" stroke="#7b1e2b" stroke-opacity="0.35" stroke-width="1.4"/>' +
-            '<polygon points="36,18 33.2,24 38.8,24" fill="#7b1e2b" fill-opacity="0.45"/>' +
-            '<polygon points="178,88 172,85.2 172,90.8" fill="#7b1e2b" fill-opacity="0.45"/>' +
-            '<text x="14" y="58" text-anchor="middle" fill="#6b555a" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif" transform="rotate(-90 14 58)">Accuracy</text>' +
+            '<line x1="36" y1="88" x2="178" y2="88" stroke="#059669" stroke-opacity="0.35" stroke-width="1.4"/>' +
+            '<line x1="36" y1="18" x2="36" y2="88" stroke="#059669" stroke-opacity="0.35" stroke-width="1.4"/>' +
+            '<polygon points="36,18 33.2,24 38.8,24" fill="#059669" fill-opacity="0.45"/>' +
+            '<polygon points="178,88 172,85.2 172,90.8" fill="#059669" fill-opacity="0.45"/>' +
+            '<text x="14" y="58" text-anchor="middle" fill="#64748b" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif" transform="rotate(-90 14 58)">Accuracy</text>' +
             '<text x="28" y="91" text-anchor="end" fill="#9a7f86" font-size="7" font-family="Noto Sans,sans-serif">0</text>' +
             '<text x="28" y="31" text-anchor="end" fill="#9a7f86" font-size="7" font-family="Noto Sans,sans-serif">high</text>' +
             '<path class="br-gain-fill" d="M44 78 C70 74, 92 60, 116 42 S150 22, 168 20 L168 88 L44 88 Z" fill="url(#brGainGrad)"/>' +
             '<path class="br-gain-path" d="M44 78 C70 74, 92 60, 116 42 S150 22, 168 20" marker-end="url(#brGainArrow)"/>' +
             '<circle class="br-gain-dot" cx="44" cy="78" r="2.6" fill="#5a8f6a"/>' +
-            '<text x="107" y="108" text-anchor="middle" fill="#6b555a" font-size="8.5" font-weight="700" font-family="Noto Sans,sans-serif">RAG setup / scale</text>' +
+            '<text x="107" y="108" text-anchor="middle" fill="#64748b" font-size="8.5" font-weight="700" font-family="Noto Sans,sans-serif">RAG setup / scale</text>' +
             '<text x="107" y="121" text-anchor="middle" fill="#9a7f86" font-size="7.5" font-family="Noto Sans,sans-serif">Claimed gains rise with more retrieval</text>' +
           "</svg>" +
         "</div>" +
@@ -378,17 +378,17 @@
         '<div class="br-card">' +
           '<p class="br-card-h">High Retrieval Effort</p>' +
           '<svg class="br-svg" viewBox="0 0 160 122" role="img" aria-label="High retrieval effort">' +
-            '<g stroke="rgba(123,30,43,0.09)" stroke-dasharray="2 3">' +
+            '<g stroke="rgba(5,150,105,0.09)" stroke-dasharray="2 3">' +
               '<line x1="34" y1="28" x2="142" y2="28"/>' +
               '<line x1="34" y1="48" x2="142" y2="48"/>' +
               '<line x1="34" y1="68" x2="142" y2="68"/>' +
             "</g>" +
-            '<line x1="34" y1="88" x2="142" y2="88" stroke="#7b1e2b" stroke-opacity="0.35" stroke-width="1.3"/>' +
-            '<line x1="34" y1="16" x2="34" y2="88" stroke="#7b1e2b" stroke-opacity="0.35" stroke-width="1.3"/>' +
-            '<polygon points="34,16 31.2,22 36.8,22" fill="#7b1e2b" fill-opacity="0.45"/>' +
-            '<text x="12" y="56" text-anchor="middle" fill="#6b555a" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif" transform="rotate(-90 12 56)">Cost</text>' +
-            '<rect class="br-grow effort" x="68" y="22" width="34" height="66" rx="5" fill="#7b1e2b"/>' +
-            '<text x="88" y="106" text-anchor="middle" fill="#6b555a" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif">Retrieval Effort</text>' +
+            '<line x1="34" y1="88" x2="142" y2="88" stroke="#059669" stroke-opacity="0.35" stroke-width="1.3"/>' +
+            '<line x1="34" y1="16" x2="34" y2="88" stroke="#059669" stroke-opacity="0.35" stroke-width="1.3"/>' +
+            '<polygon points="34,16 31.2,22 36.8,22" fill="#059669" fill-opacity="0.45"/>' +
+            '<text x="12" y="56" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif" transform="rotate(-90 12 56)">Cost</text>' +
+            '<rect class="br-grow effort" x="68" y="22" width="34" height="66" rx="5" fill="#059669"/>' +
+            '<text x="88" y="106" text-anchor="middle" fill="#64748b" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif">Retrieval Effort</text>' +
             '<text x="88" y="117" text-anchor="middle" fill="#9a7f86" font-size="7" font-family="Noto Sans,sans-serif">index + search</text>' +
           "</svg>" +
         "</div>" +
@@ -397,24 +397,24 @@
           '<svg class="br-svg" viewBox="0 0 170 122" role="img" aria-label="Minimal performance boost">' +
             '<defs>' +
               '<marker id="brBoostArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">' +
-                '<path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#7b1e2b"/>' +
+                '<path d="M0,1.5 L8.5,5 L0,8.5 Z" fill="#059669"/>' +
               "</marker>" +
             "</defs>" +
-            '<g stroke="rgba(123,30,43,0.09)" stroke-dasharray="2 3">' +
+            '<g stroke="rgba(5,150,105,0.09)" stroke-dasharray="2 3">' +
               '<line x1="34" y1="28" x2="152" y2="28"/>' +
               '<line x1="34" y1="48" x2="152" y2="48"/>' +
               '<line x1="34" y1="68" x2="152" y2="68"/>' +
             "</g>" +
-            '<line x1="34" y1="88" x2="152" y2="88" stroke="#7b1e2b" stroke-opacity="0.35" stroke-width="1.3"/>' +
-            '<line x1="34" y1="16" x2="34" y2="88" stroke="#7b1e2b" stroke-opacity="0.35" stroke-width="1.3"/>' +
-            '<polygon points="34,16 31.2,22 36.8,22" fill="#7b1e2b" fill-opacity="0.45"/>' +
-            '<text x="12" y="56" text-anchor="middle" fill="#6b555a" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif" transform="rotate(-90 12 56)">Score</text>' +
+            '<line x1="34" y1="88" x2="152" y2="88" stroke="#059669" stroke-opacity="0.35" stroke-width="1.3"/>' +
+            '<line x1="34" y1="16" x2="34" y2="88" stroke="#059669" stroke-opacity="0.35" stroke-width="1.3"/>' +
+            '<polygon points="34,16 31.2,22 36.8,22" fill="#059669" fill-opacity="0.45"/>' +
+            '<text x="12" y="56" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif" transform="rotate(-90 12 56)">Score</text>' +
             '<rect class="br-grow a" x="48" y="44" width="28" height="44" rx="4" fill="#b59aa0"/>' +
-            '<rect class="br-grow b" x="104" y="38" width="28" height="50" rx="4" fill="#7b1e2b"/>' +
-            '<path d="M78 52 H100" stroke="#7b1e2b" stroke-width="1.5" marker-end="url(#brBoostArrow)"/>' +
+            '<rect class="br-grow b" x="104" y="38" width="28" height="50" rx="4" fill="#059669"/>' +
+            '<path d="M78 52 H100" stroke="#059669" stroke-width="1.5" marker-end="url(#brBoostArrow)"/>' +
             '<text class="br-boost-lbl" x="128" y="30" text-anchor="middle" font-size="11" font-family="Noto Sans,sans-serif">+2%</text>' +
-            '<text x="62" y="106" text-anchor="middle" fill="#6b555a" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif">w/o RAG</text>' +
-            '<text x="118" y="106" text-anchor="middle" fill="#6b555a" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif">w RAG</text>' +
+            '<text x="62" y="106" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif">w/o RAG</text>' +
+            '<text x="118" y="106" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="700" font-family="Noto Sans,sans-serif">w RAG</text>' +
             '<text x="93" y="117" text-anchor="middle" fill="#9a7f86" font-size="7" font-family="Noto Sans,sans-serif">Performance Gain</text>' +
           "</svg>" +
         "</div>" +

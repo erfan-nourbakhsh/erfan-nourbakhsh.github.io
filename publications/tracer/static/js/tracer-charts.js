@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a0f12", muted: "#6b555a", grid: "rgba(123,30,43,0.10)",
-    ours: "#7b1e2b", soft: "#c45c6a", gold: "#c48978", gray: "#a88990",
-    blue: "#6b9fc4", green: "#5a8f6a", red: "#c45c6a", dark: "#5c1520"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(217,119,6,0.12)",
+    ours: "#d97706", soft: "#fbbf24", gold: "#fcd34d", gray: "#94a3b8",
+    dark: "#b45309", peach: "#fef3c7", fill: "#fde68a", line: "#fbbf24"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

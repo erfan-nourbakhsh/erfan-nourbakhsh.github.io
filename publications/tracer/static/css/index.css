@@ -1,22 +1,22 @@
 /* Modern CSS Variables for consistent theming */
 :root {
-  --primary-color: #7b1e2b;
-  --primary-hover: #5c1520;
+  --primary-color: #d97706;
+  --primary-hover: #b45309;
   --secondary-color: #64748b;
-  --accent-color: #c45c6a;
+  --accent-color: #fbbf24;
   --text-primary: #1a0f12;
   --text-secondary: #6b555a;
   --text-light: #8a7075;
   --background-primary: #ffffff;
   --background-secondary: #faf5f6;
-  --background-accent: #f6e9eb;
+  --background-accent: #fffbeb;
   --border-color: #e2e8f0;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --gradient-primary: linear-gradient(135deg, #5c1520 0%, #7b1e2b 100%);
-  --gradient-accent: linear-gradient(135deg, #c45c6a 0%, #7b1e2b 100%);
+  --gradient-primary: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  --gradient-accent: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
   --gradient-subtle: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
   --border-radius: 12px;
   --border-radius-lg: 16px;

@@ -3,16 +3,9 @@
   "use strict";
 
   var C = {
-    ink: "#1a0f12",
-    muted: "#6b555a",
-    line: "rgba(123,30,43,0.12)",
-    grid: "rgba(123,30,43,0.10)",
-    prompt: "#a88990",
-    probe: "#7b1e2b",
-    probeSoft: "#c45c6a",
-    accent: "#5c1520",
-    gold: "#c48978",
-    series: ["#7b1e2b", "#c45c6a", "#a86b5a", "#5c1520"]
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(124,58,237,0.12)",
+    ours: "#7c3aed", soft: "#a78bfa", gold: "#c4b5fd", gray: "#94a3b8",
+    dark: "#6d28d9", peach: "#ede9fe", fill: "#ddd6fe", line: "#a78bfa"
   };
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -348,7 +341,7 @@
         prompt: { Random: 72, "Correct First": 71, "Correct Last": 69 }
       }
     ];
-    var colors = { Random: "#7b1e2b", "Correct First": "#c48978", "Correct Last": "#c45c6a" };
+    var colors = { Random: "#7c3aed", "Correct First": "#c4b5fd", "Correct Last": "#a78bfa" };
     var W = 780, H = 360, x0 = 56, x1 = W - 20, y0 = 28, y1 = H - 56;
     var ui = shell(host, W, H);
     var legend = document.createElement("div");
@@ -357,8 +350,8 @@
       Object.keys(colors).map(function (k) {
         return '<span><i style="background:' + colors[k] + '"></i>' + k + "</span>";
       }).join("") +
-      '<span><i style="background:#fff;border:2px solid #7b1e2b;border-radius:50%"></i>Probe ●</span>' +
-      '<span><i style="background:#fff;border:2px solid #7b1e2b;border-radius:2px"></i>Prompt □</span>';
+      '<span><i style="background:#fff;border:2px solid #7c3aed;border-radius:50%"></i>Probe ●</span>' +
+      '<span><i style="background:#fff;border:2px solid #7c3aed;border-radius:2px"></i>Prompt □</span>';
     ui.wrap.insertBefore(legend, ui.svg);
     gridY(ui.svg, x0, x1, y0, y1, 40, 90, 5);
     var gW = (x1 - x0) / models.length;
@@ -763,26 +756,26 @@
         for (var i = 0; i < 6; i++) {
           var y = 10 + i * 9;
           feats +=
-            '<rect x="6" y="' + y + '" width="22" height="6" rx="2" fill="#c48978" opacity="' +
+            '<rect x="6" y="' + y + '" width="22" height="6" rx="2" fill="#c4b5fd" opacity="' +
             (0.45 + i * 0.08).toFixed(2) + '"></rect>';
           edges +=
             '<line class="e" x1="30" y1="' + (y + 3) + '" x2="52" y2="38"></line>';
         }
         return (
           '<svg class="mp-net is-probe" viewBox="0 0 148 76" aria-hidden="true">' +
-            '<text x="17" y="8" text-anchor="middle" fill="#6b555a" font-size="6.5" font-weight="700" font-family="Noto Sans,sans-serif">h</text>' +
+            '<text x="17" y="8" text-anchor="middle" fill="#64748b" font-size="6.5" font-weight="700" font-family="Noto Sans,sans-serif">h</text>' +
             feats + edges +
-            '<rect x="46" y="28" width="28" height="20" rx="7" fill="#7b1e2b"></rect>' +
+            '<rect x="46" y="28" width="28" height="20" rx="7" fill="#7c3aed"></rect>' +
             '<text x="60" y="41" text-anchor="middle" fill="#fff" font-size="6.2" font-weight="700" font-family="Noto Sans,sans-serif">Wx+b</text>' +
-            '<path d="M74 32 C84 22, 92 18, 102 16" fill="none" stroke="#c45c6a" stroke-width="1.5"></path>' +
+            '<path d="M74 32 C84 22, 92 18, 102 16" fill="none" stroke="#a78bfa" stroke-width="1.5"></path>' +
             '<path d="M74 44 C84 54, 92 58, 102 60" fill="none" stroke="#5a8f6a" stroke-width="1.5"></path>' +
-            '<polygon points="100,13 108,16 100,19" fill="#c45c6a"></polygon>' +
+            '<polygon points="100,13 108,16 100,19" fill="#a78bfa"></polygon>' +
             '<polygon points="100,57 108,60 100,63" fill="#5a8f6a"></polygon>' +
-            '<rect x="110" y="8" width="32" height="16" rx="8" fill="#c45c6a"></rect>' +
+            '<rect x="110" y="8" width="32" height="16" rx="8" fill="#a78bfa"></rect>' +
             '<text x="126" y="19" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif">Yes</text>' +
             '<rect x="110" y="52" width="32" height="16" rx="8" fill="#5a8f6a"></rect>' +
             '<text x="126" y="63" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" font-family="Noto Sans,sans-serif">No</text>' +
-            '<text x="60" y="74" text-anchor="middle" fill="#6b555a" font-size="6.5" font-weight="700" font-family="Noto Sans,sans-serif">decision</text>' +
+            '<text x="60" y="74" text-anchor="middle" fill="#64748b" font-size="6.5" font-weight="700" font-family="Noto Sans,sans-serif">decision</text>' +
           "</svg>"
         );
       }

@@ -1,6 +1,6 @@
 # Erfan Nourbakhsh
 
-> Ph.D. student in Computer Science at the University of Texas at San Antonio (UTSA). Graduate Research Assistant. Research in Natural Language Processing (NLP), biomedical / medical NLP, graph neural networks, AI for education, and multimodal AI.
+> Ph.D. student in Computer Science at the University of Texas at San Antonio (UTSA). Graduate Research Assistant. Research in reasoning models, trustworthy AI, LLM evaluation, and machine learning for NLP.
 
 Website: https://erfannourbakhsh.dev/
 Email: erfan.nourbakhsh@utsa.edu
@@ -15,7 +15,7 @@ ResearchGate: https://www.researchgate.net/profile/Seyed-Erfan-Nourbakhsh
 - Full name: Erfan Nourbakhsh (also appears as Seyed Erfan Nourbakhsh on ResearchGate).
 - Affiliation: Department of Computer Science, University of Texas at San Antonio (UTSA), San Antonio, Texas, USA.
 - Role: Ph.D. student and Graduate Research Assistant; previously University Instructor for Object-Oriented Programming (CS 2113).
-- Research areas: NLP, Medical NLP / Biomedical Informatics, Graph Neural Networks, AI for Education, Multimodal AI / Vision-Language Models.
+- Research areas: reasoning models, trustworthy AI, LLM evaluation, machine learning for NLP.
 - Recent venues: EMNLP 2026, AACL-IJCNLP 2026, SIGDIAL 2026, BioNLP 2026 (ACL), GEM 2026 (Outstanding Paper), IEEE SaTC 2026, ICSPIS 2025.
 
 ## Primary pages
