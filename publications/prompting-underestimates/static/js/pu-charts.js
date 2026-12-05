@@ -327,7 +327,145 @@
     observeDraw(host);
   }
 
-  var map = { results: chartResults, layerwise: chartLayerwise, random: chartRandom, box: chartBox };
+  function chartMotivation(host) {
+    host.innerHTML = "";
+    host.classList.add("anim-chart", "pu-mot-host");
+    var frame = document.createElement("div");
+    frame.className = "chart-frame";
+    host.appendChild(frame);
+
+    function step(html, delay) {
+      var n = document.createElement("div");
+      n.className = "pu-step";
+      n.style.setProperty("--d", delay + "ms");
+      n.innerHTML = html;
+      return n;
+    }
+
+    function waveSvg() {
+      // synthetic overlapping class-A / class-B traces
+      function path(amp, phase, color, cls) {
+        var d = "";
+        for (var i = 0; i <= 60; i++) {
+          var x = 8 + (i / 60) * 264;
+          var t = i / 60;
+          var y = 34 - amp * Math.sin((t * 6.2 + phase) * Math.PI) * Math.exp(-Math.pow((t - 0.45) / 0.55, 2));
+          d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+        }
+        return '<path class="pu-wave ' + cls + '" d="' + d + '" fill="none" stroke="' + color +
+          '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>';
+      }
+      return (
+        '<div class="pu-wave-wrap" aria-hidden="true">' +
+          '<svg viewBox="0 0 280 68" role="img">' +
+            '<rect x="0" y="0" width="280" height="68" fill="#fbf8f9"></rect>' +
+            '<g stroke="rgba(123,30,43,0.08)" stroke-width="1">' +
+              '<line x1="8" y1="17" x2="272" y2="17"></line>' +
+              '<line x1="8" y1="34" x2="272" y2="34"></line>' +
+              '<line x1="8" y1="51" x2="272" y2="51"></line>' +
+            "</g>" +
+            path(16, 0.1, "#c45c6a", "a") +
+            path(13, 0.85, "#6b9fc4", "b") +
+            '<text x="140" y="64" text-anchor="middle" fill="#6b555a" font-size="8" font-family="Noto Sans,sans-serif">Time Series Signal</text>' +
+          "</svg>" +
+        "</div>"
+      );
+    }
+
+    var root = document.createElement("div");
+    root.className = "pu-mot";
+    frame.appendChild(root);
+
+    root.appendChild(step(
+      '<div class="pu-mot-task">' +
+        "<p>Classify this Time Series as <b>A</b> or <b>B</b></p>" +
+        "<code>Time Series 1: 0.12, 0.15, 0.14, 0.18, …</code>" +
+        waveSvg() +
+      "</div>",
+      0
+    ));
+
+    var cols = document.createElement("div");
+    cols.className = "pu-mot-cols pu-step";
+    cols.style.setProperty("--d", "140ms");
+    root.appendChild(cols);
+
+    var left = document.createElement("div");
+    left.className = "pu-mot-col";
+    left.innerHTML = '<div class="pu-mot-head">Prompting</div>';
+    left.appendChild(step('<div class="pu-arrow"><i class="fas fa-arrow-down"></i></div>', 220));
+    left.appendChild(step(
+      '<div class="pu-llm">' +
+        "<strong>LLM</strong>" +
+        '<span class="pu-chip">Prompting Interface</span>' +
+      "</div>",
+      300
+    ));
+    left.appendChild(step('<div class="pu-arrow"><i class="fas fa-arrow-down"></i></div>', 380));
+    left.appendChild(step(
+      '<div class="pu-out is-bad">' +
+        '<div class="pu-choice is-bad"><span class="pu-mark"><i class="fas fa-times"></i></span>It is B</div>' +
+        '<p class="pu-quality">Low Quality Results</p>' +
+      "</div>",
+      480
+    ));
+
+    var split = document.createElement("div");
+    split.className = "pu-mot-split";
+    split.setAttribute("aria-hidden", "true");
+
+    var right = document.createElement("div");
+    right.className = "pu-mot-col is-probe";
+    right.innerHTML = '<div class="pu-mot-head">Linear Probing</div>';
+    right.appendChild(step('<div class="pu-arrow"><i class="fas fa-arrow-down"></i></div>', 240));
+    right.appendChild(step(
+      '<div class="pu-llm">' +
+        "<strong>LLM</strong>" +
+        '<div class="pu-reps">' +
+          '<span class="pu-h">h₁</span>' +
+          '<span class="pu-h">h₂</span>' +
+          '<span class="pu-h">h₃</span>' +
+        "</div>" +
+        '<span class="pu-chip">Linear Probe</span>' +
+      "</div>",
+      320
+    ));
+    right.appendChild(step('<div class="pu-arrow"><i class="fas fa-arrow-down"></i></div>', 400));
+    right.appendChild(step(
+      '<div class="pu-out is-good">' +
+        '<div class="pu-choice is-good"><span class="pu-mark"><i class="fas fa-check"></i></span>It is A</div>' +
+        '<p class="pu-quality">High Quality Results</p>' +
+      "</div>",
+      520
+    ));
+
+    cols.appendChild(left);
+    cols.appendChild(split);
+    cols.appendChild(right);
+
+    root.appendChild(step('<p class="pu-same">Same LLM</p>', 580));
+
+    function reveal() {
+      host.classList.add("is-in");
+      var fig = host.closest(".paper-figure");
+      if (fig) fig.classList.add("is-in");
+    }
+    watch(host, reveal);
+    function check() {
+      var r = host.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95 && r.bottom > 20) reveal();
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    [50, 300, 800, 1600].forEach(function (ms) { setTimeout(check, ms); });
+  }
+
+  var map = {
+    results: chartResults,
+    layerwise: chartLayerwise,
+    random: chartRandom,
+    box: chartBox,
+    motivation: chartMotivation
+  };
   function init() {
     document.querySelectorAll("[data-chart]").forEach(function (node) {
       var fn = map[node.getAttribute("data-chart")];

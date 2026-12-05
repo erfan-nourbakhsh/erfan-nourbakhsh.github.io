@@ -793,6 +793,229 @@
     @media (prefers-reduced-motion: reduce) {
       .fact, .paper-figure, .reveal { transition: none !important; }
       .fact { opacity: 1; transform: none; }
+      .pu-mot-host.is-in .pu-wave,
+      .pu-mot-host.is-in .pu-h,
+      .pu-mot-host.is-in .pu-choice.is-bad,
+      .pu-mot-host.is-in .pu-choice.is-good { animation: none !important; }
+    }
+
+    /* keep motivation figure readable even if scroll IO is late */
+    #motivation .paper-figure {
+      opacity: 1;
+      transform: none;
+    }
+    .pu-mot-host .chart-frame { padding: 1rem 0.9rem 1.1rem; }
+    .pu-mot { display: grid; gap: 0.85rem; }
+    .pu-mot-task {
+      text-align: center;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 0.75rem 0.95rem;
+      border-radius: 14px;
+      border: 1px solid rgba(123,30,43,0.14);
+      background: linear-gradient(165deg, #fff, #f8eef0);
+    }
+    .pu-mot-task p {
+      margin: 0 0 0.35rem;
+      font-family: Castoro, Georgia, serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .pu-mot-task code {
+      display: block;
+      font-size: 0.72rem;
+      color: #6b555a;
+      margin-bottom: 0.45rem;
+      word-break: break-all;
+    }
+    .pu-wave-wrap {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid rgba(26,15,18,0.08);
+      overflow: hidden;
+    }
+    .pu-wave-wrap svg { display: block; width: 100%; height: auto; }
+    .pu-mot-host.is-in .pu-wave {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: puDraw 1.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .pu-mot-host.is-in .pu-wave.b { animation-delay: 0.15s; }
+    @keyframes puDraw { to { stroke-dashoffset: 0; } }
+    .pu-mot-cols {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 1px minmax(0,1fr);
+      gap: 0.85rem;
+      align-items: stretch;
+    }
+    .pu-mot-split {
+      background: repeating-linear-gradient(180deg, rgba(123,30,43,0.35) 0 5px, transparent 5px 11px);
+      border-radius: 2px;
+    }
+    .pu-mot-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .pu-mot-head {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      background: var(--teal-deep);
+      border-radius: 10px;
+      padding: 0.45rem 0.55rem;
+      box-shadow: 0 8px 16px rgba(123,30,43,0.16);
+    }
+    .pu-mot-col.is-probe .pu-mot-head {
+      background: linear-gradient(135deg, var(--teal-deep), #5c1520);
+    }
+    .pu-same {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6b555a;
+      margin: 0.15rem 0;
+    }
+    .pu-llm {
+      border-radius: 12px;
+      border: 1px solid rgba(26,15,18,0.12);
+      background: #f4f0f1;
+      padding: 0.7rem 0.65rem 0.75rem;
+      text-align: center;
+    }
+    .pu-llm > strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+    .pu-chip {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #d9ecf8;
+      color: #3d6f8f;
+      border: 1px solid rgba(107,159,196,0.35);
+    }
+    .pu-reps {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .pu-h {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 8px;
+      border: 1.5px solid #c48978;
+      background: #fff7f0;
+      color: #7b1e2b;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(196,137,120,0.2);
+    }
+    .pu-mot-host.is-in .pu-h {
+      animation: puH 1.5s ease-in-out infinite;
+    }
+    .pu-mot-host.is-in .pu-h:nth-child(2) { animation-delay: 0.15s; }
+    .pu-mot-host.is-in .pu-h:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes puH {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .pu-arrow {
+      text-align: center;
+      color: rgba(123,30,43,0.4);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .pu-out {
+      margin-top: auto;
+      border-radius: 12px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+      border: 1px solid rgba(26,15,18,0.1);
+    }
+    .pu-out.is-bad { background: linear-gradient(165deg, #fff7f8, #ffe8eb); border-color: rgba(196,92,106,0.35); }
+    .pu-out.is-good { background: linear-gradient(165deg, #f5faf6, #e4f1e7); border-color: rgba(90,143,106,0.35); }
+    .pu-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: Castoro, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+    .pu-choice.is-bad { color: #c45c6a; }
+    .pu-choice.is-good { color: #5a8f6a; }
+    .pu-mot-host.is-in .pu-choice.is-bad { animation: puShake 0.5s ease 0.9s both; }
+    .pu-mot-host.is-in .pu-choice.is-good { animation: puPop 0.55s cubic-bezier(0.22,1,0.36,1) 1s both; }
+    @keyframes puShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    @keyframes puPop {
+      0% { transform: scale(0.88); }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .pu-mark {
+      width: 1.35rem; height: 1.35rem;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      color: #fff;
+      font-size: 0.72rem;
+    }
+    .pu-choice.is-bad .pu-mark { background: #c45c6a; }
+    .pu-choice.is-good .pu-mark { background: #5a8f6a; }
+    .pu-quality {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6b555a;
+    }
+    .pu-step {
+      opacity: 1;
+      transform: none;
+    }
+    .pu-mot-host:not(.is-in) .pu-step {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    .pu-mot-host.is-in .pu-step,
+    #motivation .paper-figure .pu-mot-host .pu-step,
+    .paper-figure.is-in .pu-mot-host .pu-step { opacity: 1; transform: none; }
+    .paper-figure.is-in .pu-mot-host .pu-wave {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: puDraw 1.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .paper-figure.is-in .pu-mot-host .pu-wave.b { animation-delay: 0.15s; }
+    .paper-figure.is-in .pu-mot-host .pu-h { animation: puH 1.5s ease-in-out infinite; }
+    .paper-figure.is-in .pu-mot-host .pu-h:nth-child(2) { animation-delay: 0.15s; }
+    .paper-figure.is-in .pu-mot-host .pu-h:nth-child(3) { animation-delay: 0.3s; }
+    .paper-figure.is-in .pu-mot-host .pu-choice.is-bad { animation: puShake 0.5s ease 0.9s both; }
+    .paper-figure.is-in .pu-mot-host .pu-choice.is-good { animation: puPop 0.55s cubic-bezier(0.22,1,0.36,1) 1s both; }
+    @media screen and (max-width: 900px) {
+      .pu-mot-cols { grid-template-columns: 1fr; }
+      .pu-mot-split { display: none; }
     }
 
   </style>
@@ -891,10 +1114,8 @@
         Prompt pipelines look weak on time-series classification. Same model internals, read with a linear probe, tell a different story.
       </p>
     </div>
-    <div class="paper-figure is-medium">
-      <div class="frame">
-        <img class="live-fig" src="static/images/motivation.png" alt="Main idea: prompting underestimates what probes recover from LLM representations.">
-      </div>
+    <div class="paper-figure is-wide">
+      <div class="anim-chart" data-chart="motivation" aria-label="Animated motivation: prompting vs linear probing on the same LLM"></div>
       <p class="fig-caption">
         <span class="fig-label">Figure 1.</span>
         Main idea: prompt-based generation underestimates representational capacity revealed by linear probing.
@@ -1077,10 +1298,22 @@
     entries.forEach(e => {
       if (e.isIntersecting) e.target.classList.add('is-in');
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
 
   figures.forEach(el => io.observe(el));
   reveals.forEach(el => io.observe(el));
+  // catch figures already in view after layout / chart mount
+  function revealVisible() {
+    figures.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 40) el.classList.add('is-in');
+    });
+  }
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('resize', revealVisible);
+  setTimeout(revealVisible, 50);
+  setTimeout(revealVisible, 400);
+  setTimeout(revealVisible, 1000);
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function easeOutCubic(tt) { return 1 - Math.pow(1 - tt, 3); }
