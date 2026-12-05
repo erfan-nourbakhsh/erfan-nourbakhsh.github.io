@@ -13,36 +13,36 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erfan Nourbakhsh | Awards</title>
-<meta name="description" content="Awards and honors for Erfan Nourbakhsh, including Draper Fan Favorite Award, GSAW Outstanding Research Award, NSF AI Spring School, and MATRIX AI Scholar.">
-<meta name="keywords" content="Erfan Nourbakhsh, Awards, Honors, UTSA, Draper, GSAW, MATRIX AI Scholar">
+<title>Erfan Nourbakhsh | Awards & Certifications</title>
+<meta name="description" content="Awards, honors, licenses, and certifications for Erfan Nourbakhsh, including Draper Fan Favorite, GSAW Outstanding Research, CIRTL, ACUE, NVIDIA, and Google AI.">
+<meta name="keywords" content="Erfan Nourbakhsh, Awards, Certifications, Honors, UTSA, Draper, GSAW, CIRTL, ACUE, NVIDIA">
 <meta name="author" content="Erfan Nourbakhsh">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://erfannourbakhsh.dev/awards">
 <link rel="alternate" type="text/plain" title="LLM-readable site summary" href="https://erfannourbakhsh.dev/llms.txt">
 <link rel="icon" type="image/png" href="../assets/images/logo.png">
 <link rel="apple-touch-icon" href="../assets/images/logo.png">
-<meta property="og:title" content="Erfan Nourbakhsh | Awards">
-<meta property="og:description" content="Awards and honors received by Erfan Nourbakhsh at UTSA and beyond.">
+<meta property="og:title" content="Erfan Nourbakhsh | Awards & Certifications">
+<meta property="og:description" content="Awards, honors, and certifications received by Erfan Nourbakhsh at UTSA and beyond.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://erfannourbakhsh.dev/awards">
 <meta property="og:image" content="https://erfannourbakhsh.dev/assets/images/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Erfan Nourbakhsh | Awards">
+<meta property="og:image:alt" content="Erfan Nourbakhsh | Awards & Certifications">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Erfan Nourbakhsh">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Erfan Nourbakhsh | Awards">
-<meta name="twitter:description" content="Awards and honors received by Erfan Nourbakhsh at UTSA and beyond.">
+<meta name="twitter:title" content="Erfan Nourbakhsh | Awards & Certifications">
+<meta name="twitter:description" content="Awards, honors, and certifications received by Erfan Nourbakhsh at UTSA and beyond.">
 <meta name="twitter:image" content="https://erfannourbakhsh.dev/assets/images/og-default.png">
 <meta name="theme-color" content="#7b1e2b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Erfan Nourbakhsh | Awards",
-  "description": "Awards and honors for Erfan Nourbakhsh, including Draper Fan Favorite Award, GSAW Outstanding Research Award, NSF AI Spring School, and MATRIX AI Scholar.",
+  "name": "Erfan Nourbakhsh | Awards & Certifications",
+  "description": "Awards, honors, licenses, and certifications for Erfan Nourbakhsh, including Draper Fan Favorite, GSAW Outstanding Research, CIRTL, ACUE, NVIDIA, and Google AI.",
   "url": "https://erfannourbakhsh.dev/awards",
   "isPartOf": {
     "@id": "https://erfannourbakhsh.dev/#website"
@@ -180,6 +180,75 @@ body {
     margin-top: 6px;
 }
 
+
+
+
+.ach-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 22px;
+}
+.ach-filter {
+    appearance: none;
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.ach-filter:hover { background: var(--primary-light); }
+.ach-filter.is-active {
+    background: var(--primary);
+    color: #fff;
+}
+.ach-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+.ach-badge.award { background: #e8f0fe; color: #1a56a8; }
+.ach-badge.program { background: #e6f4ea; color: #137333; }
+.ach-badge.certificate { background: #fef3e2; color: #a15c00; }
+.pub-card.is-hidden { display: none; }
+.pub-category.is-hidden { display: none; }
+.ach-empty {
+    display: none;
+    color: #666;
+    font-size: 14px;
+    padding: 12px 0 20px;
+}
+.ach-empty.is-shown { display: block; }
+
+.cred-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    background: var(--primary-light);
+    padding: 2px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    transition: all 0.2s ease;
+}
+
+.cred-link:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
 .pub-category {
     font-size: 18px;
     color: var(--primary);
@@ -260,9 +329,8 @@ body {
                     <li><a href="/publications"><span class="nav-num">02</span> Publications</a></li>
                     <li><a href="/teaching"><span class="nav-num">03</span> Teaching</a></li>
                     <li><a href="/awards" class="active"><span class="nav-num">04</span> Awards</a></li>
-                    <li><a href="/grants"><span class="nav-num">05</span> Certifications</a></li>
-                    <li><a href="/projects"><span class="nav-num">06</span> Projects</a></li>
-                    <li><a href="/services"><span class="nav-num">07</span> Skills</a></li>
+                    <li><a href="/projects"><span class="nav-num">05</span> Projects</a></li>
+                    <li><a href="/services"><span class="nav-num">06</span> Skills</a></li>
                 </ul>
             </aside>
         </div>
@@ -300,125 +368,550 @@ body {
 
     
     <div id="awards" class="section">
-        <h2>Awards &amp; Honors</h2>
-
-        
-        <h3 class="pub-category">Competitive Events &amp; Programs</h3>
-
-        <div class="pub-card">
+        <h2>Awards &amp; Certifications</h2>
+        <div class="ach-filters" role="tablist" aria-label="Filter achievements">
+            <button type="button" class="ach-filter is-active" data-filter="all">All</button>
+            <button type="button" class="ach-filter" data-filter="award">Awards</button>
+            <button type="button" class="ach-filter" data-filter="program">Programs</button>
+            <button type="button" class="ach-filter" data-filter="certificate">Certificates</button>
+        </div>
+        <p class="ach-empty" id="ach-empty">No items in this filter.</p>
+        <h3 class="pub-category" data-year-group="2026">2026</h3>
+        <div class="pub-card" data-type="certificate" data-year="2026">
             <div class="pub-content">
-                <div class="pub-title"><a href="https://learn.nvidia.com/certificates?id=m5jjLqGRRQi-nWssClgmrw" target="_blank">NVIDIA Certificate of Competency — Building Agentic AI Applications with Large Language Models</a></div>
-                <div class="pub-authors">NVIDIA &amp; College of AI, Cyber and Computing, University of Texas at San Antonio (September 2026)</div>
-                <div class="bio">
-                    Completed the NVIDIA workshop on Building Agentic AI Applications with Large Language Models
-                    at UTSA, covering agentic AI, LLMs, and systems that reason, plan, and use tools for complex tasks.
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Building Agentic AI Applications with Large Language Models</div>
+                <div class="pub-authors">
+                    NVIDIA &mdash; Sep 2026
+                    <a class="cred-link" href="https://learn.nvidia.com/certificates?id=m5jjLqGRRQi-nWssClgmrw" target="_blank">View Credential ↗</a>
                 </div>
             </div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card" data-type="certificate" data-year="2026">
             <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Certification for Associate</div>
+                <div class="pub-authors">
+                    Center for the Integration of Research, Teaching, and Learning (CIRTL @ UTSA) &mdash; Jun 2026
+                    <a class="cred-link" href="../assets/documents/cirtl-associate.pdf" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="award" data-year="2026">
+            <div class="pub-content">
+                <span class="ach-badge award">Award</span>
                 <div class="pub-title"><a href="https://caicc.utsa.edu/draper/" target="_blank">Fan Favorite Award — Draper Data Science Business Plan Competition</a></div>
-                <div class="pub-authors">College of AI, Cyber and Computing, University of Texas at San Antonio (April 2026)</div>
+                <div class="pub-authors">
+                    College of AI, Cyber and Computing, University of Texas at San Antonio — Apr 2026
+                </div>
                 <div class="bio">
-                    Won the Fan Favorite Award at the Draper Data Science Business Plan Competition,
-                    receiving a $10,000 prize.
+                    Won the Fan Favorite Award at the Draper Data Science Business Plan Competition, receiving a $10,000 prize.
                 </div>
             </div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card" data-type="award" data-year="2026">
             <div class="pub-content">
-                <div class="pub-title"><a href="https://caicc.utsa.edu/news/2026/04/graduate-awards.html" target="_blank">Outstanding and Innovative Research Award</a></div>
-                <div class="pub-authors">Graduate School, University of Texas at San Antonio (April 2026)</div>
-                <div class="bio">
-                    Received the Outstanding and Innovative Research Award for my research poster during
-                    Graduate Student Appreciation Week (GSAW 2026).
-                </div>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-content">
-                <div class="pub-title"><a href="https://ai.utsa.edu/ai-spring-school-2026/" target="_blank">NSF AI Spring School 2026</a></div>
-                <div class="pub-authors">MATRIX AI (February 2026)</div>
-                <div class="bio">
-                    Chosen for the NSF AI Spring School 2026, an intensive gathering designed for
-                    emerging AI researchers and offering seminars, practical workshops, and mentorship
-                    from distinguished academic and industry leaders.
-                </div>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-content">
-                <div class="pub-title"><a href="https://ai.utsa.edu/ai-spring-school-2025/" target="_blank">NSF AI Spring School 2025</a></div>
-                <div class="pub-authors">MATRIX AI (May 2025)</div>
-                <div class="bio">
-                    Invited to the NSF AI Spring School 2025, a selective program for early-career AI
-                    researchers that brings together talks and hands-on sessions led by leading scholars
-                    and industry professionals.
-                </div>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-content">
-                <div class="pub-title"><a href="https://comscicon.org/chapter-workshops/comscicon-houston-2025/" target="_blank">Acceptance to ComSciCon Houston 2025</a></div>
-                <div class="pub-authors">ComSciCon (April 2025)</div>
-                <div class="bio">
-                    Selected to participate in ComSciCon Houston 2025, a competitive workshop for graduate
-                    students focused on science communication skills.
-                </div>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-content">
-                <div class="pub-title"><a href="https://en.sharif.ir/en/w/wss-winter-seminar-series" target="_blank">9th Winter Seminar Series (WSS)</a></div>
-                <div class="pub-authors">Sharif University of Technology (February 2024)</div>
-                <div class="bio">
-                    Participated in the 9th Winter Seminar Series at Sharif University of Technology — a
-                    two-day event where speakers present research, share findings, and teach related topics
-                    across diverse perspectives and areas of knowledge.
-                </div>
-            </div>
-        </div>
-
-        
-        <h3 class="pub-category">Academic Recognition</h3>
-
-        <div class="pub-card">
-            <div class="pub-content">
+                <span class="ach-badge award">Award</span>
                 <div class="pub-title">MATRIX AI Scholar: Neuro-Inspired AI for the Edge</div>
-                <div class="pub-authors">The University of Texas at San Antonio (April 2026)</div>
+                <div class="pub-authors">
+                    The University of Texas at San Antonio — Apr 2026 <a class="cred-link" href="https://www.credly.com/badges/2b9c5bc2-60df-4d40-84ed-d39a27d21acb/public_url" target="_blank">View Credential ↗</a>
+                </div>
                 <div class="bio">
-                    Selected as a MATRIX AI Scholar for the Neuro-Inspired AI for the Edge program at UTSA,
-                    recognizing excellence in AI research at the intersection of neuroscience-inspired computing
-                    and edge intelligence.
+                    Selected as a MATRIX AI Scholar for the Neuro-Inspired AI for the Edge program at UTSA.
                 </div>
             </div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card" data-type="award" data-year="2026">
             <div class="pub-content">
+                <span class="ach-badge award">Award</span>
+                <div class="pub-title"><a href="https://caicc.utsa.edu/news/2026/04/graduate-awards.html" target="_blank">Outstanding and Innovative Research Award</a></div>
+                <div class="pub-authors">
+                    Graduate School, University of Texas at San Antonio — Apr 2026
+                </div>
+                <div class="bio">
+                    Received the Outstanding and Innovative Research Award for my research poster during Graduate Student Appreciation Week (GSAW 2026).
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="program" data-year="2026">
+            <div class="pub-content">
+                <span class="ach-badge program">Program</span>
+                <div class="pub-title"><a href="https://ai.utsa.edu/ai-spring-school-2026/" target="_blank">NSF AI Spring School 2026</a></div>
+                <div class="pub-authors">
+                    MATRIX AI — Feb 2026
+                </div>
+                <div class="bio">
+                    Chosen for the NSF AI Spring School 2026 for emerging AI researchers.
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2026">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Roadrunner Teaching Assistant Academy</div>
+                <div class="pub-authors">
+                    The University of Texas at San Antonio &mdash; Feb 2026
+                    <a class="cred-link" href="https://www.credly.com/badges/d597457d-42dd-4175-b239-8b84d0b3056f/public_url" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="pub-category" data-year-group="2025">2025</h3>
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Facilitating Engaging Class Discussions</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Dec 2025
+                    <a class="cred-link" href="https://badges.parchment.com/public/assertions/o3w26TmeR-mNXAJFW4dZog" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Promoting Active Learning</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Dec 2025
+                    <a class="cred-link" href="https://badges.parchment.com/public/assertions/AEYeZNBKSRCEmEYNQzAXMw" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Planning Effective Class Discussions</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Nov 2025
+                    <a class="cred-link" href="https://badges.parchment.com/public/assertions/elJUmIBzQcKxW2j1kG0aiw" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Using Groups to Ensure Active Learning</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Nov 2025
+                    <a class="cred-link" href="https://badges.parchment.com/public/assertions/ul95dattT66LL-ZMRsZ8rg" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Using the Active Learning Cycle</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Nov 2025
+                    <a class="cred-link" href="https://badges.parchment.com/public/assertions/eapq8vjQSJi7Bg4uPTR1wA" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Developing Effective Class Sessions and Lectures</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Oct 2025
+                    <a class="cred-link" href="https://badgr.com/public/assertions/lEm4a0QuS0ObKJjbB-85kQ" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Teaching Powerful Note-Taking Skills</div>
+                <div class="pub-authors">
+                    Association of College and University Educators (ACUE) &mdash; Oct 2025
+                    <a class="cred-link" href="https://badges.parchment.com/public/assertions/C-j5OkDgTWuobUZUGThEuA" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Google AI Essentials</div>
+                <div class="pub-authors">
+                    Google &mdash; Aug 2025
+                    <a class="cred-link" href="https://coursera.org/share/4246159b9361749dd69d55320815d871" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Roadrunner Teaching Assistantship Academy 2025 – Right Foot Badge</div>
+                <div class="pub-authors">
+                    UTSA Academic Innovation &mdash; Aug 2025
+                    <a class="cred-link" href="https://badgr.com/public/assertions/LnRWYxPUQJygVD3KSYvIEQ" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Fine-tuning Language Models</div>
+                <div class="pub-authors">
+                    Hugging Face &mdash; Jul 2025
+                    <a class="cred-link" href="https://cdn-uploads.huggingface.co/production/uploads/noauth/B95oe7F2OIF3H7wP6w-0p.webp" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Fundamentals of LLMs</div>
+                <div class="pub-authors">
+                    Hugging Face &mdash; Jul 2025
+                    <a class="cred-link" href="https://cdn-uploads.huggingface.co/production/uploads/noauth/mGgg_J7pGKA3bXkUuHrha.webp" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">GitHub Copilot Challenge</div>
+                <div class="pub-authors">
+                    Microsoft &mdash; Jul 2025
+                    <a class="cred-link" href="https://www.credly.com/badges/f7559ef6-f993-44ce-91e2-0b01eaf3038c/public_url" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Teaching Philosophy Workshop (CIRTL@UTSA)</div>
+                <div class="pub-authors">
+                    The University of Texas at San Antonio &mdash; Jun 2025
+                    <a class="cred-link" href="https://drive.google.com/file/d/1OdN-slW3fjMKP2cfsVQNn376j9CaAxyj/view?usp=sharing" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="program" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge program">Program</span>
+                <div class="pub-title"><a href="https://ai.utsa.edu/ai-spring-school-2025/" target="_blank">NSF AI Spring School 2025</a></div>
+                <div class="pub-authors">
+                    MATRIX AI — May 2025
+                </div>
+                <div class="bio">
+                    Invited to the NSF AI Spring School 2025 for early-career AI researchers.
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">AI Agents Fundamentals</div>
+                <div class="pub-authors">
+                    Hugging Face &mdash; May 2025
+                    <a class="cred-link" href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/Erfan-Nourbakhsh/2025-05-21.png" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="program" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge program">Program</span>
+                <div class="pub-title"><a href="https://comscicon.org/chapter-workshops/comscicon-houston-2025/" target="_blank">Acceptance to ComSciCon Houston 2025</a></div>
+                <div class="pub-authors">
+                    ComSciCon — Apr 2025
+                </div>
+                <div class="bio">
+                    Selected for ComSciCon Houston 2025, a competitive science-communication workshop.
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Phishing Foundations</div>
+                <div class="pub-authors">
+                    The University of Texas at San Antonio &mdash; Mar 2025
+                    <a class="cred-link" href="https://drive.google.com/file/d/1JqTJYCqApV8FsaAFLLS8xZoi5qmSl_XA/view?usp=sharing" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2025">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Maximising the Impact of Your Paper</div>
+                <div class="pub-authors">
+                    Springer Nature &mdash; Feb 2025
+                    <a class="cred-link" href="https://drive.google.com/file/d/1egWiaDn37oD4mZ02rIns2IhMIDK2EZjl/view?usp=sharing" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="pub-category" data-year-group="2024">2024</h3>
+        <div class="pub-card" data-type="program" data-year="2024">
+            <div class="pub-content">
+                <span class="ach-badge program">Program</span>
+                <div class="pub-title"><a href="https://en.sharif.ir/en/w/wss-winter-seminar-series" target="_blank">9th Winter Seminar Series (WSS)</a></div>
+                <div class="pub-authors">
+                    Sharif University of Technology — Feb 2024 <a class="cred-link" href="https://drive.google.com/file/d/1egWiaDn37oD4mZ02rIns2IhMIDK2EZjl/view?usp=sharing" target="_blank">View Credential ↗</a>
+                </div>
+                <div class="bio">
+                    Participated in the 9th Winter Seminar Series at Sharif University of Technology.
+                </div>
+            </div>
+        </div>
+
+        <h3 class="pub-category" data-year-group="2023">2023</h3>
+        <div class="pub-card" data-type="award" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge award">Award</span>
                 <div class="pub-title">Honorary Admission as Exceptional Talent — Graduate Program in AI</div>
-                <div class="pub-authors">University of Isfahan (2023)</div>
+                <div class="pub-authors">
+                    University of Isfahan — 2023
+                </div>
                 <div class="bio">
-                    Recipient of Honorary Admission as an exceptional talent for direct admission to the
-                    graduate program in Artificial Intelligence at the University of Isfahan, awarded to
-                    top-ranked undergraduate students.
+                    Honorary admission as exceptional talent for direct entry to the AI graduate program.
                 </div>
             </div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card" data-type="certificate" data-year="2023">
             <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Deep Learning Specialization</div>
+                <div class="pub-authors">
+                    Coursera (DeepLearning.AI) &mdash; Oct 2023
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/S2B3KSP9XPMJ" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">AI and Public Health</div>
+                <div class="pub-authors">
+                    Coursera (DeepLearning.AI) &mdash; Sep 2023
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/3RQYFXBJMU9U" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Generative AI with Large Language Models</div>
+                <div class="pub-authors">
+                    Coursera (DeepLearning.AI) &mdash; Sep 2023
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/53P7JTZXHT83" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Introduction to Generative AI</div>
+                <div class="pub-authors">
+                    Google Cloud &mdash; Jun 2023
+                    <a class="cred-link" href="https://www.cloudskillsboost.google/public_profiles/094bd489-d47f-4bce-903c-92d180c07e67/badges/3826083" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Introduction to Large Language Models</div>
+                <div class="pub-authors">
+                    Google Cloud &mdash; Jun 2023
+                    <a class="cred-link" href="https://www.cloudskillsboost.google/public_profiles/094bd489-d47f-4bce-903c-92d180c07e67/badges/3826399" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Learn Machine Learning &amp; AI (Including Hands-on 3 Projects)</div>
+                <div class="pub-authors">
+                    Udemy (EdYoda Digital University) &mdash; Jun 2023
+                    <a class="cred-link" href="https://www.udemy.com/certificate/UC-deedd345-1e3b-4239-8e7d-08dbb6c25ab0/" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Supercharge Productivity: ChatGPT &amp; Prompt Engineering</div>
+                <div class="pub-authors">
+                    Udemy &mdash; Jun 2023
+                    <a class="cred-link" href="https://www.udemy.com/certificate/UC-5b53f9f1-9744-42ce-ab31-897fbb9035e7/" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="award" data-year="2023">
+            <div class="pub-content">
+                <span class="ach-badge award">Award</span>
                 <div class="pub-title">Top 10 Students in Cumulative GPA — Computer Engineering Department</div>
-                <div class="pub-authors">University of Isfahan (2019 – 2023)</div>
+                <div class="pub-authors">
+                    University of Isfahan — 2019 – 2023
+                </div>
                 <div class="bio">
-                    Ranked among the top 10 students in Cumulative GPA out of more than 100 students
-                    in the Computer Engineering department at the University of Isfahan.
+                    Ranked among the top 10 students in Cumulative GPA in Computer Engineering.
+                </div>
+            </div>
+        </div>
+
+        <h3 class="pub-category" data-year-group="2022">2022</h3>
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Supervised Machine Learning: Regression and Classification</div>
+                <div class="pub-authors">
+                    Coursera (DeepLearning.AI) &mdash; Sep 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/UJ9FBQ98PCRU" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Agile Software Development</div>
+                <div class="pub-authors">
+                    Coursera (University of Minnesota) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/CDBWHPHXM26M" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Engineering Practices for Building Quality Software</div>
+                <div class="pub-authors">
+                    Coursera (University of Minnesota) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/PSVWKKNSP7AU" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Fundamentals of Network Communication</div>
+                <div class="pub-authors">
+                    Coursera (University of Colorado) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/2EE7AM2C3UY5" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">HTML, CSS, and Javascript for Web Developers</div>
+                <div class="pub-authors">
+                    Coursera (Johns Hopkins University) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/U2P8QSGJ6ZL5" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Lean Software Development</div>
+                <div class="pub-authors">
+                    Coursera (University of Minnesota) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/629J6L8M3UPL" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Machine Learning with Python</div>
+                <div class="pub-authors">
+                    Coursera (IBM Skills Network) &mdash; Jul 2022
+                    <a class="cred-link" href="https://drive.google.com/file/d/1bqET7tB5_U7cQDyrY2SLcrsoM5T5CMXz/view" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Object-Oriented Design</div>
+                <div class="pub-authors">
+                    Coursera (University of Alberta) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/WQF4NZLXVXBA" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Software Development Lifecycle</div>
+                <div class="pub-authors">
+                    Coursera (University of Minnesota) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/specialization/certificate/5XA9BPSUCN67" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Software Development Processes and Methodologies</div>
+                <div class="pub-authors">
+                    Coursera (University of Minnesota) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/QX24ZM6K3LYN" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Using Python to Access Web Data</div>
+                <div class="pub-authors">
+                    Coursera (University of Michigan) &mdash; Jul 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/SU9R53YU56N3" target="_blank">View Credential ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-card" data-type="certificate" data-year="2022">
+            <div class="pub-content">
+                <span class="ach-badge certificate">Certificate</span>
+                <div class="pub-title">Front-End Web Development with React</div>
+                <div class="pub-authors">
+                    Coursera (The Hong Kong University of Science and Technology) &mdash; Feb 2022
+                    <a class="cred-link" href="https://www.coursera.org/account/accomplishments/certificate/7ENTHMRTZ9T8" target="_blank">View Credential ↗</a>
                 </div>
             </div>
         </div>
@@ -441,9 +934,41 @@ body {
             </div>
         </div>
     </div>
-    <div class="footer-updated">Last updated: <span>11 Nov 2026</span></div>
+    <div class="footer-updated">Last updated: <span>4 Dec 2026</span></div>
 </footer>
 
+
+
+<script>
+(function () {
+  var filters = document.querySelectorAll(".ach-filter");
+  var cards = document.querySelectorAll(".pub-card[data-type]");
+  var years = document.querySelectorAll(".pub-category[data-year-group]");
+  var empty = document.getElementById("ach-empty");
+  if (!filters.length) return;
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = f === "all" || c.getAttribute("data-type") === f;
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
+      });
+      years.forEach(function (y) {
+        var yr = y.getAttribute("data-year-group");
+        var any = Array.prototype.some.call(cards, function (c) {
+          return c.getAttribute("data-year") === yr && !c.classList.contains("is-hidden");
+        });
+        y.classList.toggle("is-hidden", !any);
+      });
+      if (empty) empty.classList.toggle("is-shown", shown === 0);
+    });
+  });
+})();
+</script>
 <script src="../assets/js/nav.js"></script>
 </body>
 </html>

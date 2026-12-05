@@ -156,11 +156,66 @@ body {
     border-left: 5px solid var(--primary);
 }
 
-.pub-card.instructor-card {
-    background: var(--primary-light);
-    border-left-width: 6px;
-    box-shadow: 0 8px 24px rgba(123, 30, 43, 0.12);
+.teach-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
 }
+.teach-filter {
+    appearance: none;
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.teach-filter:hover { background: var(--primary-light); }
+.teach-filter.is-active {
+    background: var(--primary);
+    color: #fff;
+}
+.teach-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 0 0 28px;
+    font-size: 13px;
+    color: #555;
+}
+.teach-stats strong {
+    color: var(--primary);
+    font-weight: 800;
+}
+.role-badge.instructor { background: var(--primary); color: #fff; }
+.role-badge.head-ta { background: #1a56a8; color: #fff; }
+.role-badge.gta { background: #137333; color: #fff; }
+.role-badge.ta { background: #5f6368; color: #fff; }
+.pub-card.is-hidden { display: none; }
+.pub-category.is-hidden { display: none; }
+.teach-empty {
+    display: none;
+    color: #666;
+    font-size: 14px;
+    padding: 12px 0 20px;
+}
+.teach-empty.is-shown { display: block; }
+.teach-meta {
+    font-size: 13.5px;
+    color: #555;
+    font-style: normal;
+    margin-bottom: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+}
+.teach-meta .sep { color: #bbb; }
+.teach-meta a { color: var(--primary); text-decoration: underline; font-weight: 600; }
 
 .role-badge {
     display: inline-block;
@@ -287,9 +342,8 @@ body {
                     <li><a href="/publications"><span class="nav-num">02</span> Publications</a></li>
                     <li><a href="/teaching" class="active"><span class="nav-num">03</span> Teaching</a></li>
                     <li><a href="/awards"><span class="nav-num">04</span> Awards</a></li>
-                    <li><a href="/grants"><span class="nav-num">05</span> Certifications</a></li>
-                    <li><a href="/projects"><span class="nav-num">06</span> Projects</a></li>
-                    <li><a href="/services"><span class="nav-num">07</span> Skills</a></li>
+                    <li><a href="/projects"><span class="nav-num">05</span> Projects</a></li>
+                    <li><a href="/services"><span class="nav-num">06</span> Skills</a></li>
                 </ul>
             </aside>
         </div>
@@ -328,149 +382,206 @@ body {
     
     <div id="teaching" class="section">
         <h2>Teaching Experience</h2>
+        <div class="teach-filters" role="tablist" aria-label="Filter teaching roles">
+            <button type="button" class="teach-filter is-active" data-filter="all">All</button>
+            <button type="button" class="teach-filter" data-filter="instructor">Instructor</button>
+            <button type="button" class="teach-filter" data-filter="head-ta">Head TA</button>
+            <button type="button" class="teach-filter" data-filter="ta-all">TA</button>
+        </div>
+        <p class="teach-empty" id="teach-empty">No appointments in this filter.</p>
 
-        <div class="pub-card">
+        <h3 class="pub-category" data-institution-group="utsa">University of Texas at San Antonio</h3>
+        <div class="pub-card" data-role="gta" data-institution="utsa">
             <div class="pub-content">
-                <div class="pub-title">Graduate Teaching Assistant — CS 3443: Application Programming</div>
-                <div class="pub-authors">May 2026 – Present &nbsp;|&nbsp; Supervised by <a href="https://caicc.utsa.edu/faculty/profiles/valadez-juan.html" target="_blank" style="color:var(--primary);">Juan Valadez</a></div>
+                <span class="role-badge gta">Graduate TA</span>
+                <div class="pub-title">CS 3443: Application Programming</div>
+                <div class="teach-meta">
+                    <span>May 2026 – August 2026</span>
+                    <span class="sep">·</span>
+                    <span>UTSA</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://caicc.utsa.edu/faculty/profiles/valadez-juan.html" target="_blank">Juan Valadez</a></span>
+                </div>
                 <div class="bio">
-                    Advanced application development course covering the software life cycle, best programming practices,
-                    and modern development tools. Supports students through the application development process,
-                    including office hours, grading, and course activities.
+                    Advanced application development covering the software life cycle, best programming practices, and modern development tools. Supports students through office hours, grading, and course activities.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card instructor-card">
+        <div class="pub-card" data-role="instructor" data-institution="utsa">
             <div class="pub-content">
-                <span class="role-badge">University Instructor</span>
+                <span class="role-badge instructor">University Instructor</span>
                 <div class="pub-title">CS 2113: Fundamentals of Object-Oriented Programming</div>
-                <div class="pub-authors">Jan 2026 – May 2026</div>
+                <div class="teach-meta">
+                    <span>Jan 2026 – May 2026</span>
+                    <span class="sep">·</span>
+                    <span>UTSA</span>
+                </div>
                 <div class="bio">
-                    Designed and updated course materials, assignments, and examinations aligned with OOP learning
-                    objectives. Evaluated student performance through programming projects, quizzes, and written
-                    assessments. Provided detailed feedback to improve code quality, design practices, and logical reasoning.
+                    Designed and updated course materials, assignments, and examinations aligned with OOP learning objectives. Evaluated student performance through programming projects, quizzes, and written assessments. Provided detailed feedback to improve code quality, design practices, and logical reasoning.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card instructor-card">
+        <div class="pub-card" data-role="instructor" data-institution="utsa">
             <div class="pub-content">
-                <span class="role-badge">University Instructor</span>
+                <span class="role-badge instructor">University Instructor</span>
                 <div class="pub-title">CS 2113: Fundamentals of Object-Oriented Programming</div>
-                <div class="pub-authors">Aug 2025 – Dec 2025</div>
+                <div class="teach-meta">
+                    <span>Aug 2025 – Dec 2025</span>
+                    <span class="sep">·</span>
+                    <span>UTSA</span>
+                </div>
                 <div class="bio">
-                    Taught CS 2113: Fundamentals of OOP, focusing on encapsulation, abstraction, modularity, and
-                    polymorphism. Guided students in problem analysis and coding solutions using Java classes and objects.
-                    Introduced computational complexity concepts to evaluate and compare algorithm efficiency.
+                    Taught Fundamentals of OOP, focusing on encapsulation, abstraction, modularity, and polymorphism. Guided students in problem analysis and coding solutions using Java classes and objects. Introduced computational complexity concepts to evaluate and compare algorithm efficiency.
+                </div>
+            </div>
+        </div>
+        <div class="pub-card" data-role="gta" data-institution="utsa">
+            <div class="pub-content">
+                <span class="role-badge gta">Graduate TA</span>
+                <div class="pub-title">CS 3733: Operating Systems</div>
+                <div class="teach-meta">
+                    <span>May 2025 – Aug 2025</span>
+                    <span class="sep">·</span>
+                    <span>UTSA</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://www.cs.utsa.edu/~mchowdhury/" target="_blank">Dr. Chowdhury</a></span>
+                </div>
+                <div class="bio">
+                    Assisted in delivering Operating Systems. Held office hours, graded assignments, and supported students on process management, memory management, file systems, and concurrency.
+                </div>
+            </div>
+        </div>
+        <div class="pub-card" data-role="gta" data-institution="utsa">
+            <div class="pub-content">
+                <span class="role-badge gta">Graduate TA</span>
+                <div class="pub-title">CS 3733: Operating Systems</div>
+                <div class="teach-meta">
+                    <span>Jan 2025 – May 2025</span>
+                    <span class="sep">·</span>
+                    <span>UTSA</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://www.cs.utsa.edu/~korkmaz/" target="_blank">Dr. Korkmaz</a></span>
+                </div>
+                <div class="bio">
+                    Assisted in delivering Operating Systems. Conducted recitation sessions, graded homework and exams, and guided students on systems programming concepts.
                 </div>
             </div>
         </div>
 
-        <div class="pub-card">
+        <h3 class="pub-category" data-institution-group="isfahan">University of Isfahan</h3>
+        <div class="pub-card" data-role="instructor" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Graduate Teaching Assistant — CS 3733: Operating Systems</div>
-                <div class="pub-authors">May 2025 – Aug 2025 &nbsp;|&nbsp; Supervised by <a href="https://www.cs.utsa.edu/~mchowdhury/" target="_blank" style="color:var(--primary);">Dr. Chowdhury</a></div>
-                <div class="bio">
-                    Assisted in delivering the Operating Systems course (CS-3733). Held office hours, graded assignments,
-                    and supported students in understanding OS concepts including process management, memory management,
-                    file systems, and concurrency.
-                </div>
-            </div>
-        </div>
-
-        <div class="pub-card">
-            <div class="pub-content">
-                <div class="pub-title">Graduate Teaching Assistant — CS 3733: Operating Systems</div>
-                <div class="pub-authors">Jan 2025 – May 2025 &nbsp;|&nbsp; Supervised by <a href="https://www.cs.utsa.edu/~korkmaz/" target="_blank" style="color:var(--primary);">Dr. Korkmaz</a></div>
-                <div class="bio">
-                    Assisted in delivering the Operating Systems course (CS-3733). Conducted recitation sessions,
-                    graded homework and exams, and provided guidance to students on systems programming concepts.
-                </div>
-            </div>
-        </div>
-
-        <div class="pub-card instructor-card">
-            <div class="pub-content">
-                <span class="role-badge">University Instructor</span>
+                <span class="role-badge instructor">University Instructor</span>
                 <div class="pub-title">Computer Skills Workshop</div>
-                <div class="pub-authors">Oct 2023 – Feb 2024</div>
+                <div class="teach-meta">
+                    <span>Oct 2023 – Feb 2024</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                </div>
                 <div class="bio">
-                    Taught the Computer Skills Workshop course for undergraduate computer engineering students,
-                    covering practical computing skills, productivity tools, and software fundamentals.
+                    Taught the Computer Skills Workshop for undergraduate computer engineering students, covering practical computing skills, productivity tools, and software fundamentals.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-role="ta" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Teaching Assistant — Basics of Computer and Programming</div>
-                <div class="pub-authors">Oct 2023 – Jan 2024 &nbsp;|&nbsp; Supervised by <a href="http://fce.ui.ac.ir/~a.shafiei" target="_blank" style="color:var(--primary);">Dr. Shafei</a></div>
+                <span class="role-badge ta">Teaching Assistant</span>
+                <div class="pub-title">Basics of Computer and Programming</div>
+                <div class="teach-meta">
+                    <span>Oct 2023 – Jan 2024</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="http://fce.ui.ac.ir/~a.shafiei" target="_blank">Dr. Shafei</a></span>
+                </div>
                 <div class="bio">
-                    Assisted in teaching introductory programming concepts to first-year students. Conducted
-                    hands-on lab sessions, graded coding exercises, and held office hours for individualized support.
+                    Assisted in teaching introductory programming to first-year students. Conducted hands-on lab sessions, graded coding exercises, and held office hours for individualized support.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-role="head-ta" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Head Teaching Assistant — Internet Engineering</div>
-                <div class="pub-authors">Jan 2023 – Jun 2023 &nbsp;|&nbsp; Supervised by <a href="https://engold.ui.ac.ir/~ladani/" target="_blank" style="color:var(--primary);">Dr. Tork Ladani</a></div>
+                <span class="role-badge head-ta">Head TA</span>
+                <div class="pub-title">Internet Engineering</div>
+                <div class="teach-meta">
+                    <span>Jan 2023 – Jun 2023</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://engold.ui.ac.ir/~ladani/" target="_blank">Dr. Tork Ladani</a></span>
+                </div>
                 <div class="bio">
-                    Led the teaching assistant team for the Internet Engineering course. Designed and graded
-                    assignments, conducted lab sessions, and mentored students in web protocols, network architecture,
-                    and internet application development.
+                    Led the teaching assistant team. Designed and graded assignments, conducted lab sessions, and mentored students in web protocols, network architecture, and internet application development.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-role="head-ta" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Head Teaching Assistant — Data Structures</div>
-                <div class="pub-authors">Jul 2022 – Jan 2023 &nbsp;|&nbsp; Supervised by <a href="https://engold.ui.ac.ir/~z.zojaji/" target="_blank" style="color:var(--primary);">Dr. Zojaji</a></div>
+                <span class="role-badge head-ta">Head TA</span>
+                <div class="pub-title">Data Structures</div>
+                <div class="teach-meta">
+                    <span>Jul 2022 – Jan 2023</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://engold.ui.ac.ir/~z.zojaji/" target="_blank">Dr. Zojaji</a></span>
+                </div>
                 <div class="bio">
-                    Led the TA team for the Data Structures course. Organized weekly problem-solving sessions,
-                    prepared supplementary materials, and evaluated student projects covering arrays, linked lists,
-                    trees, graphs, and sorting algorithms.
+                    Led the TA team. Organized weekly problem-solving sessions, prepared supplementary materials, and evaluated projects covering arrays, linked lists, trees, graphs, and sorting algorithms.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-role="head-ta" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Head Teaching Assistant — Operating Systems</div>
-                <div class="pub-authors">Jul 2022 – Jan 2023 &nbsp;|&nbsp; Supervised by <a href="https://engold.ui.ac.ir/~kaedi/" target="_blank" style="color:var(--primary);">Dr. Kaedi</a></div>
+                <span class="role-badge head-ta">Head TA</span>
+                <div class="pub-title">Operating Systems</div>
+                <div class="teach-meta">
+                    <span>Jul 2022 – Jan 2023</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://engold.ui.ac.ir/~kaedi/" target="_blank">Dr. Kaedi</a></span>
+                </div>
                 <div class="bio">
-                    Led the TA team for the Operating Systems course. Facilitated lab sessions on process management,
-                    memory allocation, and file system implementation. Graded assignments and provided academic support.
+                    Led the TA team. Facilitated labs on process management, memory allocation, and file system implementation. Graded assignments and provided academic support.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-role="ta" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Teaching Assistant — Systems Analysis &amp; Design</div>
-                <div class="pub-authors">Jan 2022 – May 2022 &nbsp;|&nbsp; Supervised by <a href="https://mdse.ui.ac.ir/member/zahra-rajaee/" target="_blank" style="color:var(--primary);">Dr. Rajaei</a></div>
+                <span class="role-badge ta">Teaching Assistant</span>
+                <div class="pub-title">Systems Analysis &amp; Design</div>
+                <div class="teach-meta">
+                    <span>Jan 2022 – May 2022</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://mdse.ui.ac.ir/member/zahra-rajaee/" target="_blank">Dr. Rajaei</a></span>
+                </div>
                 <div class="bio">
-                    Supported the Systems Analysis &amp; Design course for undergraduate students. Assisted with
-                    UML modeling, requirements engineering exercises, and project evaluations.
+                    Supported undergraduate Systems Analysis &amp; Design. Assisted with UML modeling, requirements engineering exercises, and project evaluations.
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-role="head-ta" data-institution="isfahan">
             <div class="pub-content">
-                <div class="pub-title">Head Teaching Assistant — Data Structures</div>
-                <div class="pub-authors">Jul 2021 – Jan 2022 &nbsp;|&nbsp; Supervised by <a href="https://engold.ui.ac.ir/~z.zojaji/" target="_blank" style="color:var(--primary);">Dr. Zojaji</a></div>
+                <span class="role-badge head-ta">Head TA</span>
+                <div class="pub-title">Data Structures</div>
+                <div class="teach-meta">
+                    <span>Jul 2021 – Jan 2022</span>
+                    <span class="sep">·</span>
+                    <span>University of Isfahan</span>
+                    <span class="sep">·</span>
+                    <span>Supervised by <a href="https://engold.ui.ac.ir/~z.zojaji/" target="_blank">Dr. Zojaji</a></span>
+                </div>
                 <div class="bio">
-                    Led the TA team for Data Structures. Organized recitation sessions, prepared
-                    problem sets, and mentored students through complex algorithmic challenges.
+                    Led the TA team for Data Structures. Organized recitation sessions, prepared problem sets, and mentored students through complex algorithmic challenges.
                 </div>
             </div>
         </div>
 
     </div>
+
 
 </div>
 
@@ -488,9 +599,49 @@ body {
             </div>
         </div>
     </div>
-    <div class="footer-updated">Last updated: <span>11 Nov 2026</span></div>
+    <div class="footer-updated">Last updated: <span>4 Dec 2026</span></div>
 </footer>
 
+
+<script>
+(function () {
+  var filters = document.querySelectorAll(".teach-filter");
+  var cards = document.querySelectorAll(".pub-card[data-role]");
+  var groups = document.querySelectorAll(".pub-category[data-institution-group]");
+  var empty = document.getElementById("teach-empty");
+  if (!filters.length) return;
+
+  function match(role, f) {
+    if (f === "all") return true;
+    if (f === "instructor") return role === "instructor";
+    if (f === "head-ta") return role === "head-ta";
+    if (f === "ta-all") return role === "gta" || role === "ta";
+    return true;
+  }
+
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = match(c.getAttribute("data-role"), f);
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
+      });
+      groups.forEach(function (g) {
+        var key = g.getAttribute("data-institution-group");
+        var any = Array.prototype.some.call(cards, function (c) {
+          return c.getAttribute("data-institution") === key && !c.classList.contains("is-hidden");
+        });
+        g.classList.toggle("is-hidden", !any);
+      });
+      if (empty) empty.classList.toggle("is-shown", shown === 0);
+    });
+  });
+})();
+</script>
 <script src="../assets/js/nav.js"></script>
 </body>
 </html>

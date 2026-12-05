@@ -116,17 +116,17 @@
 
 <style>
     :root {
-      --ink: #0c1b2a;
-      --ink-soft: #243447;
-      --teal: #0e7c7b;
-      --teal-deep: #095958;
-      --coral: #e07a5f;
-      --gold: #b8860b;
-      --gold-bright: #d4a017;
-      --gold-soft: #f7efd6;
+      --ink: #1a0f12;
+      --ink-soft: #3d2429;
+      --teal: #7b1e2b;
+      --teal-deep: #5c1520;
+      --coral: #c45c6a;
+      --gold: #a86b5a;
+      --gold-bright: #c48978;
+      --gold-soft: #f6e9eb;
       --primary: #7b1e2b;
-      --primary-light: #f8f0f1;
-      --line: rgba(12, 27, 42, 0.08);
+      --primary-light: #f6e9eb;
+      --line: rgba(123, 30, 43, 0.10);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -140,18 +140,18 @@
       word-break: normal;
       hyphens: none;
       background:
-        radial-gradient(1200px 600px at 10% -10%, rgba(14, 124, 123, 0.08), transparent 55%),
-        radial-gradient(900px 500px at 95% 5%, rgba(212, 160, 23, 0.08), transparent 50%),
-        #fbfdff !important;
+        radial-gradient(1200px 600px at 10% -10%, rgba(123, 30, 43, 0.08), transparent 55%),
+        radial-gradient(900px 500px at 95% 5%, rgba(196, 92, 106, 0.08), transparent 50%),
+        #fffbfb !important;
       overflow-x: hidden;
     }
 
     .progress-bar {
       position: fixed;
       top: 0; left: 0; height: 3px; width: 0%;
-      background: linear-gradient(90deg, var(--teal), var(--gold-bright));
+      background: linear-gradient(90deg, var(--teal-deep), var(--teal));
       z-index: 1000;
-      box-shadow: 0 0 12px rgba(184, 134, 11, 0.35);
+      box-shadow: 0 0 12px rgba(123, 30, 43, 0.35);
     }
 
     .dot-nav {
@@ -167,14 +167,14 @@
     .dot-nav a {
       width: 9px; height: 9px;
       border-radius: 999px;
-      background: rgba(12, 27, 42, 0.18);
+      background: rgba(26, 15, 18, 0.18);
       transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
     .dot-nav a.is-active,
     .dot-nav a:hover {
       background: var(--teal);
       transform: scale(1.35);
-      box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.15);
+      box-shadow: 0 0 0 4px rgba(123, 30, 43, 0.15);
     }
 
     .hero-shell {
@@ -193,12 +193,12 @@
     }
     .hero-shell::before {
       width: 340px; height: 340px;
-      background: rgba(14, 124, 123, 0.18);
+      background: rgba(123, 30, 43, 0.18);
       top: -80px; left: -60px;
     }
     .hero-shell::after {
       width: 280px; height: 280px;
-      background: rgba(212, 160, 23, 0.16);
+      background: rgba(196, 92, 106, 0.16);
       right: -40px; bottom: -40px;
       animation-delay: -4s;
     }
@@ -225,26 +225,26 @@
       gap: 0.45rem;
       padding: 0.42rem 0.95rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, #fff8e7 0%, var(--gold-soft) 100%);
-      color: #8a6508;
+      background: linear-gradient(135deg, #fbf3f4 0%, var(--gold-soft) 100%);
+      color: #7b1e2b;
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 1.1rem;
-      border: 1px solid rgba(184, 134, 11, 0.45);
-      box-shadow: 0 6px 18px rgba(184, 134, 11, 0.18);
+      border: 1px solid rgba(123, 30, 43, 0.45);
+      box-shadow: 0 6px 18px rgba(123, 30, 43, 0.18);
     }
     .venue-badge .pulse {
       width: 7px; height: 7px;
       border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
+      background: var(--primary);
+      box-shadow: 0 0 0 0 rgba(123, 30, 43, 0.55);
       animation: pulse 1.8s infinite;
     }
     @keyframes pulse {
-      70% { box-shadow: 0 0 0 8px rgba(212, 160, 23, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+      70% { box-shadow: 0 0 0 8px rgba(196, 92, 106, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(196, 92, 106, 0); }
     }
 
     .title-block {
@@ -268,7 +268,7 @@
     }
     .publication-title .accent {
       font-style: italic;
-      color: var(--teal-deep);
+      color: var(--primary);
       white-space: nowrap;
     }
     .publication-title .title-logo {
@@ -289,7 +289,7 @@
     .publication-authors a {
       color: var(--teal-deep);
       text-decoration: none;
-      border-bottom: 1px solid rgba(14, 124, 123, 0.25);
+      border-bottom: 1px solid rgba(123, 30, 43, 0.25);
     }
     .publication-authors a:hover {
       color: var(--coral);
@@ -302,7 +302,7 @@
       margin-left: 1px;
     }
     .pub-meta {
-      color: #5a6b7c;
+      color: #6b555a;
       font-size: 0.98rem;
       margin-bottom: 1.5rem;
       line-height: 1.55;
@@ -314,16 +314,17 @@
     }
 
     .publication-links .button.is-dark {
-      background: linear-gradient(135deg, var(--ink) 0%, #16324a 100%) !important;
+      background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 100%) !important;
       border: none !important;
       border-radius: 999px !important;
       padding-left: 1.15rem !important;
       padding-right: 1.15rem !important;
-      box-shadow: 0 10px 24px rgba(12, 27, 42, 0.18) !important;
+      box-shadow: 0 10px 24px rgba(123, 30, 43, 0.28) !important;
     }
     .publication-links .button.is-dark:hover {
-      background: linear-gradient(135deg, var(--teal-deep), var(--teal)) !important;
+      background: linear-gradient(135deg, var(--teal), var(--coral)) !important;
       transform: translateY(-3px) !important;
+      box-shadow: 0 14px 28px rgba(123, 30, 43, 0.35) !important;
     }
 
     /* Full-bleed section rows: no nested rectangle cards */
@@ -336,7 +337,7 @@
     }
     .paper-section.is-alt,
     .abstract-shell.is-alt {
-      background: #f3f7fb;
+      background: #faf5f6;
     }
     .paper-section::before,
     .abstract-shell::before {
@@ -344,7 +345,7 @@
       position: absolute;
       left: 0; right: 0; top: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent 5%, rgba(14,124,123,0.22), rgba(184,134,11,0.4), rgba(14,124,123,0.22), transparent 95%);
+      background: linear-gradient(90deg, transparent 5%, rgba(123,30,43,0.22), rgba(123,30,43,0.4), rgba(123,30,43,0.22), transparent 95%);
     }
     .paper-section .inner,
     .abstract-shell .inner {
@@ -373,7 +374,7 @@
       width: 1.6rem;
       height: 2px;
       border-radius: 2px;
-      background: linear-gradient(90deg, var(--teal), var(--gold-bright));
+      background: linear-gradient(90deg, var(--teal-deep), var(--teal));
     }
 
     .lede,
@@ -398,7 +399,7 @@
       max-width: 740px;
       margin: 0 auto 1.35rem;
       text-align: center;
-      color: #425466;
+      color: #5a454a;
       line-height: 1.65;
       font-size: 1.02rem;
       text-wrap: pretty;
@@ -440,7 +441,7 @@
       margin-bottom: 0;
       font-size: 0.9rem;
       line-height: 1.5;
-      color: #5a6b7c;
+      color: #6b555a;
       font-style: italic;
       text-align: left;
       max-width: 920px;
@@ -456,7 +457,7 @@
     }
     .fig-caption {
       padding-left: 0.75rem;
-      border-left: 3px solid rgba(14, 124, 123, 0.45);
+      border-left: 3px solid rgba(123, 30, 43, 0.45);
     }
     .fig-caption .fig-label,
     .table-lead .fig-label {
@@ -471,7 +472,7 @@
       margin: 0 auto;
       text-align: justify;
       text-justify: inter-word;
-      color: #334155;
+      color: #3d2a2f;
       line-height: 1.7;
       text-wrap: pretty;
       overflow-wrap: normal;
@@ -498,7 +499,7 @@
     table.paper-table th,
     table.paper-table td {
       padding: 0.42rem 0.55rem;
-      border-bottom: 1px solid rgba(12,27,42,0.1);
+      border-bottom: 1px solid rgba(26,15,18,0.1);
       text-align: center;
       white-space: nowrap;
       vertical-align: middle;
@@ -506,7 +507,7 @@
     table.paper-table th {
       font-weight: 700;
       color: var(--ink);
-      background: rgba(14, 124, 123, 0.06);
+      background: rgba(123, 30, 43, 0.06);
       text-align: center;
     }
     table.paper-table thead tr:first-child th:nth-child(1),
@@ -520,13 +521,13 @@
       text-align: center !important;
     }
     table.paper-table tr.group-end td {
-      border-bottom: 2.5px solid rgba(12, 27, 42, 0.35);
+      border-bottom: 2.5px solid rgba(26, 15, 18, 0.35);
     }
     table.paper-table tr.group-end-strong td {
-      border-bottom: 3px double rgba(12, 27, 42, 0.45);
+      border-bottom: 3px double rgba(26, 15, 18, 0.45);
     }
     table.paper-table tr.pair-end td {
-      border-bottom: 1px solid rgba(12, 27, 42, 0.22);
+      border-bottom: 1px solid rgba(26, 15, 18, 0.22);
     }
     table.paper-table tr.medprob {
       background: rgba(37, 99, 235, 0.08);
@@ -552,7 +553,7 @@
       position: absolute;
       left: 0; right: 0; top: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent 5%, rgba(14,124,123,0.22), rgba(184,134,11,0.4), rgba(14,124,123,0.22), transparent 95%);
+      background: linear-gradient(90deg, transparent 5%, rgba(123,30,43,0.22), rgba(123,30,43,0.4), rgba(123,30,43,0.22), transparent 95%);
     }
     .bibtex-box {
       position: relative;
@@ -669,7 +670,7 @@
   }
   .venue-badge.is-review {
     background: linear-gradient(135deg, #eef2f6 0%, #e2e8f0 100%);
-    color: #334155;
+    color: #3d2a2f;
     border-color: rgba(51, 65, 85, 0.25);
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
   }

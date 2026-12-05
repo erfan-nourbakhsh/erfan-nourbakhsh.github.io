@@ -135,6 +135,54 @@ body {
     font-weight: 800;
 }
 
+
+.proj-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 22px;
+}
+.proj-filter {
+    appearance: none;
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.proj-filter:hover { background: var(--primary-light); }
+.proj-filter.is-active {
+    background: var(--primary);
+    color: #fff;
+}
+.proj-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+.proj-badge.ai { background: #e8f0fe; color: #1a56a8; }
+.proj-badge.data { background: #e6f4ea; color: #137333; }
+.proj-badge.software { background: #fef3e2; color: #a15c00; }
+.proj-badge.hardware { background: #f3e8fd; color: #6b21a8; }
+.pub-card.is-hidden { display: none; }
+.pub-category.is-hidden { display: none; }
+.proj-empty {
+    display: none;
+    color: #666;
+    font-size: 14px;
+    padding: 12px 0 20px;
+}
+.proj-empty.is-shown { display: block; }
+
 .pub-card {
     display: flex;
     gap: 20px;
@@ -269,9 +317,8 @@ body {
                     <li><a href="/publications"><span class="nav-num">02</span> Publications</a></li>
                     <li><a href="/teaching"><span class="nav-num">03</span> Teaching</a></li>
                     <li><a href="/awards"><span class="nav-num">04</span> Awards</a></li>
-                    <li><a href="/grants"><span class="nav-num">05</span> Certifications</a></li>
-                    <li><a href="/projects" class="active"><span class="nav-num">06</span> Projects</a></li>
-                    <li><a href="/services"><span class="nav-num">07</span> Skills</a></li>
+                    <li><a href="/projects" class="active"><span class="nav-num">05</span> Projects</a></li>
+                    <li><a href="/services"><span class="nav-num">06</span> Skills</a></li>
                 </ul>
             </aside>
         </div>
@@ -308,19 +355,23 @@ body {
     </div>
 
     
-    <div class="section">
+    <div id="projects" class="section">
         <h2>Projects</h2>
+        <div class="proj-filters" role="tablist" aria-label="Filter projects">
+            <button type="button" class="proj-filter is-active" data-filter="all">All</button>
+            <button type="button" class="proj-filter" data-filter="ai">AI &amp; NLP</button>
+            <button type="button" class="proj-filter" data-filter="data">Data Science</button>
+            <button type="button" class="proj-filter" data-filter="software">Software</button>
+            <button type="button" class="proj-filter" data-filter="hardware">Hardware</button>
+        </div>
+        <p class="proj-empty" id="proj-empty">No projects in this filter.</p>
 
-        
-        <h3 class="pub-category">AI &amp; NLP Research</h3>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="ai">
             <div class="pub-content">
+                <span class="proj-badge ai">AI & NLP</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/ConHGNN-SUM" target="_blank">ConHGNN-SUM</a></div>
                 <div class="pub-venue">
-                    Contextualized Heterogeneous Graph Neural Network for extractive document summarization (AISP 2024).
-                    Treats documents as word–sentence heterogeneous graphs with TF-IDF edges, multi-kernel CNN n-grams,
-                    BiLSTM encoding, and GAT refinement with iterative message passing.
+                    Contextualized Heterogeneous Graph Neural Network for extractive document summarization (AISP 2024). Treats documents as word–sentence heterogeneous graphs with TF-IDF edges, multi-kernel CNN n-grams, BiLSTM encoding, and GAT refinement with iterative message passing.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">PyTorch</span>
@@ -332,14 +383,12 @@ body {
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="ai">
             <div class="pub-content">
+                <span class="proj-badge ai">AI & NLP</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/LinguaFlow" target="_blank">LinguaFlow</a></div>
                 <div class="pub-venue">
-                    Multilingual text-processing toolkit with end-to-end preprocessing in Jupyter.
-                    Features normalization, tokenization, lemmatization, stopwords removal, spell checking,
-                    and word-cloud visualization for both English and Persian.
+                    Multilingual text-processing toolkit with end-to-end preprocessing in Jupyter. Features normalization, tokenization, lemmatization, stopwords removal, spell checking, and word-cloud visualization for both English and Persian.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">Python</span>
@@ -350,13 +399,12 @@ body {
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="ai">
             <div class="pub-content">
+                <span class="proj-badge ai">AI & NLP</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/AlgoML-Collection" target="_blank">AlgoML-Collection</a></div>
                 <div class="pub-venue">
-                    Hands-on scikit-learn implementations covering supervised &amp; unsupervised algorithms with real datasets.
-                    Features SVM, Logistic Regression, KNN, Decision Trees, K-Means, Hierarchical clustering, and DBSCAN.
+                    Hands-on scikit-learn implementations covering supervised &amp; unsupervised algorithms with real datasets. Features SVM, Logistic Regression, KNN, Decision Trees, K-Means, Hierarchical clustering, and DBSCAN.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">Scikit-learn</span>
@@ -367,13 +415,12 @@ body {
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="ai">
             <div class="pub-content">
+                <span class="proj-badge ai">AI & NLP</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/RecSys-Intelligence-Hub" target="_blank">RecSys Intelligence Hub</a></div>
                 <div class="pub-venue">
-                    End-to-end recommender systems with Collaborative Filtering, Content-Based, and Hybrid approaches.
-                    Uses MovieLens (34k movies, 4M+ ratings) and Amazon reviews with comprehensive evaluation metrics.
+                    End-to-end recommender systems with Collaborative Filtering, Content-Based, and Hybrid approaches. Uses MovieLens (34k movies, 4M+ ratings) and Amazon reviews with comprehensive evaluation metrics.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">Collaborative Filtering</span>
@@ -385,16 +432,12 @@ body {
             </div>
         </div>
 
-        
-        <h3 class="pub-category">Data Science &amp; Analytics</h3>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="data">
             <div class="pub-content">
+                <span class="proj-badge data">Data Science</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/ClothInsight-Analytics" target="_blank">ClothInsight Analytics</a></div>
                 <div class="pub-venue">
-                    Retail feedback mining over 82,791 clothing-store reviews to extract insights on sizing, fit,
-                    quality, and satisfaction. Features comprehensive EDA, data quality audits,
-                    and business-facing visualizations.
+                    Retail feedback mining over 82,791 clothing-store reviews to extract insights on sizing, fit, quality, and satisfaction. Features comprehensive EDA, data quality audits, and business-facing visualizations.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">Pandas</span>
@@ -406,16 +449,12 @@ body {
             </div>
         </div>
 
-        
-        <h3 class="pub-category">Software Engineering</h3>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="software">
             <div class="pub-content">
+                <span class="proj-badge software">Software</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/EazyShop" target="_blank">EazyShop</a></div>
                 <div class="pub-venue">
-                    Full-stack MERN e-commerce application delivering a polished buyer journey and operational admin back office.
-                    Features faceted product browsing, Stripe checkout, order tracking, inventory CRUD with Cloudinary uploads,
-                    and comprehensive admin dashboard with sales analytics.
+                    Full-stack MERN e-commerce application delivering a polished buyer journey and operational admin back office. Features faceted product browsing, Stripe checkout, order tracking, inventory CRUD with Cloudinary uploads, and comprehensive admin dashboard with sales analytics.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">React 18</span>
@@ -429,14 +468,12 @@ body {
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="software">
             <div class="pub-content">
+                <span class="proj-badge software">Software</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/SocketSync" target="_blank">SocketSync</a></div>
                 <div class="pub-venue">
-                    Real-time multi-client platform with React UI and Node.js/Express backend over Socket.IO,
-                    persisting to MS SQL Server. Supports multi-tenant data entry, live sync, in-app chat,
-                    and server-side analytics engine.
+                    Real-time multi-client platform with React UI and Node.js/Express backend over Socket.IO, persisting to MS SQL Server. Supports multi-tenant data entry, live sync, in-app chat, and server-side analytics engine.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">React</span>
@@ -447,13 +484,12 @@ body {
                 </div>
             </div>
         </div>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="software">
             <div class="pub-content">
+                <span class="proj-badge software">Software</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/Elite-Player-Suite" target="_blank">Elite Player Suite</a></div>
                 <div class="pub-venue">
-                    PyQt6 desktop app for FIFA player management on SQLite with MVC structure.
-                    Features sortable table view, multi-criteria search &amp; filters, rating slider, and polished UX.
+                    PyQt6 desktop app for FIFA player management on SQLite with MVC structure. Features sortable table view, multi-criteria search &amp; filters, rating slider, and polished UX.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">PyQt6</span>
@@ -465,16 +501,12 @@ body {
             </div>
         </div>
 
-        
-        <h3 class="pub-category">Hardware &amp; Systems</h3>
-
-        <div class="pub-card">
+        <div class="pub-card" data-category="hardware">
             <div class="pub-content">
+                <span class="proj-badge hardware">Hardware</span>
                 <div class="pub-title"><a href="https://github.com/erfan-nourbakhsh/MatrixForge" target="_blank">MatrixForge</a></div>
                 <div class="pub-venue">
-                    VHDL coprocessor for 3&times;3 matrix multiplication with column-by-column MAC pipeline.
-                    Features Register File, Processing Unit with multiply-accumulate, FSM Control Unit, and minimal ISA.
-                    Completes a full 3&times;3 matrix multiply in ~10 clock cycles.
+                    VHDL coprocessor for 3&times;3 matrix multiplication with column-by-column MAC pipeline. Features Register File, Processing Unit with multiply-accumulate, FSM Control Unit, and minimal ISA. Completes a full 3&times;3 matrix multiply in ~10 clock cycles.
                 </div>
                 <div class="skill-tags">
                     <span class="skill-tag">VHDL</span>
@@ -487,6 +519,7 @@ body {
         </div>
 
     </div>
+
 
 </div>
 
@@ -504,9 +537,32 @@ body {
             </div>
         </div>
     </div>
-    <div class="footer-updated">Last updated: <span>11 Nov 2026</span></div>
+    <div class="footer-updated">Last updated: <span>4 Dec 2026</span></div>
 </footer>
 
+
+<script>
+(function () {
+  var filters = document.querySelectorAll(".proj-filter");
+  var cards = document.querySelectorAll(".pub-card[data-category]");
+  var empty = document.getElementById("proj-empty");
+  if (!filters.length) return;
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = f === "all" || c.getAttribute("data-category") === f;
+        c.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
+      });
+      if (empty) empty.classList.toggle("is-shown", shown === 0);
+    });
+  });
+})();
+</script>
 <script src="../assets/js/nav.js"></script>
 </body>
 </html>

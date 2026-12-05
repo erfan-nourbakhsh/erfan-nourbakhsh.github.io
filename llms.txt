@@ -24,8 +24,7 @@ ResearchGate: https://www.researchgate.net/profile/Seyed-Erfan-Nourbakhsh
 - [Publications](https://erfannourbakhsh.dev/publications/): Full publication list with abstracts and BibTeX.
 - [Projects](https://erfannourbakhsh.dev/projects/): Software and research engineering projects.
 - [Teaching](https://erfannourbakhsh.dev/teaching/): University instruction and teaching assistant experience.
-- [Awards](https://erfannourbakhsh.dev/awards/): Awards and honors.
-- [Certifications](https://erfannourbakhsh.dev/grants/): Licenses and certifications (page path `/grants`).
+- [Awards & Certifications](https://erfannourbakhsh.dev/awards/): Awards, honors, licenses, and certifications.
 - [Services](https://erfannourbakhsh.dev/services/): Professional and academic service.
 
 ## Project pages (papers)
