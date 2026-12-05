@@ -656,28 +656,92 @@
       text-align: left !important;
     }
     table.paper-table tr.ours {
-      background: rgba(37, 99, 235, 0.08);
+      background: rgba(123, 30, 43, 0.08);
     }
-    .takeaways {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0;
-      list-style: none;
+
+    /* Hugging Face logo — never invert; keep brand yellow */
+    .hf-btn {
+      background: #fffdf0 !important;
+      color: #3a3b45 !important;
+      border: 2px solid #ffd21e !important;
+      font-weight: 600;
     }
-    .takeaways li {
-      position: relative;
-      padding: 0.55rem 0 0.55rem 1.15rem;
-      color: #3d2a2f;
-      line-height: 1.55;
-      border-bottom: 1px solid rgba(26,15,18,0.06);
+    .hf-btn:hover {
+      background: #ffd21e !important;
+      color: #3a3b45 !important;
     }
-    .takeaways li::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 1rem;
-      width: 0.45rem; height: 0.45rem;
-      border-radius: 50%;
-      background: var(--gold-bright);
+    .hf-logo { filter: none !important; display: block; }
+
+    /* Animated charts */
+    .anim-chart { position: relative; width: 100%; margin: 0.4rem auto 0.2rem; }
+    .anim-chart .chart-frame {
+      background: linear-gradient(180deg, #fff 0%, #fbf5f6 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px;
+      padding: 0.95rem 0.85rem 0.85rem; box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .anim-chart .chart-svg { display: block; width: 100%; height: auto; }
+    .anim-chart .grow-bar:hover { filter: brightness(1.08); cursor: crosshair; }
+    .chart-tip {
+      position: absolute; z-index: 5; pointer-events: none; opacity: 0;
+      transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease;
+      background: #1a0f12; color: #fff; font-size: 0.78rem; line-height: 1.35;
+      padding: 0.45rem 0.65rem; border-radius: 8px; box-shadow: 0 10px 24px rgba(26,15,18,0.25);
+      max-width: 260px;
+    }
+    .chart-tip.is-on { opacity: 1; transform: none; }
+    .chart-tip b { color: #f6e9eb; }
+    .chart-legend {
+      display: flex; flex-wrap: wrap; gap: 0.85rem 1.2rem; justify-content: center;
+      margin: 0 0 0.55rem; font-size: 0.8rem; color: #6b555a;
+    }
+    .chart-legend i {
+      display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px;
+      margin-right: 0.35rem; vertical-align: -1px;
+    }
+    .paper-figure.has-anim { opacity: 1; transform: none; max-width: 960px; }
+    .paper-figure.has-anim .frame {
+      background: transparent; border: 0; box-shadow: none; padding: 0;
+    }
+
+    .facts {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem;
+      max-width: 860px; margin: 1.4rem auto 0;
+    }
+    .fact {
+      padding: 1.25rem 1.2rem 1.15rem;
+      background: linear-gradient(165deg, #fff 0%, #fbf3f4 100%);
+      border: 1px solid rgba(123, 30, 43, 0.14); border-radius: 16px; text-align: left;
+      box-shadow: 0 10px 28px rgba(123, 30, 43, 0.06);
+      transform: translateY(18px); opacity: 0;
+      transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .fact.is-in { transform: none; opacity: 1; }
+    .fact:nth-child(2) { transition-delay: 0.08s; }
+    .fact:nth-child(3) { transition-delay: 0.16s; }
+    .fact:hover {
+      border-color: rgba(123, 30, 43, 0.35);
+      box-shadow: 0 16px 36px rgba(123, 30, 43, 0.14);
+      transform: translateY(-3px);
+    }
+    .fact .big {
+      font-family: Castoro, Georgia, serif; font-weight: 700;
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem); line-height: 1;
+      color: var(--teal-deep); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .fact .big.rose { color: var(--coral); }
+    .fact p { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #6b555a; }
+
+    @keyframes kdDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .kd-dash { stroke-dasharray: 6 5; }
+
+    @media screen and (max-width: 768px) {
+      .facts { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fact { opacity: 1; transform: none; transition: none !important; }
+      .kd-dash, .blk-pulse, .kd-pkt { animation: none !important; }
     }
   </style>
 </head>
@@ -692,7 +756,7 @@
   <a href="#pipeline" data-section="pipeline" title="Pipeline"></a>
   <a href="#framework" data-section="framework" title="Framework"></a>
   <a href="#results" data-section="results" title="Results"></a>
-  <a href="#takeaways" data-section="takeaways" title="Takeaways"></a>
+  <a href="#BibTeX" data-section="BibTeX" title="BibTeX"></a>
 </nav>
 
 <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
@@ -747,8 +811,8 @@
       </span>
       <span class="link-block">
         <a href="https://huggingface.co/collections/Erfan-Nourbakhsh/kd-oct" target="_blank" rel="noopener"
-           class="external-link button is-normal is-rounded is-dark">
-          <span class="icon"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="16" height="16" style="filter:invert(1);"></span>
+           class="external-link button is-normal is-rounded hf-btn">
+          <span class="icon"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="16" height="16" class="hf-logo"></span>
           <span>Models</span>
         </a>
       </span>
@@ -758,6 +822,20 @@
           <span>BibTeX</span>
         </a>
       </span>
+    </div>
+    <div class="facts">
+      <div class="fact" data-fact>
+        <div class="big" data-count="25.5" data-decimals="1" data-suffix="×">25.5×</div>
+        <p>Fewer parameters vs teacher (196.4M → 7.7M)</p>
+      </div>
+      <div class="fact" data-fact>
+        <div class="big rose" data-count="92.46" data-decimals="2" data-suffix="%">92.46%</div>
+        <p>Student NEH accuracy, near-teacher 92.6%</p>
+      </div>
+      <div class="fact" data-fact>
+        <div class="big" data-count="98.4" data-decimals="1" data-suffix="%">98.4%</div>
+        <p>UCSD four-class transfer, no fine-tune</p>
+      </div>
     </div>
   </div>
 </section>
@@ -789,10 +867,10 @@
         Teacher builds on ConvNeXtV2 with global response normalization. Goal: keep that accuracy in a much smaller student.
       </p>
     </div>
-    <div class="paper-figure is-medium">
+    <div class="paper-figure is-medium has-anim" style="max-width:780px;">
       <div class="frame">
-        <img src="static/images/fig1.png"
-             alt="Comparison of Swin, ResNet, ConvNeXt, and ConvNeXtV2 block architectures.">
+        <div data-chart="blocks" class="anim-chart"
+             aria-label="Animated comparison of Swin, ResNet, ConvNeXt, and ConvNeXtV2 blocks"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 1.</span>
@@ -811,31 +889,31 @@
         Patient-level splits avoid leakage. Training uses heavy RandAugment; validation stays minimal; inference uses 5-variant TTA.
       </p>
     </div>
-    <div class="paper-figure is-wide">
+    <div class="paper-figure is-wide has-anim">
       <div class="frame">
-        <img src="static/images/fig2.png" alt="Overview of data preparation splits for NEH and UCSD.">
+        <div data-chart="prep" class="anim-chart" aria-label="Animated data preparation patient-level splits"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 2.</span>
-        Overview of data preparation.
+        Overview of data preparation. Patient-level Training/Test split, then Train / Validation / Test.
       </p>
     </div>
-    <div class="paper-figure is-wide" style="margin-top:2.2rem;">
+    <div class="paper-figure is-wide has-anim" style="margin-top:2.2rem;">
       <div class="frame">
-        <img src="static/images/fig3.png" alt="Training, validation, and TTA augmentation pipelines.">
+        <div data-chart="augment" class="anim-chart" aria-label="Animated train validation and TTA augmentation pipelines"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 3.</span>
-        Overview of the data augmentation pipelines in KD-OCT, including the training sequence with RandAugment and geometric/color transforms, minimal validation steps, and Test-Time Augmentation (TTA) variants for inference.
+        Data augmentation pipelines: heavy RandAugment train path, minimal validation, and 5-variant Test-Time Augmentation.
       </p>
     </div>
-    <div class="paper-figure is-wide" style="margin-top:2.2rem;">
+    <div class="paper-figure is-wide has-anim" style="margin-top:2.2rem;">
       <div class="frame">
-        <img src="static/images/fig4.png" alt="Teacher model training overview with focal loss and SWA.">
+        <div data-chart="teacher" class="anim-chart" aria-label="Animated ConvNeXtV2 teacher training stages"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 4.</span>
-        Overview of the teacher model training.
+        Teacher training: ConvNeXtV2-Large stages with GRN blocks, ImageNet FCMAE pretrain, Focal Loss + SWA.
       </p>
     </div>
   </div>
@@ -850,10 +928,10 @@
         Real-time distillation from ConvNeXtV2-Large to EfficientNet-B2. Soft KL (α=0.7, T=4) plus hard CE (β=0.3).
       </p>
     </div>
-    <div class="paper-figure is-wide">
+    <div class="paper-figure is-wide has-anim">
       <div class="frame">
-        <img src="static/images/fig5.png"
-             alt="KD-OCT framework transferring knowledge from ConvNeXtV2-Large teacher to EfficientNet-B2 student.">
+        <div data-chart="kd" class="anim-chart"
+             aria-label="Animated KD-OCT teacher to student distillation framework"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 5.</span>
@@ -872,35 +950,24 @@
         Patient-level 5-fold CV on NEH (normal / drusen / CNV). Student matches teacher accuracy with 25.5× fewer parameters (196.4M → 7.7M).
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table oct-table">
-        <thead>
-          <tr>
-            <th class="col-label">Model</th>
-            <th>Param (M)</th>
-            <th>Accuracy</th>
-            <th>Sensitivity</th>
-            <th>Specificity</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">VGG16*</td><td>28.3</td><td>91.6 ± 2.2</td><td>91.4 ± 2.0</td><td>95.6 ± 1.1</td></tr>
-          <tr><td class="col-label">ResNet50*</td><td>23.6</td><td>86.8 ± 2.0</td><td>86.4 ± 1.6</td><td>93.0 ± 0.9</td></tr>
-          <tr><td class="col-label">DenseNet121*</td><td>7.0</td><td>90.0 ± 1.4</td><td>89.7 ± 1.7</td><td>94.7 ± 0.8</td></tr>
-          <tr><td class="col-label">EfficientNetB0*</td><td>4.0</td><td>85.4 ± 2.6</td><td>84.5 ± 2.2</td><td>92.1 ± 1.3</td></tr>
-          <tr><td class="col-label">FPN-VGG16*</td><td>21.6</td><td>92.0 ± 1.6</td><td>91.8 ± 1.7</td><td>95.8 ± 0.9</td></tr>
-          <tr><td class="col-label">FPN-DenseNet121*</td><td>14.3</td><td>90.9 ± 1.4</td><td>90.5 ± 1.9</td><td>95.2 ± 0.7</td></tr>
-          <tr><td class="col-label">SF net</td><td>29.2</td><td>82.6 ± 2.4</td><td>80.4 ± 2.8</td><td>96.2 ± 0.6</td></tr>
-          <tr class="group-end"><td class="col-label">MedSigLIP</td><td>430.4</td><td>84.5 ± 3.2</td><td>81.81 ± 4.64</td><td>94.42 ± 1.09</td></tr>
-          <tr class="ours"><td class="col-label">KD-OCT Teacher (ConvNeXtV2-L)</td><td>196.4</td><td class="best">92.6 ± 2.3</td><td class="best">92.9 ± 2.1</td><td class="best">98.1 ± 0.8</td></tr>
-          <tr class="ours"><td class="col-label">KD-OCT Student (EfficientNet-B2)</td><td class="best">7.7</td><td class="best">92.46 ± 1.36</td><td class="best">92.15 ± 1.29</td><td class="best">96.04 ± 0.78</td></tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide has-anim">
+      <div class="frame">
+        <div data-chart="results" class="anim-chart" aria-label="NEH three-class accuracy comparison"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 6.</span>
+        NEH three-class accuracy (hover for sensitivity, specificity, params). *Prior work.
+      </p>
     </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 1.</span>
-      Three-class NEH results with five-fold patient-level CV. *Reported from prior work. Bold: best in KD-OCT rows / compact param count.
-    </p>
+    <div class="paper-figure is-medium has-anim" style="margin-top:1.6rem;">
+      <div class="frame">
+        <div data-chart="params" class="anim-chart" aria-label="Parameter count comparison"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 7.</span>
+        Parameter budgets. Student is 25.5× smaller than teacher and far below MedSigLIP.
+      </p>
+    </div>
 
     <div class="reveal" style="margin-top:2.5rem;">
       <p class="section-kicker">Transfer</p>
@@ -909,45 +976,15 @@
         Without fine-tuning, teacher and student both reach 98.4% on the UCSD test set (normal / drusen / CNV / DME).
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table oct-table compact">
-        <thead>
-          <tr>
-            <th class="col-label">Model</th>
-            <th>Accuracy</th>
-            <th>Sensitivity</th>
-            <th>Specificity</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">Kaymak et al.*</td><td>97.1</td><td>98.4</td><td>99.6</td></tr>
-          <tr><td class="col-label">Hassan et al.* (w/ preprocess)</td><td>98.6</td><td>98.27</td><td>99.6</td></tr>
-          <tr class="group-end"><td class="col-label">FPN-VGG16*</td><td>98.4</td><td class="best">100</td><td>97.4</td></tr>
-          <tr class="ours"><td class="col-label">KD-OCT Teacher</td><td>98.4</td><td>98.45</td><td>99.47</td></tr>
-          <tr class="ours"><td class="col-label">KD-OCT Student</td><td class="best">98.4</td><td>98.40</td><td class="best">99.47</td></tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide has-anim">
+      <div class="frame">
+        <div data-chart="ucsd" class="anim-chart" aria-label="UCSD four-class accuracy comparison"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 8.</span>
+        UCSD four-class accuracy (hover for sensitivity / specificity). No fine-tune or preprocess for KD-OCT.
+      </p>
     </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 2.</span>
-      UCSD four-class test-set results (no preprocess for KD-OCT).
-    </p>
-  </div>
-</section>
-
-<section class="paper-section" id="takeaways">
-  <div class="inner">
-    <div class="reveal">
-      <p class="section-kicker">Conclusion</p>
-      <h2>Main Takeaways</h2>
-    </div>
-    <ul class="takeaways reveal">
-      <li>Cross-architecture KD: ConvNeXtV2-Large → EfficientNet-B2 for OCT AMD screening.</li>
-      <li>Near-teacher accuracy (~92-98%) with 25.5× parameter reduction (196.4M → 7.7M).</li>
-      <li>Patient-level CV on NEH; strong zero-shot-style transfer to UCSD four-class.</li>
-      <li>Focal loss, SWA, and heavy augmentations matter for teacher quality and student inheritance.</li>
-      <li>Designed for edge / portable OCT deployment in resource-limited clinics.</li>
-    </ul>
   </div>
 </section>
 
@@ -1051,6 +1088,7 @@
   });
 })();
 </script>
+<script src="static/js/kd-oct-charts.js?v=12"></script>
 
 </body>
 </html>

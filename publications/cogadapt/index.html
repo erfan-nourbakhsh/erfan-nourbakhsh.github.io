@@ -59,7 +59,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
-  <script defer src="static/js/cogadapt-charts.js"></script>
+  <script defer src="static/js/cogadapt-charts.js?v=13"></script>
 
   <script type="application/ld+json">
 {
@@ -707,6 +707,23 @@
     .anim-chart .chart-svg { display: block; width: 100%; height: auto; }
     .anim-chart .bar-label { transition: opacity 0.35s ease; }
     .anim-chart .grow-bar:hover { filter: brightness(1.08); cursor: crosshair; }
+    .anim-chart .mot-hit { cursor: crosshair; }
+    .anim-chart .mot-hit:hover .mot-panel { filter: brightness(1.03); }
+    .paper-figure.has-anim { opacity: 1; transform: none; max-width: 920px; }
+    .paper-figure.has-anim .frame { background: transparent; border: 0; box-shadow: none; padding: 0; }
+    @keyframes motWave {
+      from { stroke-dashoffset: 120; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes motPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+    .anim-chart.is-in .mot-wave { animation: motWave 1.6s ease-out both; }
+    .anim-chart.is-in .mot-q { animation: motPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-chart.is-in .mot-wave, .anim-chart.is-in .mot-q { animation: none; }
+    }
     .chart-legend { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; justify-content: center; margin: 0 0 0.55rem; font-size: 0.82rem; color: #5a454a; }
     .chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
     .chart-tip { position: absolute; z-index: 5; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease; background: #1a0f12; color: #fff; font-size: 0.78rem; line-height: 1.35; padding: 0.45rem 0.65rem; border-radius: 8px; box-shadow: 0 10px 24px rgba(26, 15, 18, 0.25); max-width: 220px; }
@@ -844,14 +861,14 @@
         Clinical ECG foundation models expect 12-lead hospital recordings. Wearable cognitive load datasets provide noisy 3-lead signals and a different task.
       </p>
     </div>
-    <div class="paper-figure is-medium">
+    <div class="paper-figure is-wide has-anim">
       <div class="frame">
-        <img class="live-fig" src="static/images/motivation.png"
-             alt="Clinical 12-lead ECG-FM versus wearable 3-lead cognitive load classifier, with adapting models question in between.">
+        <div class="anim-chart" data-chart="motivation"
+             aria-label="Clinical 12-lead ECG-FM versus wearable 3-lead cognitive load classifier"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 1.</span>
-        The challenge: pretrained foundation models expect 12-lead clinical ECG, but wearable cognitive load datasets provide only 3-lead recordings.
+        The challenge: pretrained foundation models expect 12-lead clinical ECG, but wearable cognitive load datasets provide only 3-lead recordings. Hover panels for details.
       </p>
     </div>
   </div>
