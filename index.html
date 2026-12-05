@@ -249,6 +249,155 @@ body {
     color: #ffffff;
 }
 
+
+.cv-btn {
+    margin-top: 14px;
+    width: 100%;
+    max-width: 320px;
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: var(--primary);
+    border-radius: 12px;
+    padding: 2px;
+    background: linear-gradient(120deg, #7b1e2b, #d4a017, #7b1e2b, #c45a3a);
+    background-size: 300% 300%;
+    animation: cv-float 3s ease-in-out infinite, cv-border-shift 4s linear infinite;
+    box-shadow: 0 6px 14px rgba(123, 30, 43, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.cv-btn-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #faf3f0 0%, #f3e4e7 55%, #efe0d6 100%);
+    overflow: hidden;
+}
+
+.cv-btn-inner::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -30%;
+    width: 40%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-18deg) translateX(-120%);
+    animation: cv-sweep 2.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.cv-btn-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    border: 1px solid #e0c8cc;
+    color: var(--primary);
+    animation: cv-icon-bob 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.cv-btn-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.cv-btn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.05;
+    gap: 2px;
+}
+
+.cv-btn-label {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cv-btn-sub {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.72;
+}
+
+.cv-btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(123, 30, 43, 0.22);
+    animation: cv-border-shift 1.2s linear infinite;
+}
+
+.cv-btn:hover .cv-btn-inner {
+    background: var(--primary);
+}
+
+.cv-btn:hover .cv-btn-inner::after {
+    animation-duration: 1.1s;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.cv-btn:hover .cv-btn-icon {
+    animation: cv-icon-drop 0.55s ease infinite;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.cv-btn:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+@keyframes cv-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes cv-border-shift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+@keyframes cv-sweep {
+    0%, 35% { transform: skewX(-18deg) translateX(-140%); }
+    65%, 100% { transform: skewX(-18deg) translateX(320%); }
+}
+
+@keyframes cv-icon-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(2px); }
+}
+
+@keyframes cv-icon-drop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(3px); }
+    70% { transform: translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-btn,
+    .cv-btn-inner::after,
+    .cv-btn-icon {
+        animation: none;
+    }
+}
+
 .section {
     margin-top: 60px;
 }
@@ -496,6 +645,17 @@ body {
                     <img src="assets/images/icons/email.png" alt="Email Icon"> Email
                 </a>
             </div>
+            <a class="cv-btn" href="assets/documents/CV_ErfanNourbakhsh.pdf" target="_blank" rel="noopener" download aria-label="Download CV PDF">
+                <span class="cv-btn-inner">
+                    <span class="cv-btn-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+                    </span>
+                    <span class="cv-btn-text">
+                        <span class="cv-btn-label">CV</span>
+                        <span class="cv-btn-sub">Download PDF</span>
+                    </span>
+                </span>
+            </a>
         </div>
 
         <div>
