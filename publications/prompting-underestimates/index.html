@@ -55,6 +55,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
+  <script defer src="static/js/pu-charts.js"></script>
 
   <script type="application/ld+json">
 {
@@ -705,6 +706,95 @@
       pointer-events: none;
       filter: grayscale(0.25);
     }
+
+    /* Animated charts + facts */
+    .anim-chart { position: relative; width: 100%; margin: 0.4rem auto 0.2rem; }
+    .anim-chart .chart-frame {
+      background: linear-gradient(180deg, #fff 0%, #fbf5f6 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12);
+      border-radius: 16px;
+      padding: 0.85rem 0.75rem 0.65rem;
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .anim-chart .chart-svg { display: block; width: 100%; height: auto; }
+    .anim-chart .bar-label, .anim-chart .pop-mark, .anim-chart .box-anim { transition: opacity 0.35s ease; }
+    .anim-chart .grow-bar:hover { filter: brightness(1.08); cursor: crosshair; }
+    .chart-legend {
+      display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; justify-content: center;
+      margin: 0 0 0.55rem; font-size: 0.82rem; color: #5a454a;
+    }
+    .chart-legend i {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 0.35rem; vertical-align: -1px;
+    }
+    .chart-tip {
+      position: absolute; z-index: 5; pointer-events: none; opacity: 0;
+      transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease;
+      background: #1a0f12; color: #fff; font-size: 0.78rem; line-height: 1.35;
+      padding: 0.45rem 0.65rem; border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(26, 15, 18, 0.25); max-width: 220px;
+    }
+    .chart-tip.is-on { opacity: 1; transform: none; }
+    .chart-tip b { color: #f6e9eb; }
+    .highlight-band { position: relative; max-width: 960px; margin: 2.2rem auto 0; padding: 0 0.25rem; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .fact {
+      padding: 1.25rem 1.2rem 1.15rem;
+      background: linear-gradient(165deg, #fff 0%, #fbf3f4 100%);
+      border: 1px solid rgba(123, 30, 43, 0.14); border-radius: 16px; text-align: left;
+      box-shadow: 0 10px 28px rgba(123, 30, 43, 0.06);
+      transform: translateY(18px); opacity: 0;
+      transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .fact.is-in { transform: none; opacity: 1; }
+    .fact:nth-child(2) { transition-delay: 0.08s; }
+    .fact:nth-child(3) { transition-delay: 0.16s; }
+    .fact:hover {
+      border-color: rgba(123, 30, 43, 0.35);
+      box-shadow: 0 16px 36px rgba(123, 30, 43, 0.14);
+      transform: translateY(-3px);
+    }
+    .fact .big {
+      font-family: Castoro, Georgia, serif; font-weight: 700;
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem); line-height: 1;
+      color: var(--teal-deep); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .fact .big.rose { color: var(--coral); }
+    .fact .big.ink { color: var(--ink); }
+    .fact p { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #6b555a; }
+    .hero-claim {
+      max-width: 640px; margin: 1.35rem auto 0; text-align: center;
+      font-size: 1.05rem; line-height: 1.55; color: #5a454a;
+    }
+    .hero-claim strong { color: var(--teal-deep); }
+    .cliff {
+      margin: 1.5rem auto 0.4rem; max-width: 920px; padding: 1.15rem 1.2rem 1rem;
+      background: #fff; border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .cliffnote {
+      display: flex; gap: 0.45rem 1.5rem; flex-wrap: wrap; align-items: baseline;
+      margin: 0 0 0.95rem; font-size: 0.92rem; color: #6b555a;
+    }
+    .cliffnote b {
+      font-family: Castoro, Georgia, serif; font-weight: 700; font-size: 1.28rem;
+      line-height: 1; color: var(--teal-deep);
+    }
+    .cliffnote b.prompt { color: #8a7075; font-size: 1.1rem; }
+    .paper-figure.is-in img.live-fig { animation: figIn 0.9s var(--ease) both; }
+    @keyframes figIn {
+      from { opacity: 0; transform: scale(0.97) translateY(12px); filter: saturate(0.7); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+    @media screen and (max-width: 768px) {
+      .facts { grid-template-columns: 1fr; }
+      .fact:nth-child(2), .fact:nth-child(3) { transition-delay: 0s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fact, .paper-figure, .reveal { transition: none !important; }
+      .fact { opacity: 1; transform: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -719,7 +809,6 @@
   <a href="#results" data-section="results" title="Results"></a>
   <a href="#layers" data-section="layers" title="Layers"></a>
   <a href="#stability" data-section="stability" title="Stability"></a>
-  <a href="#takeaways" data-section="takeaways" title="Takeaways"></a>
 </nav>
 
 <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
@@ -770,6 +859,26 @@
         </a>
       </span>
     </div>
+
+    <p class="hero-claim reveal">
+      Probing frozen LLMs beats prompting on time-series classification.
+    </p>
+    <div class="highlight-band">
+      <div class="facts">
+        <div class="fact" data-fact>
+          <div class="big" data-count="0.67" data-decimals="2">0.00</div>
+          <p>Best probe avg F1 (Qwen, multimodal).</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big rose" data-count="0.43" data-prefix="+" data-decimals="2">+0.00</div>
+          <p>F1 gain over prompting (same models).</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big ink" data-count="6" data-decimals="0">0</div>
+          <p>Datasets where probes jump past near-chance prompts.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -784,7 +893,7 @@
     </div>
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/motivation.png" alt="Main idea: prompting underestimates what probes recover from LLM representations.">
+        <img class="live-fig" src="static/images/motivation.png" alt="Main idea: prompting underestimates what probes recover from LLM representations.">
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 1.</span>
@@ -821,7 +930,7 @@
     </div>
     <div class="paper-figure is-wide">
       <div class="frame">
-        <img src="static/images/overview.png"
+        <img class="live-fig" src="static/images/overview.png"
              alt="Overview of prompting versus probing paradigms for time series with digit and visual modalities.">
       </div>
       <p class="fig-caption">
@@ -841,32 +950,17 @@
         On <em>dv</em>, probes jump F1 from ~0.15-0.26 to ~0.61-0.67 and compete with Attend / TS2Vec / Moment. Prompting stays near chance.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table ts-table">
-        <thead>
-          <tr>
-            <th class="col-label">Method</th>
-            <th>CTU</th><th>EMG</th><th>HAD</th><th>HAR</th><th>RWC</th><th>TEE</th><th>Avg</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">Attend</td><td>.848</td><td>.985</td><td>.732</td><td>.933</td><td>.726</td><td>.524</td><td>.791</td></tr>
-          <tr><td class="col-label">TS2Vec</td><td>.631</td><td>.933</td><td>.667</td><td>.865</td><td>.672</td><td>.794</td><td>.761</td></tr>
-          <tr><td class="col-label">Moment</td><td>.660</td><td>1.00</td><td>.671</td><td>.878</td><td>.778</td><td>.564</td><td>.758</td></tr>
-          <tr><td class="col-label">OneFitsAll</td><td>.587</td><td>.296</td><td>.681</td><td>.885</td><td>.790</td><td>.475</td><td>.615</td></tr>
-          <tr class="group-end"><td class="col-label">InstructTime</td><td>.627</td><td>.167</td><td>.278</td><td>.527</td><td>.434</td><td>.235</td><td>.378</td></tr>
-          <tr><td class="col-label">Llama RP</td><td>.640</td><td>1.00</td><td>.406</td><td>.723</td><td>.672</td><td>.223</td><td class="best">.611</td></tr>
-          <tr class="group-end"><td class="col-label">Llama PBC</td><td>.356</td><td>.175</td><td>.033</td><td>.111</td><td>.190</td><td>.036</td><td>.150</td></tr>
-          <tr class="ours"><td class="col-label">Mistral RP</td><td>.684</td><td>.933</td><td>.438</td><td>.730</td><td>.645</td><td>.462</td><td class="best">.649</td></tr>
-          <tr class="group-end"><td class="col-label">Mistral PBC</td><td>.548</td><td>.393</td><td>.021</td><td>.127</td><td>.190</td><td>.288</td><td>.261</td></tr>
-          <tr class="ours"><td class="col-label">Qwen RP</td><td>.676</td><td>1.00</td><td>.374</td><td>.737</td><td>.656</td><td>.592</td><td class="best">.672</td></tr>
-          <tr><td class="col-label">Qwen PBC</td><td>.324</td><td>.413</td><td>.016</td><td>.174</td><td>.222</td><td>.304</td><td>.242</td></tr>
-        </tbody>
-      </table>
+    <div class="cliff reveal">
+      <p class="cliffnote">
+        <span>Best probe: <b>0.67</b></span>
+        <span>Best prompt: <b class="prompt">0.26</b></span>
+        <span>SoTA Attend: <b>0.79</b></span>
+      </p>
+      <div class="anim-chart" data-chart="results" aria-label="Prompt vs probe vs SoTA average F1"></div>
     </div>
     <p class="fig-caption reveal">
-      <span class="fig-label">Table 1.</span>
-      Macro F1 across datasets. Prompt (PBC) and Probe (RP) results for the <em>dv</em> modality. Bold: probe averages.
+      <span class="fig-label">Figure 3.</span>
+      Average macro F1 on multimodal inputs: prompt (PBC) vs probe (RP) vs specialized time-series models.
     </p>
   </div>
 </section>
@@ -882,21 +976,19 @@
     </div>
     <div class="paper-figure is-wide">
       <div class="frame">
-        <img src="static/images/layerwise.png"
-             alt="Layer-wise probe macro F1 for Mistral and Qwen across modalities.">
+        <div class="anim-chart" data-chart="layerwise" aria-label="Layer-wise probe macro F1 for Mistral and Qwen"></div>
       </div>
       <p class="fig-caption">
-        <span class="fig-label">Figure 3.</span>
+        <span class="fig-label">Figure 4.</span>
         Layer-wise probe macro F1 for Mistral and Qwen across modalities.
       </p>
     </div>
     <div class="paper-figure is-wide" style="margin-top:2.2rem;">
       <div class="frame">
-        <img src="static/images/random_qwen.png"
-             alt="Layer-wise F1 for Qwen versus randomly initialized weights.">
+        <div class="anim-chart" data-chart="random" aria-label="Qwen vs random weights layer-wise F1"></div>
       </div>
       <p class="fig-caption">
-        <span class="fig-label">Figure 4.</span>
+        <span class="fig-label">Figure 5.</span>
         Layer-wise macro F1 of probes for Qwen versus the same model with randomly initialized weights.
       </p>
     </div>
@@ -914,32 +1006,16 @@
     </div>
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/boxwhisp.png"
-             alt="Prompt-based macro F1 distributions by input modality.">
+        <div class="anim-chart" data-chart="box" aria-label="Prompt F1 distributions by modality"></div>
       </div>
       <p class="fig-caption">
-        <span class="fig-label">Figure 5.</span>
-        Prompt-based macro F1 distributions by input modalities, showing a bit more stable performance for visual-only prompting.
+        <span class="fig-label">Figure 6.</span>
+        Prompt-based macro F1 by modality. Visual-only prompts are a bit more stable, still far below probes.
       </p>
     </div>
   </div>
 </section>
 
-<section class="paper-section is-alt" id="takeaways">
-  <div class="inner">
-    <div class="reveal">
-      <p class="section-kicker">Conclusion</p>
-      <h2>Main Takeaways</h2>
-    </div>
-    <ul class="takeaways reveal">
-      <li>PBC is not a reliable measure of LLM capability for time-series classification.</li>
-      <li>Linear probes raise average F1 from ~0.15-0.26 to ~0.61-0.67 and can match/beat SoTA TS models.</li>
-      <li>Temporal structure emerges early; pretrained weights refine deeper layers.</li>
-      <li>Visual and multimodal inputs help both paradigms; probing remains far stronger.</li>
-      <li>Gap is access (decoding interface), not absence of useful representations.</li>
-    </ul>
-  </div>
-</section>
 
 <section id="BibTeX">
   <div class="container is-max-desktop content">
@@ -1005,6 +1081,34 @@
 
   figures.forEach(el => io.observe(el));
   reveals.forEach(el => io.observe(el));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function easeOutCubic(tt) { return 1 - Math.pow(1 - tt, 3); }
+  function animateCount(el, dur) {
+    const target = parseFloat(el.dataset.count || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = prefix + target.toFixed(decimals) + suffix; return; }
+    const start = performance.now();
+    function frame(now) {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = prefix + (target * easeOutCubic(p)).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  const factIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      const num = e.target.querySelector('[data-count]');
+      if (num && !num.dataset.done) { num.dataset.done = '1'; animateCount(num, 1100); }
+      factIo.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('[data-fact]').forEach(el => factIo.observe(el));
+
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

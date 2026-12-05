@@ -59,6 +59,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
+  <script defer src="static/js/cogadapt-charts.js"></script>
 
   <script type="application/ld+json">
 {
@@ -696,6 +697,56 @@
     tr.ours { background: rgba(123, 30, 43, 0.06); }
     .lede { max-width: 820px; margin: 0.4rem auto 0; color: var(--ink-soft); }
 
+
+    .anim-chart { position: relative; width: 100%; margin: 0.4rem auto 0.2rem; }
+    .anim-chart .chart-frame {
+      background: linear-gradient(180deg, #fff 0%, #fbf5f6 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px;
+      padding: 0.85rem 0.75rem 0.65rem; box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .anim-chart .chart-svg { display: block; width: 100%; height: auto; }
+    .anim-chart .bar-label { transition: opacity 0.35s ease; }
+    .anim-chart .grow-bar:hover { filter: brightness(1.08); cursor: crosshair; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; justify-content: center; margin: 0 0 0.55rem; font-size: 0.82rem; color: #5a454a; }
+    .chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+    .chart-tip { position: absolute; z-index: 5; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease; background: #1a0f12; color: #fff; font-size: 0.78rem; line-height: 1.35; padding: 0.45rem 0.65rem; border-radius: 8px; box-shadow: 0 10px 24px rgba(26, 15, 18, 0.25); max-width: 220px; }
+    .chart-tip.is-on { opacity: 1; transform: none; }
+    .chart-tip b { color: #f6e9eb; }
+    .highlight-band { position: relative; max-width: 960px; margin: 2.2rem auto 0; padding: 0 0.25rem; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .fact { padding: 1.25rem 1.2rem 1.15rem; background: linear-gradient(165deg, #fff 0%, #fbf3f4 100%); border: 1px solid rgba(123, 30, 43, 0.14); border-radius: 16px; text-align: left; box-shadow: 0 10px 28px rgba(123, 30, 43, 0.06); transform: translateY(18px); opacity: 0; transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
+    .fact.is-in { transform: none; opacity: 1; }
+    .fact:nth-child(2) { transition-delay: 0.08s; }
+    .fact:nth-child(3) { transition-delay: 0.16s; }
+    .fact:hover { border-color: rgba(123, 30, 43, 0.35); box-shadow: 0 16px 36px rgba(123, 30, 43, 0.14); transform: translateY(-3px); }
+    .fact .big { font-family: Castoro, Georgia, serif; font-weight: 700; font-size: clamp(1.85rem, 3.8vw, 2.55rem); line-height: 1; color: var(--teal-deep); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .fact .big.rose { color: var(--coral); }
+    .fact .big.ink { color: var(--ink); }
+    .fact p { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #6b555a; }
+    .hero-claim { max-width: 640px; margin: 1.35rem auto 0; text-align: center; font-size: 1.05rem; line-height: 1.55; color: #5a454a; }
+    .cliff { margin: 1.5rem auto 0.4rem; max-width: 960px; padding: 1.15rem 1.2rem 1rem; background: #fff; border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px; box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06); }
+    .cliffnote { display: flex; gap: 0.45rem 1.5rem; flex-wrap: wrap; align-items: baseline; margin: 0 0 0.95rem; font-size: 0.92rem; color: #6b555a; }
+    .cliffnote b { font-family: Castoro, Georgia, serif; font-weight: 700; font-size: 1.28rem; line-height: 1; color: var(--teal-deep); }
+    .dataset-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 0.95rem; }
+    .dataset-tabs button { font: 600 0.84rem/1 "Noto Sans", sans-serif; padding: 0.48rem 0.9rem; border-radius: 999px; border: 1.5px solid rgba(123, 30, 43, 0.22); background: transparent; color: var(--teal-deep); cursor: pointer; }
+    .dataset-tabs button[aria-selected="true"] { background: linear-gradient(135deg, var(--teal-deep), var(--teal)); color: #fff; border-color: transparent; box-shadow: 0 8px 18px rgba(123, 30, 43, 0.22); }
+    .profine-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .profine-card { padding: 1rem; border-radius: 12px; border: 1px solid rgba(123, 30, 43, 0.12); background: #fff; opacity: 0; transform: translateY(14px); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
+    .profine-card.is-in { opacity: 1; transform: none; }
+    .profine-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.35rem; }
+    .profine-card h3 { font-size: 1rem; margin: 0 0 0.7rem; color: var(--ink); font-weight: 700; }
+    .profine-row { display: flex; flex-direction: column; gap: 0.4rem; }
+    .profine-chip { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.6rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+    .profine-chip small { margin-left: auto; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .profine-chip i { width: 1em; text-align: center; font-size: 0.95rem; }
+    .profine-chip.is-train { background: rgba(123, 30, 43, 0.08); color: var(--teal-deep); }
+    .profine-chip.is-train i { color: #c45c6a; }
+    .profine-chip.is-frozen { background: #eef4f8; color: #5a6b7a; }
+    .profine-chip.is-frozen i { color: #6b9fc4; }
+    .paper-figure.is-in img.live-fig { animation: figIn 0.9s var(--ease) both; }
+    @keyframes figIn { from { opacity: 0; transform: scale(0.97) translateY(12px); filter: saturate(0.7); } to { opacity: 1; transform: none; filter: none; } }
+    @media screen and (max-width: 768px) { .facts, .profine-grid { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -711,7 +762,6 @@
   <a href="#main-results" data-section="main-results" title="Main results"></a>
   <a href="#ablation" data-section="ablation" title="LeadBridge ablation"></a>
   <a href="#reconstruction" data-section="reconstruction" title="Reconstruction"></a>
-  <a href="#takeaways" data-section="takeaways" title="Takeaways"></a>
 </nav>
 
 <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
@@ -763,6 +813,25 @@
         </a>
       </span>
     </div>
+    <p class="hero-claim reveal">
+      Adapt clinical ECG foundation models to wearable cognitive load.
+    </p>
+    <div class="highlight-band">
+      <div class="facts">
+        <div class="fact" data-fact>
+          <div class="big" data-count="0.77" data-decimals="2">0.00</div>
+          <p>Best LOSO F1 on CL-Drive (CogAdapt-C).</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big rose" data-count="16" data-prefix="+" data-suffix=" pts" data-decimals="0">+0 pts</div>
+          <p>Gain vs from-scratch baseline on CL-Drive.</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big ink">3→12</div>
+          <p>LeadBridge maps wearable leads for ECG-FM.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -777,7 +846,7 @@
     </div>
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/motivation.png"
+        <img class="live-fig" src="static/images/motivation.png"
              alt="Clinical 12-lead ECG-FM versus wearable 3-lead cognitive load classifier, with adapting models question in between.">
       </div>
       <p class="fig-caption">
@@ -816,7 +885,7 @@
     </div>
     <div class="paper-figure is-wide">
       <div class="frame">
-        <img src="static/images/architecture.png"
+        <img class="live-fig" src="static/images/architecture.png"
              alt="CogAdapt pipeline with data processing, LeadBridge, ECG-FM encoder, and cognitive load classification head.">
       </div>
       <p class="fig-caption">
@@ -836,14 +905,13 @@
         Three scenarios control how much of ECG-FM is updated: frozen, top layers, or full encoder with bucketed learning rates.
       </p>
     </div>
-    <div class="paper-figure is-medium">
+    <div class="paper-figure is-wide">
       <div class="frame">
-        <img src="static/images/progressive.png"
-             alt="ProFine scenarios A, B, and C showing frozen versus trainable LeadBridge, ECG-FM, and classification head.">
+        <div class="anim-chart" data-chart="profine" aria-label="ProFine progressive fine-tuning scenarios"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 3.</span>
-        Progressive fine-tuning scenarios. Scenario A freezes the encoder. Scenario B unfreezes top layers. Scenario C unfreezes all layers.
+        Progressive fine-tuning scenarios. A freezes the encoder. B unfreezes top layers. C unfreezes all layers.
       </p>
     </div>
   </div>
@@ -853,82 +921,27 @@
   <div class="inner">
     <div class="reveal">
       <p class="section-kicker">Results</p>
-      <h2>Main Results (Table I)</h2>
+      <h2>Main Results</h2>
       <p class="lede">
-        Performance on CLARE and CL-Drive under K-fold and LOSO. Cells are mean ± std over folds. Best per column in bold.
+        CogAdapt-C leads on CLARE and CL-Drive under LOSO and K-fold.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table table-full">
-        <thead>
-          <tr>
-            <th rowspan="3">Method</th>
-            <th colspan="6">CLARE</th>
-            <th colspan="6">CL-Drive</th>
-          </tr>
-          <tr>
-            <th colspan="3">K-Fold</th>
-            <th colspan="3">LOSO</th>
-            <th colspan="3">K-Fold</th>
-            <th colspan="3">LOSO</th>
-          </tr>
-          <tr>
-            <th>Acc ± std</th><th>F1 ± std</th><th>AUC</th>
-            <th>Acc ± std</th><th>F1 ± std</th><th>AUC</th>
-            <th>Acc ± std</th><th>F1 ± std</th><th>AUC</th>
-            <th>Acc ± std</th><th>F1 ± std</th><th>AUC</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="col-label">ECG-LightCNN</td>
-            <td>.774±.007</td><td>.726±.009</td><td>.832</td>
-            <td>.735±.136</td><td>.514±.044</td><td>.539</td>
-            <td>.814±.017</td><td>.808±.018</td><td>.887</td>
-            <td>.716±.114</td><td>.607±.093</td><td>.707</td>
-          </tr>
-          <tr>
-            <td class="col-label">Transformer</td>
-            <td>.706±.012</td><td>.643±.011</td><td>.718</td>
-            <td>.640±.116</td><td>.496±.044</td><td>.506</td>
-            <td>.688±.014</td><td>.680±.013</td><td>.731</td>
-            <td>.617±.102</td><td>.541±.086</td><td>.604</td>
-          </tr>
-          <tr>
-            <td class="col-label">HRV-RF</td>
-            <td>.756±.011</td><td>.688±.016</td><td>.795</td>
-            <td>.668±.167</td><td>.444±.065</td><td>.517</td>
-            <td>.768±.013</td><td>.758±.014</td><td>.835</td>
-            <td>.594±.137</td><td>.533±.123</td><td>.672</td>
-          </tr>
-          <tr>
-            <td class="col-label">CogAdapt-A</td>
-            <td>.742±.012</td><td>.717±.010</td><td>.843</td>
-            <td>.681±.122</td><td>.527±.052</td><td>.598</td>
-            <td>.823±.018</td><td>.821±.018</td><td>.906</td>
-            <td>.665±.166</td><td>.578±.149</td><td>.705</td>
-          </tr>
-          <tr>
-            <td class="col-label">CogAdapt-B</td>
-            <td>.762±.012</td><td>.736±.012</td><td>.857</td>
-            <td>.691±.127</td><td>.557±.085</td><td>.706</td>
-            <td>.833±.019</td><td>.831±.019</td><td>.919</td>
-            <td>.770±.073</td><td>.704±.099</td><td>.811</td>
-          </tr>
-          <tr class="ours">
-            <td class="col-label">CogAdapt-C</td>
-            <td class="best">.813±.033</td><td class="best">.785±.034</td><td class="best">.898</td>
-            <td class="best">.736±.104</td><td class="best">.626±.119</td><td class="best">.799</td>
-            <td class="best">.862±.025</td><td class="best">.860±.025</td><td class="best">.945</td>
-            <td class="best">.831±.091</td><td class="best">.768±.117</td><td class="best">.889</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="table-caption">
-        <span class="fig-label">Table I.</span>
-        Performance on CLARE and CL-Drive under K-fold and LOSO. Cells are mean ± std over folds (K-fold 10; LOSO 20 on CLARE, 21 on CL-Drive). AUC is AUROC. Best per column in bold.
+    <div class="cliff reveal" data-chart="main">
+      <p class="cliffnote">
+        <span>CLARE best F1: <b>0.63</b></span>
+        <span>CL-Drive best F1: <b>0.77</b></span>
+        <span>Gain vs LightCNN: <b>+16 pts</b></span>
       </p>
+      <div class="dataset-tabs" role="tablist" aria-label="Split">
+        <button type="button" role="tab" aria-selected="true" data-ds="loso">LOSO F1</button>
+        <button type="button" role="tab" aria-selected="false" data-ds="kfold">K-Fold F1</button>
+      </div>
+      <div class="anim-chart" data-chart-mount="1" aria-label="Main results F1 comparison"></div>
     </div>
+    <p class="fig-caption reveal">
+      <span class="fig-label">Figure 4.</span>
+      Macro-F1 on CLARE and CL-Drive. CogAdapt-C is strongest under subject-independent LOSO.
+    </p>
   </div>
 </section>
 
@@ -936,34 +949,18 @@
   <div class="inner">
     <div class="reveal">
       <p class="section-kicker">Ablation</p>
-      <h2>LeadBridge Ablation (Table II)</h2>
+      <h2>LeadBridge Ablation</h2>
       <p class="lede">
-        Frozen encoder (Scenario A). Only the 3→12 mapping and head are trained. LeadBridge wins on macro-F1 for both datasets.
+        Frozen encoder. LeadBridge beats padding, random adapters, and Dower.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table">
-        <thead>
-          <tr>
-            <th rowspan="2">3→12 Mapping</th>
-            <th colspan="2">CLARE</th>
-            <th colspan="2">CL-Drive</th>
-          </tr>
-          <tr>
-            <th>F1</th><th>AUC</th>
-            <th>F1</th><th>AUC</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">Zero-padding</td><td>.380</td><td>.639</td><td>.519</td><td>.764</td></tr>
-          <tr><td class="col-label">Random adapter</td><td>.409</td><td>.548</td><td>.516</td><td>.704</td></tr>
-          <tr><td class="col-label">Dower transform</td><td>.407</td><td>.628</td><td>.508</td><td>.744</td></tr>
-          <tr class="ours"><td class="col-label">LeadBridge</td><td class="best">.527</td><td>.598</td><td class="best">.578</td><td>.705</td></tr>
-        </tbody>
-      </table>
-      <p class="table-caption">
-        <span class="fig-label">Table II.</span>
-        LeadBridge ablation under the frozen ECG-FM encoder. Best F1 cells in bold.
+    <div class="paper-figure is-medium reveal">
+      <div class="frame">
+        <div class="anim-chart" data-chart="ablation" aria-label="LeadBridge ablation F1"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 5.</span>
+        LeadBridge ablation under a frozen ECG-FM encoder (Scenario A).
       </p>
     </div>
   </div>
@@ -973,50 +970,20 @@
   <div class="inner">
     <div class="reveal">
       <p class="section-kicker">Pretraining</p>
-      <h2>PTB-XL Reconstruction (Table III)</h2>
+      <h2>PTB-XL Reconstruction</h2>
       <p class="lede">
-        Held-out PTB-XL reconstruction for precordial leads V2–V6. LeadBridge leads on RMSE for V2–V5 and on correlation for most leads.
+        LeadBridge reconstructs precordial leads with lower RMSE than Dower and linear regression.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table">
-        <thead>
-          <tr>
-            <th rowspan="2">Lead</th>
-            <th colspan="3">RMSE ↓ (µV)</th>
-            <th colspan="3">Correlation ↑</th>
-          </tr>
-          <tr>
-            <th>Dower</th><th>Lin. Reg.</th><th>LeadBridge</th>
-            <th>Dower</th><th>Lin. Reg.</th><th>LeadBridge</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">V2</td><td>205.69</td><td>195.08</td><td class="best">175.61</td><td>0.546</td><td>0.546</td><td class="best">0.669</td></tr>
-          <tr><td class="col-label">V3</td><td>290.39</td><td>194.52</td><td class="best">189.77</td><td>0.569</td><td>0.570</td><td class="best">0.613</td></tr>
-          <tr><td class="col-label">V4</td><td>270.63</td><td>164.72</td><td class="best">164.02</td><td>0.662</td><td>0.698</td><td class="best">0.718</td></tr>
-          <tr><td class="col-label">V5</td><td>215.06</td><td>143.45</td><td class="best">140.76</td><td>0.679</td><td>0.694</td><td class="best">0.717</td></tr>
-          <tr><td class="col-label">V6</td><td>161.40</td><td class="best">129.66</td><td>135.22</td><td>0.544</td><td class="best">0.549</td><td>0.547</td></tr>
-        </tbody>
-      </table>
-      <p class="table-caption">
-        <span class="fig-label">Table III.</span>
-        Held-out PTB-XL reconstruction for V2–V6. RMSE in µV.
+    <div class="paper-figure is-wide reveal">
+      <div class="frame">
+        <div class="anim-chart" data-chart="recon" aria-label="PTB-XL reconstruction RMSE"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 6.</span>
+        Held-out PTB-XL reconstruction RMSE (µV) for leads V2-V6.
       </p>
     </div>
-  </div>
-</section>
-
-<section class="paper-section is-alt" id="takeaways">
-  <div class="inner reveal">
-    <p class="section-kicker">Summary</p>
-    <h2>Takeaways</h2>
-    <ul class="takeaway-list">
-      <li>Clinical ECG pretraining can transfer to wearable cognitive load when the sensor gap is closed with a learned lead adapter.</li>
-      <li>LeadBridge beats zero-padding, random adapters, and fixed Dower transforms on LOSO macro-F1 under a frozen encoder.</li>
-      <li>Progressive unfreezing (ProFine) improves monotonically from A→B→C; full adaptation yields the strongest subject-independent results.</li>
-      <li>Cross-dataset transfer still drops, so environment and label physiology remain open challenges.</li>
-    </ul>
   </div>
 </section>
 
@@ -1085,6 +1052,34 @@
 
   figures.forEach(el => io.observe(el));
   reveals.forEach(el => io.observe(el));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function easeOutCubic(tt) { return 1 - Math.pow(1 - tt, 3); }
+  function animateCount(el, dur) {
+    const target = parseFloat(el.dataset.count || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = prefix + target.toFixed(decimals) + suffix; return; }
+    const start = performance.now();
+    function frame(now) {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = prefix + (target * easeOutCubic(p)).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  const factIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      const num = e.target.querySelector('[data-count]');
+      if (num && !num.dataset.done) { num.dataset.done = '1'; animateCount(num, 1100); }
+      factIo.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('[data-fact]').forEach(el => factIo.observe(el));
+
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

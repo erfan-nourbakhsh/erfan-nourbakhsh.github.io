@@ -56,6 +56,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
+  <script defer src="static/js/medprob-charts.js"></script>
 
   <script type="application/ld+json">
 {
@@ -437,6 +438,13 @@
       height: auto;
       background: transparent;
     }
+    .paper-figure.is-in img.live-fig {
+      animation: figIn 0.9s var(--ease) both;
+    }
+    @keyframes figIn {
+      from { opacity: 0; transform: scale(0.97) translateY(12px); filter: saturate(0.7); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
 
     .fig-caption,
     .table-lead {
@@ -533,7 +541,7 @@
       border-bottom: 1px solid rgba(26, 15, 18, 0.22);
     }
     table.paper-table tr.medprob {
-      background: rgba(37, 99, 235, 0.08);
+      background: rgba(123, 30, 43, 0.08);
     }
     table.paper-table .neg { color: #c0392b; font-weight: 600; }
     table.paper-table .pos { color: #1e7a46; font-weight: 600; }
@@ -650,6 +658,293 @@
       transform: none;
     }
 
+
+
+    /* Animated SVG charts */
+    .anim-chart {
+      position: relative;
+      width: 100%;
+      margin: 0.4rem auto 0.2rem;
+    }
+    .anim-chart .chart-frame {
+      background: linear-gradient(180deg, #fff 0%, #fbf5f6 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12);
+      border-radius: 16px;
+      padding: 0.85rem 0.75rem 0.65rem;
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .anim-chart .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .anim-chart .grow-bar,
+    .anim-chart .grow-bar-h,
+    .anim-chart .grow-range {
+      transition: y 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  x 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  y2 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-chart .bar-label,
+    .anim-chart .pop-mark,
+    .anim-chart .err-whisker {
+      transition: opacity 0.35s ease;
+    }
+    .anim-chart .grow-bar:hover,
+    .anim-chart .grow-bar-h:hover {
+      filter: brightness(1.08);
+      cursor: crosshair;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      justify-content: center;
+      margin: 0 0 0.55rem;
+      font-size: 0.82rem;
+      color: #5a454a;
+    }
+    .chart-legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 0.35rem;
+      vertical-align: -1px;
+    }
+    .chart-tip {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      background: #1a0f12;
+      color: #fff;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(26, 15, 18, 0.25);
+      max-width: 220px;
+    }
+    .chart-tip.is-on { opacity: 1; transform: none; }
+    .chart-tip b { color: #f6e9eb; }
+
+    .paper-figure .frame:has(.anim-chart) {
+      background: transparent;
+    }
+
+    /* -- Interactive highlight facts (GoldiBench-style) -- */
+    .highlight-band {
+      position: relative;
+      max-width: 960px;
+      margin: 2.2rem auto 0;
+      padding: 0 0.25rem;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .fact {
+      padding: 1.25rem 1.2rem 1.15rem;
+      background: linear-gradient(165deg, #fff 0%, #fbf3f4 100%);
+      border: 1px solid rgba(123, 30, 43, 0.14);
+      border-radius: 16px;
+      text-align: left;
+      box-shadow: 0 10px 28px rgba(123, 30, 43, 0.06);
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .fact.is-in {
+      transform: none;
+      opacity: 1;
+    }
+    .fact:nth-child(2) { transition-delay: 0.08s; }
+    .fact:nth-child(3) { transition-delay: 0.16s; }
+    .fact:hover {
+      border-color: rgba(123, 30, 43, 0.35);
+      box-shadow: 0 16px 36px rgba(123, 30, 43, 0.14);
+      transform: translateY(-3px);
+    }
+    .fact .big {
+      font-family: Castoro, Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+      line-height: 1;
+      color: var(--teal-deep);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .fact .big.rose { color: var(--coral); }
+    .fact .big.ink { color: var(--ink); }
+    .fact p {
+      margin: 0.55rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #6b555a;
+    }
+    .fact p em { font-style: italic; color: var(--teal-deep); }
+
+    /* -- Animated comparison bars -- */
+    .cliff {
+      margin: 1.5rem auto 0.4rem;
+      max-width: 920px;
+      padding: 1.15rem 1.2rem 1rem;
+      background: #fff;
+      border: 1px solid rgba(123, 30, 43, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .cliffnote {
+      display: flex;
+      gap: 0.45rem 1.5rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin: 0 0 0.95rem;
+      font-size: 0.92rem;
+      color: #6b555a;
+    }
+    .cliffnote b {
+      font-family: Castoro, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.28rem;
+      line-height: 1;
+      color: var(--teal-deep);
+    }
+    .cliffnote b.prompt { color: #8a7075; font-size: 1.1rem; }
+    .cliffnote b.rose { color: var(--coral); }
+    .dataset-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin: 0 0 0.95rem;
+    }
+    .dataset-tabs button {
+      font: 600 0.84rem/1 "Noto Sans", sans-serif;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(123, 30, 43, 0.22);
+      background: transparent;
+      color: var(--teal-deep);
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .dataset-tabs button:hover { transform: translateY(-1px); border-color: var(--teal); }
+    .dataset-tabs button[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--teal-deep), var(--teal));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(123, 30, 43, 0.22);
+    }
+    .bars-wrap { overflow-x: auto; }
+    table.bars {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.bars th {
+      font: 700 0.7rem/1.2 "Noto Sans", sans-serif;
+      color: #8a7075;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0 8px 10px;
+      border: 0;
+      background: transparent;
+    }
+    table.bars td {
+      padding: 5px 8px;
+      border: 0;
+      vertical-align: middle;
+      background: transparent;
+    }
+    table.bars td.m {
+      width: 28%;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar .track {
+      flex: 1;
+      height: 12px;
+      border-radius: 4px;
+      background: rgba(123, 30, 43, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar .fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      border-radius: 4px;
+      transition: width 1.1s var(--ease);
+    }
+    .bar .v {
+      font: 600 0.8rem/1 "Noto Sans", sans-serif;
+      font-variant-numeric: tabular-nums;
+      min-width: 3rem;
+      text-align: right;
+      color: var(--ink);
+    }
+    .bar .v.best { color: var(--teal); font-weight: 800; }
+    .bar.prompt .fill { background: #c4a8ad; }
+    .bar.medprob .fill { background: linear-gradient(90deg, var(--teal-deep), var(--coral)); }
+    .cliff.is-in .bar .fill { width: var(--w); }
+    .bar-legend {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 0;
+      font-size: 0.82rem;
+      color: #6b555a;
+    }
+    .bar-legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 0.35rem;
+      vertical-align: -1px;
+    }
+    .bar-legend .lg-prompt { background: #c4a8ad; }
+    .bar-legend .lg-med { background: linear-gradient(90deg, var(--teal-deep), var(--coral)); }
+
+    .hero-claim {
+      max-width: 640px;
+      margin: 1.35rem auto 0;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #5a454a;
+    }
+    .hero-claim strong { color: var(--teal-deep); }
+
+    @media screen and (max-width: 768px) {
+      .facts { grid-template-columns: 1fr; }
+      .fact:nth-child(2), .fact:nth-child(3) { transition-delay: 0s; }
+      table.bars td.m { width: 34%; font-size: 0.78rem; }
+      .cliffnote b { font-size: 1.1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fact, .paper-figure, .reveal, .bar .fill { transition: none !important; }
+      .fact { opacity: 1; transform: none; }
+      .cliff .bar .fill { width: var(--w) !important; }
+    }
+
     @media screen and (max-width: 768px) {
       .dot-nav { display: none; }
       .paper-figure, .paper-figure.is-wide, .paper-figure.is-medium { max-width: 100%; }
@@ -737,6 +1032,27 @@
         </a>
       </span>
     </div>
+
+    <p class="hero-claim reveal">
+      Probing frozen VLMs beats free-text prompting on Med-VQA.
+    </p>
+
+    <div class="highlight-band">
+      <div class="facts">
+        <div class="fact" data-fact>
+          <div class="big" data-count="84.6" data-suffix="%" data-decimals="1">0%</div>
+          <p>Best MedProb accuracy (avg. over 3 benchmarks).</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big rose" data-count="29" data-prefix="+" data-suffix=" pts" data-decimals="0">+0 pts</div>
+          <p>Gain over prompting on PATH-VQA (Gemma-4B).</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big ink" data-count="14" data-decimals="0">0</div>
+          <p>Pairs tested: medical fine-tuning rarely helps probing.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -748,7 +1064,7 @@
     </div>
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/motivation.png"
+        <img class="live-fig" src="static/images/motivation.png"
              alt="Prior methods generate free-text answers; MedProb probes frozen layer representations with a linear classifier.">
       </div>
       <p class="fig-caption">
@@ -789,14 +1105,14 @@
     </div>
     <div class="paper-figure is-wide">
       <div class="frame">
-        <img src="static/images/overview.png"
+        <img class="live-fig" src="static/images/overview.png"
              alt="Overview of MedProb: evaluated VLMs and prompting, probing, and fine-tuned prompting settings.">
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 2.</span>
         Overview of the MedProb evaluation framework.
         <strong>Left:</strong> general-purpose and medical VLMs evaluated, grouped by backbone.
-        <strong>Right:</strong> prompts with system prompt, medical image, clinical question, and options (A–D), under three settings:
+        <strong>Right:</strong> prompts with system prompt, medical image, clinical question, and options (A-D), under three settings:
         direct prompting (top), MedProb linear probing of frozen hidden states (middle), and fine-tuned then prompted VLMs (bottom).
       </p>
     </div>
@@ -813,10 +1129,40 @@
         The gap is especially large on PATH-VQA, where prompting often collapses while probing stays high.
       </p>
     </div>
+
+    <div class="cliff reveal" id="medprobCliff">
+      <p class="cliffnote" id="cliffNote">
+        <span>MedProb best avg Acc: <b>84.6%</b></span>
+        <span>Prompting best avg Acc: <b class="prompt">73.4%</b></span>
+        <span>Largest PATH-VQA jump: <b class="rose">+29 pts</b></span>
+      </p>
+      <div class="dataset-tabs" role="tablist" aria-label="Benchmark">
+        <button type="button" role="tab" aria-selected="true" data-ds="avg">Average Acc</button>
+        <button type="button" role="tab" aria-selected="false" data-ds="path">PATH-VQA</button>
+        <button type="button" role="tab" aria-selected="false" data-ds="slake">SLAKE</button>
+        <button type="button" role="tab" aria-selected="false" data-ds="rad">VQA-RAD</button>
+      </div>
+      <div class="bars-wrap">
+        <table class="bars" id="compareBars" aria-label="Prompting vs MedProb accuracy">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Prompting</th>
+              <th>MedProb</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="bar-legend">
+        <span><i class="lg-prompt"></i>Prompting</span>
+        <span><i class="lg-med"></i>MedProb (linear probe)</span>
+      </p>
+    </div>
+
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/stacked_accuracy.png"
-             alt="Prompting vs MedProb accuracy for general and medical VLMs on VQA-RAD and PATH-VQA.">
+        <div class="anim-chart" data-chart="stacked" aria-label="Prompting vs MedProb accuracy on VQA-RAD and PATH-VQA"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 3.</span>
@@ -824,56 +1170,6 @@
       </p>
     </div>
 
-    <div class="table-wrap reveal">
-      <table class="paper-table">
-        <thead>
-          <tr>
-            <th rowspan="2">Model</th>
-            <th rowspan="2">Method</th>
-            <th colspan="2">PATH-VQA</th>
-            <th colspan="2">SLAKE</th>
-            <th colspan="2">VQA-RAD</th>
-            <th colspan="2">Average</th>
-          </tr>
-          <tr>
-            <th>F1</th><th>Acc</th><th>F1</th><th>Acc</th><th>F1</th><th>Acc</th><th>F1</th><th>Acc</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>MAM</td><td>Agentic</td><td>51.85</td><td>51.80</td><td>39.92</td><td>59.51</td><td>39.31</td><td>59.31</td><td>39.62</td><td>56.87</td></tr>
-          <tr><td>MMedAgent</td><td>Agentic</td><td>36.11</td><td>37.00</td><td>28.30</td><td>43.13</td><td>59.80</td><td>58.17</td><td>41.40</td><td>46.10</td></tr>
-          <tr class="group-end-strong"><td>UCAgents</td><td>Agentic</td><td>60.55</td><td>61.19</td><td>78.09</td><td>77.10</td><td>64.17</td><td>71.10</td><td>62.36</td><td>69.80</td></tr>
-          <tr><td>HuatuoGPT-Vision-34B</td><td>Medical VLM</td><td>60.61</td><td>61.80</td><td>77.89</td><td>76.86</td><td>83.57</td><td>75.66</td><td>74.02</td><td>71.44</td></tr>
-          <tr><td>Aloe-Vision-72B-AR</td><td>Medical VLM</td><td>67.70</td><td>69.20</td><td>86.80</td><td>80.24</td><td>75.73</td><td>79.46</td><td>76.74</td><td>76.30</td></tr>
-          <tr class="group-end"><td>UniMedVL-14B</td><td>Medical VLM</td><td>52.84</td><td>48.00</td><td>66.46</td><td>58.07</td><td>66.24</td><td>58.94</td><td>61.85</td><td>55.00</td></tr>
-          <tr><td>MedVLM-R1-2B</td><td>Medical VLM†</td><td>46.73</td><td>58.00</td><td>49.29</td><td>61.20</td><td>58.71</td><td>51.71</td><td>51.58</td><td>56.97</td></tr>
-          <tr><td>InfiMed-RL-3B</td><td>Medical VLM†</td><td>79.79</td><td>79.60</td><td>88.16</td><td>81.92</td><td>83.43</td><td>74.90</td><td>83.79</td><td>78.81</td></tr>
-          <tr><td>MedMo-8B</td><td>Medical VLM†</td><td>65.99</td><td>67.80</td><td>80.64</td><td>72.29</td><td>73.39</td><td>58.94</td><td>73.34</td><td>66.34</td></tr>
-          <tr class="group-end-strong"><td>Medix-R1-30B</td><td>Medical VLM†</td><td>73.00</td><td>73.00</td><td>82.46</td><td>83.61</td><td>70.32</td><td>72.24</td><td>75.26</td><td>76.28</td></tr>
-          <tr><td>InternVL3-1B</td><td>Prompting</td><td>62.01</td><td>62.80</td><td>83.68</td><td>75.66</td><td>76.12</td><td>65.02</td><td>73.94</td><td>67.83</td></tr>
-          <tr class="medprob pair-end"><td>InternVL3-1B</td><td>MedProb</td><td>82.09</td><td>82.20</td><td>88.70</td><td>83.13</td><td>81.51</td><td>72.62</td><td>84.10</td><td>79.32</td></tr>
-          <tr><td>Qwen3-VL-2B</td><td>Prompting</td><td>55.78</td><td>56.80</td><td>68.73</td><td>77.83</td><td>64.72</td><td>64.64</td><td>63.08</td><td>66.42</td></tr>
-          <tr class="medprob pair-end"><td>Qwen3-VL-2B</td><td>MedProb</td><td>83.67</td><td>83.80</td><td>89.02</td><td>84.10</td><td>80.79</td><td>73.00</td><td>84.49</td><td>80.30</td></tr>
-          <tr><td>Gemma-4B</td><td>Prompting</td><td>53.94</td><td>57.00</td><td>68.93</td><td>61.69</td><td>57.96</td><td>52.47</td><td>60.28</td><td>57.05</td></tr>
-          <tr class="medprob pair-end"><td>Gemma-4B</td><td>MedProb</td><td>86.33</td><td>86.40</td><td>86.43</td><td>79.76</td><td>80.33</td><td>72.24</td><td>84.36</td><td>79.47</td></tr>
-          <tr><td>Qwen3-VL-4B</td><td>Prompting</td><td>59.88</td><td>54.60</td><td>86.03</td><td>77.35</td><td>46.24</td><td>67.30</td><td>64.05</td><td>66.42</td></tr>
-          <tr class="medprob pair-end"><td>Qwen3-VL-4B</td><td>MedProb</td><td>85.69</td><td>85.80</td><td>90.63</td><td>86.02</td><td>83.14</td><td>74.90</td><td>86.49</td><td>82.24</td></tr>
-          <tr><td>Qwen3-VL-8B</td><td>Prompting</td><td>58.98</td><td>58.60</td><td>70.36</td><td>76.63</td><td>46.25</td><td>69.58</td><td>58.53</td><td>68.27</td></tr>
-          <tr class="medprob pair-end"><td>Qwen3-VL-8B</td><td>MedProb</td><td>86.12</td><td>86.20</td><td>89.35</td><td>84.09</td><td>82.34</td><td>75.28</td><td>85.93</td><td>81.86</td></tr>
-          <tr><td>Llama-3.2-11B-Vision</td><td>Prompting</td><td>48.94</td><td>59.80</td><td>68.43</td><td>69.88</td><td>67.60</td><td>68.06</td><td>61.66</td><td>65.91</td></tr>
-          <tr class="medprob pair-end"><td>Llama-3.2-11B-Vision</td><td>MedProb</td><td>86.12</td><td>86.20</td><td>88.21</td><td>82.40</td><td>83.89</td><td>76.04</td><td>86.07</td><td>81.55</td></tr>
-          <tr><td>Gemma-27B</td><td>Prompting</td><td>61.18</td><td>62.00</td><td>73.12</td><td>75.42</td><td>69.56</td><td>69.58</td><td>67.95</td><td>69.00</td></tr>
-          <tr class="medprob pair-end"><td>Gemma-27B</td><td>MedProb</td><td class="best">86.86</td><td class="best">87.00</td><td>89.17</td><td>82.89</td><td>83.14</td><td>76.04</td><td>86.39</td><td>81.98</td></tr>
-          <tr><td>Qwen3-VL-30B</td><td>Prompting</td><td>63.23</td><td>61.20</td><td>88.04</td><td>80.96</td><td>74.53</td><td>77.95</td><td>75.27</td><td>73.37</td></tr>
-          <tr class="medprob"><td>Qwen3-VL-30B</td><td>MedProb</td><td>85.70</td><td>85.80</td><td class="best">91.12</td><td class="best">86.75</td><td class="best">86.46</td><td class="best">81.37</td><td class="best">87.76</td><td class="best">84.64</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 1.</span>
-      Performance comparison on medical VQA benchmarks across PATH-VQA, SLAKE, and VQA-RAD.
-      Bold: best per column; MedProb rows highlighted; † trained on PATH-VQA, VQA-RAD, and SLAKE.
-    </p>
   </div>
 </section>
 
@@ -889,8 +1185,7 @@
     </div>
     <div class="paper-figure">
       <div class="frame">
-        <img src="static/images/vqa_results_avg.png"
-             alt="Probing vs prompting accuracy after single-domain and multi-domain fine-tuning.">
+        <div class="anim-chart" data-chart="finetune" aria-label="Fine-tuning probing vs prompting accuracy"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 4.</span>
@@ -912,8 +1207,7 @@
     </div>
     <div class="paper-figure">
       <div class="frame">
-        <img src="static/images/layerwise.png"
-             alt="Layer-wise probing accuracy for Qwen2.5-VL-7B and MedVLThinker-7B.">
+        <div class="anim-chart" data-chart="layerwise" aria-label="Layer-wise probing accuracy"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 5.</span>
@@ -935,8 +1229,7 @@
     </div>
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/order_robustness.png"
-             alt="Probing vs prompting under random, correct-first, and correct-last answer orderings.">
+        <div class="anim-chart" data-chart="order" aria-label="Option-order robustness for probing vs prompting"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 6.</span>
@@ -957,29 +1250,14 @@
         Six pairs favor the general model; where medical helps, gains are often small (except RL-adapted MediX-R1).
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table compact">
-        <thead>
-          <tr><th>General Model</th><th>Medical Model</th><th>Δ</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Gemma-4B</td><td>MedGemma-4B</td><td class="neg">−4.92</td></tr>
-          <tr><td>Gemma-27B</td><td>MedGemma-27B</td><td class="neg">−0.95</td></tr>
-          <tr><td>Open-Flamingo-9B</td><td>Med-Flamingo-9B</td><td class="neg">−1.93</td></tr>
-          <tr><td>InternVL3-1B</td><td>BioMed-InternVL3-1B</td><td class="pos">+2.36</td></tr>
-          <tr><td>LLaVA-7B</td><td>LLaVA-Med-7B</td><td class="pos">+0.17</td></tr>
-          <tr><td>LLaMA3.2-11B-Vision</td><td>BioMed-LLaMA3.2-11B</td><td class="neg">−2.30</td></tr>
-          <tr><td>Qwen2-VL-2B</td><td>BioMed-Qwen2-VL-2B</td><td class="pos">+0.05</td></tr>
-          <tr><td>Qwen2.5-VL-3B</td><td>MedVLThinker-RL-3B</td><td class="pos">+2.16</td></tr>
-          <tr><td>Qwen2.5-VL-7B</td><td>MedVLThinker-7B</td><td class="pos">+1.15</td></tr>
-          <tr><td>Qwen2.5-VL-32B</td><td>MedVLThinker-RL-32B</td><td class="pos">+1.65</td></tr>
-          <tr><td>Qwen3-VL-2B</td><td>MediX-R1-2B</td><td class="pos">+11.31</td></tr>
-          <tr><td>Qwen3-VL-4B</td><td>MedMo-4B</td><td class="neg">−1.65</td></tr>
-          <tr><td>Qwen3-VL-8B</td><td>MedMo-8B</td><td class="neg">−0.19</td></tr>
-          <tr><td>Qwen3-VL-30B</td><td>MediX-R1-30B</td><td class="pos">+3.72</td></tr>
-        </tbody>
-      </table>
-      <p class="fig-caption"><span class="fig-label">Table 2.</span> Probing accuracy delta (Δ) between matched general/medical pairs (averaged across benchmarks). Positive: medical better; negative: general better.</p>
+    <div class="paper-figure is-wide reveal">
+      <div class="frame">
+        <div class="anim-chart" data-chart="delta" aria-label="Probing accuracy delta general vs medical"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 8.</span>
+        Probing accuracy delta (Δ) between matched general/medical pairs (averaged across benchmarks). Positive: medical better; negative: general better.
+      </p>
     </div>
   </div>
 </section>
@@ -990,24 +1268,17 @@
       <p class="section-kicker">Results: Ablation Controls</p>
       <h2>Does the Probe Use the Image?</h2>
       <p class="lede">
-        Blanking or shuffling images drops accuracy by 6–18 points vs. the original probe. The probe needs both image and question, not text alone.
+        Blanking or shuffling images drops accuracy by 6-18 points vs. the original probe. The probe needs both image and question, not text alone.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table compact">
-        <thead>
-          <tr><th>Model</th><th>Method</th><th>SLAKE</th><th>VQA-RAD</th></tr>
-        </thead>
-        <tbody>
-          <tr><td rowspan="3">Llama-3.2-11B-Vision</td><td>MedProb</td><td class="best">82.4</td><td class="best">76.0</td></tr>
-          <tr><td>Text-only (image-ablated)</td><td>67.2</td><td>68.4</td></tr>
-          <tr><td>Image-shuffled</td><td>66.5</td><td>65.8</td></tr>
-          <tr><td rowspan="3">Qwen3-VL-8B</td><td>MedProb</td><td class="best">84.1</td><td class="best">75.3</td></tr>
-          <tr><td>Text-only (image-ablated)</td><td>67.7</td><td>68.4</td></tr>
-          <tr><td>Image-shuffled</td><td>65.8</td><td>69.1</td></tr>
-        </tbody>
-      </table>
-      <p class="fig-caption"><span class="fig-label">Table 3.</span> Best-layer probe accuracy (%) with the original image, an image-ablated (blank) control, and an image-shuffled (mismatched) control.</p>
+    <div class="paper-figure is-wide reveal">
+      <div class="frame">
+        <div class="anim-chart" data-chart="ablation" aria-label="Image ablation probe accuracy"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 9.</span>
+        Best-layer probe accuracy (%) with the original image, an image-ablated (blank) control, and an image-shuffled (mismatched) control.
+      </p>
     </div>
   </div>
 </section>
@@ -1024,8 +1295,7 @@
     </div>
     <div class="paper-figure is-medium">
       <div class="frame">
-        <img src="static/images/learning_curve.png"
-             alt="PATH-VQA probe accuracy versus training-set size.">
+        <div class="anim-chart" data-chart="learning" aria-label="PATH-VQA probe accuracy vs training-set size"></div>
       </div>
       <p class="fig-caption">
         <span class="fig-label">Figure 7.</span>
@@ -1112,6 +1382,167 @@
 
   figures.forEach(el => io.observe(el));
   reveals.forEach(el => io.observe(el));
+
+  const facts = document.querySelectorAll('[data-fact]');
+  facts.forEach(el => io.observe(el));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function animateCount(el, dur) {
+    const target = parseFloat(el.dataset.count || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion) {
+      el.textContent = prefix + target.toFixed(decimals) + suffix;
+      return;
+    }
+    const start = performance.now();
+    function frame(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const v = target * easeOutCubic(p);
+      el.textContent = prefix + v.toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const factIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      const num = e.target.querySelector('[data-count]');
+      if (num && !num.dataset.done) {
+        num.dataset.done = '1';
+        animateCount(num, 1100);
+      }
+      factIo.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  facts.forEach(el => factIo.observe(el));
+
+  /* Prompting vs MedProb interactive bars */
+  const BAR_DATA = {
+    avg: {
+      note: [
+        ['MedProb best avg Acc: ', '84.6%', ''],
+        ['Prompting best avg Acc: ', '73.4%', 'prompt'],
+        ['Largest PATH-VQA jump: ', '+29 pts', '']
+      ],
+      rows: [
+        ['InternVL3-1B', 67.83, 79.32],
+        ['Qwen3-VL-2B', 66.42, 80.30],
+        ['Gemma-4B', 57.05, 79.47],
+        ['Qwen3-VL-4B', 66.42, 82.24],
+        ['Qwen3-VL-8B', 68.27, 81.86],
+        ['Llama-3.2-11B', 65.91, 81.55],
+        ['Gemma-27B', 69.00, 81.98],
+        ['Qwen3-VL-30B', 73.37, 84.64]
+      ]
+    },
+    path: {
+      note: [
+        ['MedProb best PATH Acc: ', '87.0%', ''],
+        ['Prompting best PATH Acc: ', '62.8%', 'prompt'],
+        ['Gemma-4B gap: ', '+29.4 pts', '']
+      ],
+      rows: [
+        ['InternVL3-1B', 62.80, 82.20],
+        ['Qwen3-VL-2B', 56.80, 83.80],
+        ['Gemma-4B', 57.00, 86.40],
+        ['Qwen3-VL-4B', 54.60, 85.80],
+        ['Qwen3-VL-8B', 58.60, 86.20],
+        ['Llama-3.2-11B', 59.80, 86.20],
+        ['Gemma-27B', 62.00, 87.00],
+        ['Qwen3-VL-30B', 61.20, 85.80]
+      ]
+    },
+    slake: {
+      note: [
+        ['MedProb best SLAKE Acc: ', '86.8%', ''],
+        ['Prompting best SLAKE Acc: ', '81.0%', 'prompt'],
+        ['Gemma-4B gap: ', '+18.1 pts', '']
+      ],
+      rows: [
+        ['InternVL3-1B', 75.66, 83.13],
+        ['Qwen3-VL-2B', 77.83, 84.10],
+        ['Gemma-4B', 61.69, 79.76],
+        ['Qwen3-VL-4B', 77.35, 86.02],
+        ['Qwen3-VL-8B', 76.63, 84.09],
+        ['Llama-3.2-11B', 69.88, 82.40],
+        ['Gemma-27B', 75.42, 82.89],
+        ['Qwen3-VL-30B', 80.96, 86.75]
+      ]
+    },
+    rad: {
+      note: [
+        ['MedProb best VQA-RAD Acc: ', '81.4%', ''],
+        ['Prompting best VQA-RAD Acc: ', '78.0%', 'prompt'],
+        ['Gemma-4B gap: ', '+19.8 pts', '']
+      ],
+      rows: [
+        ['InternVL3-1B', 65.02, 72.62],
+        ['Qwen3-VL-2B', 64.64, 73.00],
+        ['Gemma-4B', 52.47, 72.24],
+        ['Qwen3-VL-4B', 67.30, 74.90],
+        ['Qwen3-VL-8B', 69.58, 75.28],
+        ['Llama-3.2-11B', 68.06, 76.04],
+        ['Gemma-27B', 69.58, 76.04],
+        ['Qwen3-VL-30B', 77.95, 81.37]
+      ]
+    }
+  };
+
+  const cliff = document.getElementById('medprobCliff');
+  const tbody = document.querySelector('#compareBars tbody');
+  const noteEl = document.getElementById('cliffNote');
+  let activeDs = 'avg';
+
+  function renderBars(ds, animate) {
+    const pack = BAR_DATA[ds];
+    if (!pack || !tbody) return;
+    activeDs = ds;
+    const bestM = Math.max(...pack.rows.map(r => r[2]));
+    noteEl.innerHTML = pack.note.map(([a, b, cls]) =>
+      `<span>${a}<b class="${cls}">${b}</b></span>`
+    ).join('');
+    tbody.innerHTML = pack.rows.map(([name, p, m]) => {
+      const pBest = '';
+      const mBest = m === bestM ? ' best' : '';
+      return `<tr>
+        <td class="m">${name}</td>
+        <td><div class="bar prompt"><span class="v">${p.toFixed(1)}</span><div class="track"><div class="fill" style="--w:${p}%"></div></div></div></td>
+        <td><div class="bar medprob"><span class="v${mBest}">${m.toFixed(1)}</span><div class="track"><div class="fill" style="--w:${m}%"></div></div></div></td>
+      </tr>`;
+    }).join('');
+    if (animate && cliff) {
+      cliff.classList.remove('is-in');
+      void cliff.offsetWidth;
+      requestAnimationFrame(() => cliff.classList.add('is-in'));
+    } else if (cliff && cliff.classList.contains('is-in')) {
+      cliff.querySelectorAll('.bar .fill').forEach(f => { f.style.width = getComputedStyle(f).getPropertyValue('--w'); });
+    }
+  }
+
+  renderBars('avg', false);
+
+  const cliffIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      cliffIo.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  if (cliff) cliffIo.observe(cliff);
+
+  document.querySelectorAll('.dataset-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.dataset-tabs button').forEach(b => b.setAttribute('aria-selected', 'false'));
+      btn.setAttribute('aria-selected', 'true');
+      renderBars(btn.dataset.ds, true);
+    });
+  });
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
