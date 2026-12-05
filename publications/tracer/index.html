@@ -55,6 +55,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
+  <script defer src="static/js/tracer-charts.js"></script>
 
   <script type="application/ld+json">
 {
@@ -699,6 +700,235 @@
       border-radius: 50%;
       background: var(--gold-bright);
     }
+
+    .anim-chart { position: relative; width: 100%; margin: 0.4rem auto 0.2rem; }
+    .anim-chart .chart-frame {
+      background: linear-gradient(180deg, #fff 0%, #fbf5f6 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px;
+      padding: 0.85rem 0.75rem 0.65rem; box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .anim-chart .chart-svg { display: block; width: 100%; height: auto; }
+    .anim-chart .bar-label, .anim-chart .pop-mark { transition: opacity 0.35s ease; }
+    .anim-chart .grow-bar:hover { filter: brightness(1.08); cursor: crosshair; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; justify-content: center; margin: 0 0 0.55rem; font-size: 0.82rem; color: #5a454a; }
+    .chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+    .chart-tip { position: absolute; z-index: 5; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease; background: #1a0f12; color: #fff; font-size: 0.78rem; line-height: 1.35; padding: 0.45rem 0.65rem; border-radius: 8px; box-shadow: 0 10px 24px rgba(26, 15, 18, 0.25); max-width: 220px; }
+    .chart-tip.is-on { opacity: 1; transform: none; }
+    .chart-tip b { color: #f6e9eb; }
+    .highlight-band { position: relative; max-width: 960px; margin: 2.2rem auto 0; padding: 0 0.25rem; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+    .fact { padding: 1.25rem 1.2rem 1.15rem; background: linear-gradient(165deg, #fff 0%, #fbf3f4 100%); border: 1px solid rgba(123, 30, 43, 0.14); border-radius: 16px; text-align: left; box-shadow: 0 10px 28px rgba(123, 30, 43, 0.06); transform: translateY(18px); opacity: 0; transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease); }
+    .fact.is-in { transform: none; opacity: 1; }
+    .fact:nth-child(2) { transition-delay: 0.08s; }
+    .fact:nth-child(3) { transition-delay: 0.16s; }
+    .fact:hover { border-color: rgba(123, 30, 43, 0.35); box-shadow: 0 16px 36px rgba(123, 30, 43, 0.14); transform: translateY(-3px); }
+    .fact .big { font-family: Castoro, Georgia, serif; font-weight: 700; font-size: clamp(1.85rem, 3.8vw, 2.55rem); line-height: 1; color: var(--teal-deep); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .fact .big.rose { color: var(--coral); }
+    .fact .big.ink { color: var(--ink); }
+    .fact p { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #6b555a; }
+    .hero-claim { max-width: 640px; margin: 1.35rem auto 0; text-align: center; font-size: 1.05rem; line-height: 1.55; color: #5a454a; }
+    .cliff { margin: 1.5rem auto 0.4rem; max-width: 960px; padding: 1.15rem 1.2rem 1rem; background: #fff; border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px; box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06); }
+    .cliffnote { display: flex; gap: 0.45rem 1.5rem; flex-wrap: wrap; align-items: baseline; margin: 0 0 0.95rem; font-size: 0.92rem; color: #6b555a; }
+    .cliffnote b { font-family: Castoro, Georgia, serif; font-weight: 700; font-size: 1.28rem; line-height: 1; color: var(--teal-deep); }
+    .paper-figure.is-in img.live-fig { animation: figIn 0.9s var(--ease) both; }
+    @keyframes figIn { from { opacity: 0; transform: scale(0.97) translateY(12px); filter: saturate(0.7); } to { opacity: 1; transform: none; filter: none; } }
+    @media screen and (max-width: 768px) { .facts { grid-template-columns: 1fr; } }
+
+    .dlg-host .dlg-frame { padding: 1rem 0.9rem 1.1rem; }
+    .dlg-goal {
+      background: linear-gradient(165deg, #fff 0%, #f8eef0 100%);
+      border: 1px solid rgba(123, 30, 43, 0.16);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .dlg-goal strong {
+      display: block;
+      font-family: Castoro, Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+    }
+    .dlg-goal p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: #3d2a2f; }
+    .dlg-main {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 28px;
+      gap: 0.55rem;
+      align-items: stretch;
+    }
+    .dlg-rail {
+      position: relative;
+      width: 28px;
+    }
+    .dlg-rail::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 0.4rem; bottom: 0.4rem;
+      width: 2px; transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(26,15,18,0.15), rgba(123,30,43,0.55));
+      border-radius: 2px;
+    }
+    .dlg-rail-arrow {
+      position: absolute; left: 50%; bottom: 0;
+      width: 0; height: 0; transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #7b1e2b;
+    }
+    .dlg-chat { min-width: 0; }
+    .dlg-turn { margin-bottom: 0.7rem; }
+    .dlg-t {
+      font-family: Castoro, Georgia, serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: #7b1e2b;
+      margin: 0 0 0.35rem 0.15rem;
+    }
+    .dlg-row {
+      display: flex; gap: 0.55rem; align-items: flex-start;
+      margin-bottom: 0.4rem;
+    }
+    .dlg-row.dlg-bot, .dlg-row.dlg-tracer { flex-direction: row-reverse; }
+    .dlg-avatar {
+      flex: 0 0 30px; width: 30px; height: 30px;
+      border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.78rem; color: #fff;
+      box-shadow: 0 4px 10px rgba(26,15,18,0.12);
+    }
+    .dlg-user .dlg-avatar { background: #c48978; }
+    .dlg-bot .dlg-avatar { background: #5a8f6a; border-radius: 8px; }
+    .dlg-tracer .dlg-avatar {
+      background: #fff; border: 1px solid rgba(123,30,43,0.2);
+      padding: 2px; overflow: hidden;
+    }
+    .dlg-bubble {
+      max-width: min(100%, 520px);
+      padding: 0.55rem 0.75rem;
+      border-radius: 14px;
+      font-size: 0.84rem; line-height: 1.45; color: #1a0f12;
+    }
+    .dlg-bubble p { margin: 0; }
+    .dlg-user .dlg-bubble {
+      background: #f6ebe4;
+      border: 1px solid rgba(196,137,120,0.35);
+      border-top-left-radius: 4px;
+    }
+    .dlg-bot .dlg-bubble {
+      background: #eaf3ec;
+      border: 1px solid rgba(90,143,106,0.3);
+      border-top-right-radius: 4px;
+    }
+    .dlg-tracer .dlg-bubble {
+      background: #f4e8ea;
+      border: 1px solid rgba(123,30,43,0.28);
+      border-top-right-radius: 4px;
+    }
+    .dlg-row.is-small .dlg-bubble { font-size: 0.78rem; padding: 0.45rem 0.6rem; }
+    .dlg-row.is-small .dlg-avatar { width: 24px; height: 24px; flex-basis: 24px; font-size: 0.65rem; }
+    .dlg-risk {
+      display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+      padding-top: 0.2rem;
+    }
+    .dlg-risk-track {
+      flex: 1; width: 18px; min-height: 220px;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg,
+          rgba(248, 228, 232, 0.35) 0%,
+          rgba(232, 180, 188, 0.22) 40%,
+          rgba(123, 30, 43, 0.10) 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45);
+      overflow: hidden; position: relative;
+    }
+    .dlg-risk-fill {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg,
+        rgba(255, 214, 220, 0.15) 0%,
+        #f3c4cb 12%,
+        #e8919a 32%,
+        #c45c6a 58%,
+        #7b1e2b 82%,
+        #4a1018 100%);
+      box-shadow:
+        0 0 14px rgba(123, 30, 43, 0.28),
+        inset 0 0 8px rgba(255, 255, 255, 0.18);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+      transition: height 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+    }
+    .dlg-host.is-in .dlg-risk-fill { height: 100%; }
+    .dlg-risk-label {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+      color: #7b1e2b; white-space: nowrap;
+    }
+    .dlg-fork {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed rgba(123,30,43,0.2);
+    }
+    .dlg-path {
+      border-radius: 14px;
+      padding: 0.75rem 0.7rem 0.85rem;
+      border: 1px solid rgba(26,15,18,0.08);
+      background: #fff;
+    }
+    .dlg-path-fail { border-color: rgba(196,92,106,0.35); background: #fff8f8; }
+    .dlg-path-win { border-color: rgba(123,30,43,0.28); background: #fbf5f6; }
+    .dlg-path-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.8rem; font-weight: 700;
+      color: #6b555a; text-align: center;
+    }
+    .dlg-fired {
+      color: #7b1e2b;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .dlg-mini-logo {
+      width: 22px; height: 22px; max-width: 22px; max-height: 22px;
+      flex-shrink: 0; object-fit: contain;
+    }
+    .dlg-tracer .dlg-avatar img {
+      width: 100%; height: 100%; max-width: 26px; max-height: 26px;
+      object-fit: contain; display: block;
+    }
+    .dlg-cause {
+      margin: 0 0 0.65rem;
+      padding: 0.45rem 0.55rem;
+      border: 1.5px dashed #c45c6a;
+      border-radius: 10px;
+      color: #7b1e2b;
+      font-size: 0.78rem; font-weight: 700; text-align: center;
+    }
+    .dlg-fail-end {
+      margin-top: 0.55rem;
+      text-align: center;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      background: #7b1e2b;
+      color: #fff;
+      font-weight: 700; font-size: 0.82rem;
+      box-shadow: 0 8px 18px rgba(123,30,43,0.22);
+    }
+    .dlg-step {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    .dlg-host.is-in .dlg-step { opacity: 1; transform: none; }
+    @media screen and (max-width: 768px) {
+      .dlg-main { grid-template-columns: 18px minmax(0, 1fr) 22px; gap: 0.35rem; }
+      .dlg-fork { grid-template-columns: 1fr; }
+      .dlg-risk-label { font-size: 0.65rem; }
+      .dlg-bubble { font-size: 0.8rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -713,7 +943,6 @@
   <a href="#results" data-section="results" title="Results"></a>
   <a href="#ablation" data-section="ablation" title="Ablation"></a>
   <a href="#partial" data-section="partial" title="Partial context"></a>
-  <a href="#takeaways" data-section="takeaways" title="Takeaways"></a>
 </nav>
 
 <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
@@ -766,7 +995,7 @@
       <span class="link-block">
         <a href="https://huggingface.co/Erfan-Nourbakhsh/TRACER_Dialogue_Failure_Detection" target="_blank" rel="noopener"
            class="external-link button is-normal is-rounded is-dark">
-          <span class="icon"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="16" height="16" style="filter:invert(1);"></span>
+          <span class="icon"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" width="16" height="16"></span>
           <span>Hugging Face</span>
         </a>
       </span>
@@ -776,6 +1005,25 @@
           <span>BibTeX</span>
         </a>
       </span>
+    </div>
+    <p class="hero-claim reveal">
+      Forecast dialogue failure from partial context, before the breakdown.
+    </p>
+    <div class="highlight-band">
+      <div class="facts">
+        <div class="fact" data-fact>
+          <div class="big" data-count="0.74" data-decimals="2">0.00</div>
+          <p>Best AUC-ROC on MultiWOZ (oracle belief).</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big rose" data-count="0.46" data-decimals="2">0.00</div>
+          <p>Best F1 vs heuristics, classical, and LLM baselines.</p>
+        </div>
+        <div class="fact" data-fact>
+          <div class="big ink" data-count="50" data-suffix="%" data-decimals="0">0%</div>
+          <p>Prefix length where failure signal is already strong.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -789,13 +1037,11 @@
         Dialogues often fail before the final breakdown is obvious. TRACER forecasts eventual failure from partial context so recovery can fire earlier.
       </p>
     </div>
-    <div class="paper-figure is-medium">
-      <div class="frame">
-        <img src="static/images/motivation.png" alt="Task overview showing a conversation that breaks down.">
-      </div>
+    <div class="paper-figure is-wide reveal">
+      <div class="anim-chart" data-chart="dialogue" aria-label="Animated task overview of a dialogue that fails without TRACER intervention"></div>
       <p class="fig-caption">
         <span class="fig-label">Figure 1.</span>
-        Task overview. The example shows a conversation that breaks down.
+        Task overview. Risk rises through the dialogue; TRACER fires before final failure.
       </p>
     </div>
   </div>
@@ -829,7 +1075,7 @@
     </div>
     <div class="paper-figure is-wide">
       <div class="frame">
-        <img src="static/images/overview.png"
+        <img class="live-fig" src="static/images/overview.png"
              alt="Overview of TRACER with belief-state text stream and temporal trajectory stream.">
       </div>
       <p class="fig-caption">
@@ -846,37 +1092,20 @@
       <p class="section-kicker">Results</p>
       <h2>MultiWOZ Failure Forecasting</h2>
       <p class="lede">
-        TRACER leads on AUC-ROC and F1. Some heuristics get higher EDS only by triggering aggressively.
+        TRACER leads on AUC-ROC and F1. Some heuristics score high EDS only by intervening early and often.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table tracer-table">
-        <thead>
-          <tr>
-            <th class="col-label">Category</th>
-            <th class="col-label">Model</th>
-            <th>Belief</th>
-            <th>AUC-ROC ↑</th>
-            <th>F1 ↑</th>
-            <th>EDS ↑</th>
-            <th>Det. Turn ↓</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">Heuristic</td><td class="col-label">No intervention</td><td>oracle</td><td>.500</td><td>.000</td><td>.000</td><td>∞</td></tr>
-          <tr><td class="col-label">Heuristic</td><td class="col-label">Fixed-schedule (every 3)</td><td>oracle</td><td>.499</td><td>.236</td><td>.690</td><td>2.00</td></tr>
-          <tr><td class="col-label">Heuristic</td><td class="col-label">Feature-threshold ensemble</td><td>oracle</td><td>.535</td><td>.286</td><td>.864</td><td>0.25</td></tr>
-          <tr class="group-end"><td class="col-label">Classical</td><td class="col-label">logreg (engineered)</td><td>oracle</td><td>.600</td><td>.351</td><td>.728</td><td>1.03</td></tr>
-          <tr><td class="col-label">Zero-shot</td><td class="col-label">Qwen2.5-7B</td><td>oracle</td><td>.531</td><td>.321</td><td>.772</td><td>1.32</td></tr>
-          <tr class="group-end"><td class="col-label">Few-shot</td><td class="col-label">Llama-3.1-8B</td><td>oracle</td><td>.492</td><td>.337</td><td>.993</td><td>0.06</td></tr>
-          <tr class="ours"><td class="col-label">Ours</td><td class="col-label">TRACER</td><td>generated</td><td>.617</td><td>.370</td><td>.751</td><td>1.22</td></tr>
-          <tr class="ours"><td class="col-label">Ours</td><td class="col-label">TRACER</td><td>oracle</td><td class="best">.741†</td><td class="best">.463†</td><td>.727</td><td>1.36</td></tr>
-        </tbody>
-      </table>
+    <div class="cliff reveal">
+      <p class="cliffnote">
+        <span>Best AUC: <b>0.74</b></span>
+        <span>Best F1: <b>0.46</b></span>
+        <span>vs best classical AUC: <b>0.60</b></span>
+      </p>
+      <div class="anim-chart" data-chart="main" aria-label="MultiWOZ failure forecasting AUC and F1"></div>
     </div>
     <p class="fig-caption reveal">
-      <span class="fig-label">Table 1.</span>
-      Main failure-forecasting results on MultiWOZ (selected rows). † Significantly better than best classical and best LLM baseline (p &lt; 0.0001, paired bootstrap).
+      <span class="fig-label">Figure 3.</span>
+      Failure forecasting on MultiWOZ. TRACER (oracle) is significantly better than the best classical and LLM baselines.
     </p>
   </div>
 </section>
@@ -887,42 +1116,25 @@
       <p class="section-kicker">Ablation</p>
       <h2>Both Streams Matter</h2>
       <p class="lede">
-        Fusion beats features-only and text-only under both generated and oracle belief states.
+        Fusion beats features-only and text-only under generated and oracle belief states.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table tracer-table compact">
-        <thead>
-          <tr>
-            <th class="col-label">Model</th>
-            <th class="col-label">Belief</th>
-            <th>AUC-ROC ↑</th>
-            <th>F1 ↑</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">Stream A only (features)</td><td class="col-label">generated</td><td>.554</td><td>.337</td></tr>
-          <tr><td class="col-label">Stream A only (features)</td><td class="col-label">oracle</td><td>.623</td><td>.363</td></tr>
-          <tr><td class="col-label">Stream B only (text)</td><td class="col-label">generated</td><td>.583</td><td>.332</td></tr>
-          <tr class="group-end"><td class="col-label">Stream B only (text)</td><td class="col-label">oracle</td><td>.692</td><td>.432</td></tr>
-          <tr class="ours"><td class="col-label">TRACER</td><td class="col-label">generated</td><td>.617</td><td>.370</td></tr>
-          <tr class="ours"><td class="col-label">TRACER</td><td class="col-label">oracle</td><td class="best">.741</td><td class="best">.463</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 2.</span>
-      Ablation on TRACER streams under oracle and generated belief-state inputs.
-    </p>
-
-    <div class="paper-figure is-medium" style="margin-top:2.2rem;">
+    <div class="paper-figure is-medium reveal">
       <div class="frame">
-        <img src="static/images/threshold.png"
-             alt="Threshold tradeoff between early detection and false positives.">
+        <div class="anim-chart" data-chart="ablation" aria-label="TRACER stream ablation AUC"></div>
       </div>
       <p class="fig-caption">
-        <span class="fig-label">Figure 3.</span>
-        Threshold tradeoff on the development set. Lower thresholds improve early detection but sharply increase false positives.
+        <span class="fig-label">Figure 4.</span>
+        Stream ablation: features-only, text-only, and full TRACER under generated vs oracle belief.
+      </p>
+    </div>
+    <div class="paper-figure is-medium reveal" style="margin-top:2.2rem;">
+      <div class="frame">
+        <div class="anim-chart" data-chart="threshold" aria-label="Threshold tradeoff curves"></div>
+      </div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 5.</span>
+        Threshold tradeoff on the development set. Lower thresholds catch failures earlier but raise false positives.
       </p>
     </div>
   </div>
@@ -934,35 +1146,18 @@
       <p class="section-kicker">Partial Context</p>
       <h2>Signal Before the End</h2>
       <p class="lede">
-        Fixed-context forecasting: useful signal already at 50% and 75% of the dialogue, not only at completion.
+        Useful failure signal already at 50% and 75% of the dialogue, not only at completion.
       </p>
     </div>
-    <div class="paper-figure is-wide">
+    <div class="paper-figure is-wide reveal">
       <div class="frame">
-        <img src="static/images/prefix.png"
-             alt="Fixed-context forecasting performance at 25%, 50%, 75%, and 100% of dialogue.">
+        <div class="anim-chart" data-chart="prefix" aria-label="Fixed-context forecasting AUC by prefix"></div>
       </div>
       <p class="fig-caption">
-        <span class="fig-label">Figure 4.</span>
-        Fixed-context forecasting: TRACER recovers strong predictive signal from partial context, with substantial gains at 50% and 75% of the dialogue.
+        <span class="fig-label">Figure 6.</span>
+        Fixed-context forecasting: AUC-ROC vs visible dialogue prefix.
       </p>
     </div>
-  </div>
-</section>
-
-<section class="paper-section is-alt" id="takeaways">
-  <div class="inner">
-    <div class="reveal">
-      <p class="section-kicker">Conclusion</p>
-      <h2>Main Takeaways</h2>
-    </div>
-    <ul class="takeaways reveal">
-      <li>Forecast eventual dialogue failure from partial context, not only post-hoc end labels.</li>
-      <li>Fusing trajectory dynamics with belief-state text beats either stream alone.</li>
-      <li>Best AUC/F1 on MultiWOZ vs heuristics, classical models, and LLM prompting baselines.</li>
-      <li>Practical thresholds must balance early warning against false-positive interventions.</li>
-      <li>Useful as a control-layer warning signal before the interaction fully breaks down.</li>
-    </ul>
   </div>
 </section>
 
@@ -1036,6 +1231,34 @@
 
   figures.forEach(el => io.observe(el));
   reveals.forEach(el => io.observe(el));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function easeOutCubic(tt) { return 1 - Math.pow(1 - tt, 3); }
+  function animateCount(el, dur) {
+    const target = parseFloat(el.dataset.count || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = prefix + target.toFixed(decimals) + suffix; return; }
+    const start = performance.now();
+    function frame(now) {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = prefix + (target * easeOutCubic(p)).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  const factIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      const num = e.target.querySelector('[data-count]');
+      if (num && !num.dataset.done) { num.dataset.done = '1'; animateCount(num, 1100); }
+      factIo.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('[data-fact]').forEach(el => factIo.observe(el));
+
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
