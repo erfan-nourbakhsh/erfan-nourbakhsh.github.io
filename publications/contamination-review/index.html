@@ -58,6 +58,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
+  <script defer src="static/js/contamination-charts.js"></script>
 
   <script type="application/ld+json">
 {
@@ -682,26 +683,211 @@
     table.paper-table.evidence-table thead th:nth-child(1) {
       text-align: left;
     }
-    .takeaways {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0;
-      list-style: none;
+    /* Animated figures */
+    .anim-chart { position: relative; width: 100%; margin: 0.4rem auto 0.2rem; }
+    .anim-chart .chart-frame {
+      background: linear-gradient(180deg, #fff 0%, #fbf5f6 100%);
+      border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px;
+      padding: 0.95rem 0.85rem 0.85rem; box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
     }
-    .takeaways li {
-      position: relative;
-      padding: 0.55rem 0 0.55rem 1.15rem;
-      color: #3d2a2f;
-      line-height: 1.55;
-      border-bottom: 1px solid rgba(26,15,18,0.06);
+    .anim-chart .chart-svg { display: block; width: 100%; height: auto; }
+    .anim-chart .grow-bar:hover { filter: brightness(1.08); cursor: crosshair; }
+    .chart-tip {
+      position: absolute; z-index: 5; pointer-events: none; opacity: 0;
+      transform: translateY(4px); transition: opacity 0.15s ease, transform 0.15s ease;
+      background: #1a0f12; color: #fff; font-size: 0.78rem; line-height: 1.35;
+      padding: 0.45rem 0.65rem; border-radius: 8px; box-shadow: 0 10px 24px rgba(26,15,18,0.25);
+      max-width: 240px;
     }
-    .takeaways li::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 1rem;
-      width: 0.45rem; height: 0.45rem;
-      border-radius: 50%;
-      background: var(--gold-bright);
+    .chart-tip.is-on { opacity: 1; transform: none; }
+    .chart-tip b { color: #f6e9eb; }
+    .cliff {
+      margin: 1.35rem auto 0.2rem; max-width: 960px; padding: 1.05rem 1.15rem 0.95rem;
+      background: #fff; border: 1px solid rgba(123, 30, 43, 0.12); border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(123, 30, 43, 0.06);
+    }
+    .facts {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem;
+      max-width: 860px; margin: 1.4rem auto 0;
+    }
+    .fact {
+      padding: 1.25rem 1.2rem 1.15rem;
+      background: linear-gradient(165deg, #fff 0%, #fbf3f4 100%);
+      border: 1px solid rgba(123, 30, 43, 0.14); border-radius: 16px; text-align: left;
+      box-shadow: 0 10px 28px rgba(123, 30, 43, 0.06);
+      transform: translateY(18px); opacity: 0;
+      transition: transform 0.7s var(--ease), opacity 0.7s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .fact.is-in { transform: none; opacity: 1; }
+    .fact:nth-child(2) { transition-delay: 0.08s; }
+    .fact:nth-child(3) { transition-delay: 0.16s; }
+    .fact:hover {
+      border-color: rgba(123, 30, 43, 0.35);
+      box-shadow: 0 16px 36px rgba(123, 30, 43, 0.14);
+      transform: translateY(-3px);
+    }
+    .fact .big {
+      font-family: Castoro, Georgia, serif; font-weight: 700;
+      font-size: clamp(1.85rem, 3.8vw, 2.55rem); line-height: 1;
+      color: var(--teal-deep); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .fact .big.rose { color: var(--coral); }
+    .fact .big.ink { color: var(--ink); }
+    .fact p { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.45; color: #6b555a; }
+    @media screen and (max-width: 768px) { .facts { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .fact { opacity: 1; transform: none; transition: none !important; }
+    }
+    #taxonomy .paper-figure, #detection .paper-figure, #evidence .paper-figure,
+    #mitigation .paper-figure, #ctc .paper-figure { opacity: 1; transform: none; }
+
+    .cr-step { transition: opacity 0.45s ease, transform 0.45s ease; transition-delay: var(--d, 0ms); }
+    .anim-chart:not(.is-in) .cr-step { opacity: 0; transform: translateY(14px); }
+    .anim-chart.is-in .cr-step { opacity: 1; transform: none; }
+
+    /* Detection tree */
+    .cr-tree { display: grid; gap: 0.55rem; }
+    .cr-tree-root {
+      justify-self: center; margin: 0;
+      background: linear-gradient(135deg, #5c1520, #7b1e2b); color: #fff;
+      font-family: Castoro, Georgia, serif; font-weight: 700; font-size: 1.05rem;
+      padding: 0.55rem 1.15rem; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(123,30,43,0.28);
+    }
+    .cr-tree-branch {
+      position: relative; height: 1.35rem; display: grid; place-items: center;
+    }
+    .cr-stem {
+      position: absolute; top: 0; left: 50%; width: 2px; height: 0.7rem;
+      background: rgba(123,30,43,0.35); transform: translateX(-50%);
+      transform-origin: top center;
+    }
+    .cr-rail {
+      position: absolute; top: 0.7rem; left: 10%; right: 10%; height: 2px;
+      background: rgba(123,30,43,0.28);
+      transform-origin: center; transform: scaleX(0);
+    }
+    .cr-tree-host.is-in .cr-rail {
+      transition: transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s;
+      transform: scaleX(1);
+    }
+    .cr-tree-cols {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem;
+      align-items: start;
+    }
+    .cr-col {
+      min-width: 0; display: grid; gap: 0.35rem;
+    }
+    .cr-col-h {
+      background: linear-gradient(135deg, #7b1e2b, #5c1520); color: #fff;
+      font-size: 0.72rem; font-weight: 800; text-align: center; line-height: 1.25;
+      padding: 0.5rem 0.35rem; border-radius: 10px 10px 0 0;
+    }
+    .cr-col-meta {
+      text-align: center; font-size: 0.62rem; font-weight: 700; color: #7a6066;
+      margin-top: -0.15rem;
+    }
+    .cr-papers {
+      border: 1px solid rgba(123,30,43,0.16); border-radius: 0 0 10px 10px;
+      background: #fff; padding: 0.35rem; display: grid; gap: 0.3rem;
+    }
+    .cr-paper {
+      padding: 0.4rem 0.4rem 0.35rem; border-radius: 8px; background: #fbf6f7;
+      border: 1px solid rgba(123,30,43,0.08);
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition-delay: var(--pd, 0ms);
+    }
+    .cr-tree-host.is-in .cr-paper { opacity: 1; transform: none; }
+    .cr-paper p {
+      margin: 0 0 0.2rem; font-size: 0.62rem; line-height: 1.3; color: #3d2a2f; font-weight: 600;
+    }
+    .cr-paper b {
+      display: block; font-size: 0.6rem; color: var(--teal-deep); font-weight: 800;
+    }
+
+    /* Taxonomy meters */
+    .cr-tax-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem;
+    }
+    .cr-tax-card {
+      border: 1px solid rgba(123,30,43,0.12); border-radius: 14px; background: #fff;
+      padding: 0.75rem 0.7rem 0.7rem;
+    }
+    .cr-tax-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; }
+    .cr-tax-id {
+      font-family: Castoro, Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--teal-deep);
+    }
+    .cr-tax-sev {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #7b1e2b; background: #f6e9eb; border-radius: 999px; padding: 0.18rem 0.45rem;
+    }
+    .cr-tax-card h4 { margin: 0 0 0.3rem; font-size: 0.95rem; color: var(--ink); }
+    .cr-tax-card p { margin: 0 0 0.55rem; font-size: 0.72rem; color: #6b555a; line-height: 1.35; min-height: 2.4em; }
+    .cr-meter {
+      height: 0.45rem; border-radius: 999px; background: rgba(123,30,43,0.1); overflow: hidden;
+    }
+    .cr-meter-fill {
+      display: block; height: 100%; width: 0; border-radius: inherit;
+      background: linear-gradient(90deg, #7b1e2b, #c45c6a);
+    }
+    .cr-tax-host.is-in .cr-meter-fill {
+      width: var(--w); transition: width 0.9s cubic-bezier(0.22,1,0.36,1) 0.25s;
+    }
+    .cr-meter-lbl { margin-top: 0.3rem; font-size: 0.62rem; font-weight: 700; color: #7a6066; }
+
+    /* Families */
+    .cr-fam-row {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem;
+    }
+    .cr-fam-card {
+      text-align: center; border: 1px solid rgba(123,30,43,0.12); border-radius: 14px;
+      background: #fff; padding: 0.75rem 0.45rem 0.7rem;
+    }
+    .cr-fam-n {
+      font-family: Castoro, Georgia, serif; font-size: 1.6rem; font-weight: 700; color: var(--teal-deep);
+      line-height: 1; margin-bottom: 0.25rem;
+    }
+    .cr-fam-card h4 { margin: 0 0 0.3rem; font-size: 0.78rem; color: var(--ink); line-height: 1.25; }
+    .cr-fam-access {
+      display: inline-block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; color: #7b1e2b; background: #f6e9eb;
+      border-radius: 999px; padding: 0.15rem 0.4rem; margin-bottom: 0.35rem;
+    }
+    .cr-fam-card p { margin: 0; font-size: 0.68rem; color: #6b555a; line-height: 1.3; }
+
+    /* Mitigation / CTC */
+    .cr-mit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+    .cr-mit-card, .cr-ctc-card {
+      border: 1px solid rgba(123,30,43,0.12); border-radius: 14px; background: #fff;
+      padding: 0.85rem 0.8rem;
+    }
+    .cr-mit-card h4, .cr-ctc-card h4 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--ink); }
+    .cr-mit-card p, .cr-ctc-card p { margin: 0; font-size: 0.78rem; color: #6b555a; line-height: 1.4; }
+    .cr-mit-card em {
+      display: block; margin-top: 0.55rem; font-style: normal; font-size: 0.72rem; font-weight: 700;
+      color: #7b1e2b; background: #f6e9eb; border-radius: 8px; padding: 0.35rem 0.45rem;
+    }
+    .cr-ctc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; }
+    .cr-ctc-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.55rem; height: 1.55rem; border-radius: 50%; margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, #7b1e2b, #5c1520); color: #fff;
+      font-weight: 800; font-size: 0.78rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-chart:not(.is-in) .cr-step,
+      .cr-tree-host:not(.is-in) .cr-paper { opacity: 1; transform: none; }
+      .cr-tree-host .cr-rail { transform: none; }
+      .cr-tax-host .cr-meter-fill { width: var(--w); transition: none; }
+    }
+    @media screen and (max-width: 980px) {
+      .cr-tree-cols, .cr-fam-row, .cr-ctc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cr-tax-grid, .cr-mit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media screen and (max-width: 620px) {
+      .cr-tree-cols, .cr-fam-row, .cr-ctc-grid, .cr-tax-grid, .cr-mit-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -717,7 +903,6 @@
   <a href="#evidence" data-section="evidence" title="Evidence"></a>
   <a href="#mitigation" data-section="mitigation" title="Mitigation"></a>
   <a href="#ctc" data-section="ctc" title="CTC"></a>
-  <a href="#takeaways" data-section="takeaways" title="Takeaways"></a>
 </nav>
 
 <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
@@ -763,6 +948,20 @@
         </a>
       </span>
     </div>
+    <div class="facts">
+      <div class="fact" data-fact>
+        <div class="big" data-count="55" data-decimals="0">55</div>
+        <p>studies reviewed</p>
+      </div>
+      <div class="fact" data-fact>
+        <div class="big rose" data-count="5" data-decimals="0">5</div>
+        <p>detection families</p>
+      </div>
+      <div class="fact" data-fact>
+        <div class="big ink">~6–40%</div>
+        <p>inflation range</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -795,58 +994,13 @@
         Mechanism-first tiers map overlap type to expected detectability and mitigation leverage, unifying fragmented prior terminology.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table taxonomy-table">
-        <thead>
-          <tr>
-            <th>Tier</th>
-            <th>Type</th>
-            <th>Mechanism</th>
-            <th>Representative Evidence</th>
-            <th>Severity</th>
-            <th>Detectability</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>T1</td>
-            <td>Exact</td>
-            <td>Verbatim or near-verbatim test instances in the training corpus</td>
-            <td>MMLU 57% option guessing; HumanEval 10-gram collisions</td>
-            <td>Critical</td>
-            <td>High</td>
-          </tr>
-          <tr>
-            <td>T2</td>
-            <td>Syntactic</td>
-            <td>Test data present after surface transformation (paraphrase, shuffle, retokenization)</td>
-            <td>GPT-4-level performance from paraphrased fine-tuning; MMLU-CF lexical leakage</td>
-            <td>High</td>
-            <td>Medium</td>
-          </tr>
-          <tr>
-            <td>T3</td>
-            <td>Semantic</td>
-            <td>Semantically equivalent content without lexical overlap (translations, reformulations)</td>
-            <td>Cross-lingual inflation</td>
-            <td>Moderate</td>
-            <td>Low</td>
-          </tr>
-          <tr>
-            <td>T4</td>
-            <td>Task-level</td>
-            <td>Exposure to task format, reasoning pattern, or domain knowledge without specific test instances</td>
-            <td>GSM1K accuracy drops; zero-shot task contamination</td>
-            <td>Variable</td>
-            <td>Very Low</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide">
+      <div class="anim-chart" data-chart="taxonomy" aria-label="T1 to T4 contamination taxonomy with detectability"></div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 1.</span>
+        Four-tier contamination taxonomy. Meter shows relative detectability from Exact (high) to Task-level (very low).
+      </p>
     </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 1.</span>
-      Taxonomy of benchmark contamination in LLM evaluation (T1-T4).
-    </p>
   </div>
 </section>
 
@@ -860,64 +1014,19 @@
       </p>
     </div>
     <div class="paper-figure is-wide">
-      <div class="frame">
-        <img src="static/images/taxonomy_web.jpg"
-             alt="Taxonomy of contamination detection methods from white-box probing to black-box prompting.">
-      </div>
+      <div class="anim-chart" data-chart="detection" aria-label="Animated detection methods taxonomy tree"></div>
       <p class="fig-caption">
-        <span class="fig-label">Figure 1.</span>
-        Taxonomy of contamination detection methods organized along the white-box to black-box access spectrum.
-        Probing-based methods (left) require corpus or log-probability access; prompting-based methods (right) operate on model outputs alone.
+        <span class="fig-label">Figure 2.</span>
+        Detection methods organized along the white-box to black-box access spectrum, with representative papers per family.
       </p>
     </div>
-    <div class="table-wrap reveal" style="margin-top:2rem;">
-      <table class="paper-table taxonomy-table">
-        <thead>
-          <tr>
-            <th>Family</th>
-            <th>Access</th>
-            <th>Best for</th>
-            <th>Main failure modes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>String-matching</td>
-            <td>White-box</td>
-            <td>T1 exact overlap audits</td>
-            <td>Weak under paraphrase; misses T3-T4</td>
-          </tr>
-          <tr>
-            <td>Likelihood-based</td>
-            <td>Gray-box</td>
-            <td>Open-weight memorization signals</td>
-            <td>Sensitive to format and probability access</td>
-          </tr>
-          <tr>
-            <td>Membership inference</td>
-            <td>Gray-box</td>
-            <td>Document / collection scale</td>
-            <td>Often near-random at instance level</td>
-          </tr>
-          <tr>
-            <td>LLM-prompted probes</td>
-            <td>Black-box</td>
-            <td>Proprietary API settings</td>
-            <td>Heuristic, gameable, weakly calibrated</td>
-          </tr>
-          <tr>
-            <td>Benchmark-level auditing</td>
-            <td>Black / gray</td>
-            <td>Leaderboards and closed models (e.g., ConStat)</td>
-            <td>Needs careful controls and effect-size reporting</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide" style="margin-top:1.8rem;">
+      <div class="anim-chart" data-chart="families" aria-label="Detection family counts and access assumptions"></div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 3.</span>
+        Family-level synthesis: paper counts, access assumptions, and best-fit settings across the 55-study review.
+      </p>
     </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 2.</span>
-      Family-level synthesis of detection methods surveyed across 55 studies.
-    </p>
   </div>
 </section>
 
@@ -930,37 +1039,12 @@
         Evidence stratified by benchmark and measurement family. Hit rates, likelihood scores, and benchmark-level deltas measure different constructs and are not collapsed into one metric.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table evidence-table taxonomy-table">
-        <thead>
-          <tr>
-            <th>Benchmark</th>
-            <th>Selected signals</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>MMLU</td>
-            <td>GPT-4 TS-Guessing 57% (baseline 25%); ITD drops up to 19.0%; top 7B Open LLM Leaderboard models with ConStat δ̂ &gt; 10%; weaker match on MMLU-CF</td>
-          </tr>
-          <tr>
-            <td>GSM8K</td>
-            <td>Up to 8% drop on GSM1K (ρ = 0.60); ConStat δ̂ ≈ 27%-40% for InternLM-2-Math-7B</td>
-          </tr>
-          <tr>
-            <td>HumanEval</td>
-            <td>Confirmed 10-gram collisions; post-cutoff drops on LiveCodeBench</td>
-          </tr>
-          <tr>
-            <td>HellaSwag / PIQA</td>
-            <td>Flagged by multiple techniques; ConStat effects about 6%-11% on top-ranked 7B models</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide">
+      <div class="anim-chart" data-chart="evidence" aria-label="Selected contamination effect sizes by benchmark signal"></div>
     </div>
     <p class="fig-caption reveal">
-      <span class="fig-label">Table 3.</span>
-      Benchmark-specific contamination signals synthesized in the review. Effect sizes are not directly comparable across methods.
+      <span class="fig-label">Figure 4.</span>
+      Selected contamination signals. Effect sizes are not directly comparable across methods or constructs.
     </p>
   </div>
 </section>
@@ -974,38 +1058,13 @@
         Static, inference-time, and dynamic strategies trade coverage, standardization, and cost. No single fix covers all tiers.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table taxonomy-table">
-        <thead>
-          <tr>
-            <th>Strategy</th>
-            <th>What it does</th>
-            <th>Caveat</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Static decontamination</td>
-            <td>n-gram / semantic filters; contamination-free redesigns (e.g., MMLU-CF, Clean-Eval)</td>
-            <td>Scalable baselines miss deeper semantic/task leakage</td>
-          </tr>
-          <tr>
-            <td>Inference-time decontamination (ITD)</td>
-            <td>Detect contaminated items at eval time, rewrite, re-score without retraining</td>
-            <td>Model-specific rewritten exams hurt leaderboard comparability</td>
-          </tr>
-          <tr>
-            <td>Dynamic benchmarks</td>
-            <td>Rolling refresh / post-cutoff novelty (LiveBench, LiveCodeBench, LatestEval-style)</td>
-            <td>Strongest preventive path for T3/T4; needs continuous generation cost</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide">
+      <div class="anim-chart" data-chart="mitigation" aria-label="Mitigation strategies comparison"></div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 5.</span>
+        Comparative mitigation strategies across lifecycle points. No single fix covers all tiers.
+      </p>
     </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 4.</span>
-      Comparative mitigation strategies across lifecycle points.
-    </p>
   </div>
 </section>
 
@@ -1018,58 +1077,13 @@
         Minimal five-dimension disclosure framework modelled on Model Cards and Datasheets. Absence of contamination evidence is not evidence of absence.
       </p>
     </div>
-    <div class="table-wrap reveal">
-      <table class="paper-table taxonomy-table">
-        <thead>
-          <tr>
-            <th>Dimension</th>
-            <th>Required disclosures</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Training Data</td>
-            <td>Pretraining corpus names/versions; cutoff dates; deduplication; total token count</td>
-          </tr>
-          <tr>
-            <td>Decontamination</td>
-            <td>Methods and thresholds; datasets checked; known failure modes</td>
-          </tr>
-          <tr>
-            <td>Evidence Provided</td>
-            <td>Post-hoc overlap, likelihood, and/or calibrated performance audits (e.g., ConStat, TED); known contaminated benchmarks</td>
-          </tr>
-          <tr>
-            <td>IFT Stage</td>
-            <td>Fine-tuning composition; whether benchmark examples included; answer augmentation strategy</td>
-          </tr>
-          <tr>
-            <td>Reproducibility</td>
-            <td>Prompt templates; few-shot ordering/count; scoring; multi-run variance; generation params</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="paper-figure is-wide">
+      <div class="anim-chart" data-chart="ctc" aria-label="Contamination Transparency Card dimensions"></div>
+      <p class="fig-caption">
+        <span class="fig-label">Figure 6.</span>
+        Contamination Transparency Card (CTC). All dimensions required for benchmark releases; Training Data, Decontamination, and IFT Stage also recommended for model reports.
+      </p>
     </div>
-    <p class="fig-caption reveal">
-      <span class="fig-label">Table 5.</span>
-      Proposed Contamination Transparency Card (CTC). All dimensions required for benchmark releases; Training Data, Decontamination, and IFT Stage additionally recommended for model technical reports.
-    </p>
-  </div>
-</section>
-
-<section class="paper-section is-alt" id="takeaways">
-  <div class="inner">
-    <div class="reveal">
-      <p class="section-kicker">Conclusion</p>
-      <h2>Main Takeaways</h2>
-    </div>
-    <ul class="takeaways reveal">
-      <li>Substantial contamination signals recur across major benchmarks, with reported inflation roughly 6%-40% under setting-dependent assumptions.</li>
-      <li>No detection family is reliable across all tiers, access settings, and training stages.</li>
-      <li>Instruction fine-tuning contamination remains a critical blind spot for current detectors.</li>
-      <li>RL / post-training contamination auditing is only beginning to mature.</li>
-      <li>Adopt CTC-style disclosure, strengthen evaluation-of-evaluation infrastructure, and prioritize IFT- and RL-targeted detection.</li>
-    </ul>
   </div>
 </section>
 
