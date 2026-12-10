@@ -2,9 +2,11 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(79,70,229,0.12)",
-    ours: "#4f46e5", soft: "#818cf8", gold: "#a5b4fc", gray: "#94a3b8",
-    dark: "#4338ca", peach: "#e0e7ff", fill: "#c7d2fe", line: "#818cf8"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(123,30,43,0.12)",
+    ours: "#7b1e2b", soft: "#a34a56", gold: "#2c5282", gray: "#64748b",
+    dark: "#5c1620", peach: "#f6e9eb", fill: "#edd5d9", line: "#a34a56",
+    prompt: "#64748b", probe: "#7b1e2b", probeSoft: "#2c5282", blue: "#2c5282",
+    d: "#64748b", v: "#2c5282", dv: "#7b1e2b"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -359,13 +361,13 @@
         '<div class="pu-wave-wrap" aria-hidden="true">' +
           '<svg viewBox="0 0 280 68" role="img">' +
             '<rect x="0" y="0" width="280" height="68" fill="#fbf8f9"></rect>' +
-            '<g stroke="rgba(79,70,229,0.08)" stroke-width="1">' +
+            '<g stroke="rgba(123,30,43,0.08)" stroke-width="1">' +
               '<line x1="8" y1="17" x2="272" y2="17"></line>' +
               '<line x1="8" y1="34" x2="272" y2="34"></line>' +
               '<line x1="8" y1="51" x2="272" y2="51"></line>' +
             "</g>" +
-            path(16, 0.1, "#818cf8", "a") +
-            path(13, 0.85, "#6b9fc4", "b") +
+            path(16, 0.1, "#a34a56", "a") +
+            path(13, 0.85, "#2c5282", "b") +
             '<text x="140" y="64" text-anchor="middle" fill="#64748b" font-size="8" font-family="Noto Sans,sans-serif">Time Series Signal</text>' +
           "</svg>" +
         "</div>"

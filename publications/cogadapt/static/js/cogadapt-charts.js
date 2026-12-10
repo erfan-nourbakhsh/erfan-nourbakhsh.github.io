@@ -2,9 +2,11 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(13,148,136,0.12)",
-    ours: "#0d9488", soft: "#2dd4bf", gold: "#5eead4", gray: "#94a3b8",
-    dark: "#0f766e", peach: "#ecfdf5", fill: "#ccfbf1", line: "#5eead4"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(123,30,43,0.12)",
+    ours: "#7b1e2b", soft: "#a34a56", gold: "#2c5282", gray: "#64748b",
+    dark: "#5c1620", peach: "#f6e9eb", fill: "#edd5d9", line: "#a34a56",
+    prompt: "#64748b", probe: "#7b1e2b", probeSoft: "#2c5282", blue: "#2c5282",
+    d: "#64748b", v: "#2c5282", dv: "#7b1e2b"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -264,8 +266,8 @@
   function chartMotivation(host) {
     var W = 920, H = 440;
     var ui = shell(host, W, H);
-    var clin = "#5f8f6e", clinFill = "#edf6ef";
-    var wear = "#5a7fa8", wearFill = "#edf3f9", wearSoft = "#d7e4f0";
+    var clin = "#5c1620", clinFill = "#f6e9eb";
+    var wear = "#2c5282", wearFill = "#eef4f8", wearSoft = "#d7e4f0";
     var bridge = C.ours;
     var leadNames = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"];
 
@@ -300,11 +302,11 @@
     function downArrow(g, x, y0, y1) {
       g.appendChild(el("line", {
         x1: x, y1: y0, x2: x, y2: y1 - 10,
-        stroke: "#e0893a", "stroke-width": 5, "stroke-linecap": "round"
+        stroke: "#7b1e2b", "stroke-width": 5, "stroke-linecap": "round"
       }));
       g.appendChild(el("polygon", {
         points: (x - 9) + "," + (y1 - 12) + " " + x + "," + y1 + " " + (x + 9) + "," + (y1 - 12),
-        fill: "#e0893a"
+        fill: "#7b1e2b"
       }));
     }
 
@@ -323,12 +325,12 @@
       x: mx + 8, y: my + 8, width: monW - 16, height: monH - 16, rx: 6, fill: "#0b1216"
     }));
     left.appendChild(el("text", {
-      x: mx + 16, y: my + 24, fill: "#8fd9a8", "font-size": 11,
+      x: mx + 16, y: my + 24, fill: "#a34a56", "font-size": 11,
       "font-weight": 800, "font-family": "Noto Sans,sans-serif"
     }, ["12-LEAD ECG"]));
     leadNames.forEach(function (name, i) {
       var y0 = my + 38 + i * 15.2;
-      var color = i < 6 ? "#6fdfa0" : "#7ec8ff";
+      var color = i < 6 ? "#a34a56" : "#3d6a94";
       left.appendChild(el("text", {
         x: mx + 16, y: y0 + 3.5, fill: color, "font-size": 9,
         "font-weight": 700, "font-family": "Noto Sans,sans-serif"
@@ -362,7 +364,7 @@
     var nx = 78, ny = 381;
     left.appendChild(el("rect", {
       x: nx - 26, y: ny - 20, width: 52, height: 40, rx: 10,
-      fill: "#fff5f5", stroke: "#e11d48", "stroke-width": 1.3
+      fill: "#fff5f5", stroke: "#7b1e2b", "stroke-width": 1.3
     }));
     /* FA heart-pulse, viewBox 0 0 512 512 → scale into ~28×28 */
     var heartPulse = el("g", {
@@ -370,7 +372,7 @@
     });
     heartPulse.appendChild(el("path", {
       d: "M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z",
-      fill: "#e11d48"
+      fill: "#7b1e2b"
     }));
     left.appendChild(heartPulse);
     left.appendChild(el("text", {
@@ -413,7 +415,7 @@
     }));
     right.appendChild(el("polyline", {
       points: ecgPath(wx - 18, wy + 4, 36, 12, true, 0.05),
-      fill: "none", stroke: "#7ec8ff", "stroke-width": 1.7, class: "mot-wave"
+      fill: "none", stroke: "#3d6a94", "stroke-width": 1.7, class: "mot-wave"
     }));
     right.appendChild(el("rect", {
       x: wx + 33, y: wy - 8, width: 6, height: 16, rx: 2, fill: "#777"
@@ -445,7 +447,7 @@
     var bx = 608, by = 381;
     right.appendChild(el("rect", {
       x: bx - 26, y: by - 20, width: 52, height: 40, rx: 10,
-      fill: "#fff5f5", stroke: "#e11d48", "stroke-width": 1.3
+      fill: "#fff5f5", stroke: "#7b1e2b", "stroke-width": 1.3
     }));
     /* FA solid heart */
     var heart = el("g", {
@@ -453,7 +455,7 @@
     });
     heart.appendChild(el("path", {
       d: "M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z",
-      fill: "#e11d48"
+      fill: "#7b1e2b"
     }));
     right.appendChild(heart);
     right.appendChild(el("text", {

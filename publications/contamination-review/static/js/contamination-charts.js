@@ -2,9 +2,11 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(225,29,72,0.12)",
-    ours: "#e11d48", soft: "#fb7185", gold: "#fda4af", gray: "#94a3b8",
-    dark: "#be123c", peach: "#ffe4e6", fill: "#fecdd3", line: "#fb7185"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(123,30,43,0.12)",
+    ours: "#7b1e2b", soft: "#a34a56", gold: "#2c5282", gray: "#64748b",
+    dark: "#5c1620", peach: "#f6e9eb", fill: "#edd5d9", line: "#a34a56",
+    prompt: "#64748b", probe: "#7b1e2b", probeSoft: "#2c5282", blue: "#2c5282",
+    d: "#64748b", v: "#2c5282", dv: "#7b1e2b"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -299,7 +301,7 @@
       }, [Math.round(xv) + "%"]));
     }
     ui.svg.appendChild(el("line", {
-      x1: x0, x2: x1, y1: y1, y2: y1, stroke: "rgba(225,29,72,0.28)", "stroke-width": 1.2
+      x1: x0, x2: x1, y1: y1, y2: y1, stroke: "rgba(123,30,43,0.28)", "stroke-width": 1.2
     }));
     ui.svg.appendChild(el("text", {
       x: (x0 + x1) / 2, y: H - 6, "text-anchor": "middle", fill: C.muted, "font-size": 11,

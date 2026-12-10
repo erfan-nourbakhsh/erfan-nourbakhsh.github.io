@@ -1,23 +1,23 @@
 /* Modern CSS Variables for consistent theming */
 :root {
-  --primary-color: #e11d48;
-  --primary-hover: #be123c;
+  --primary-color: #7b1e2b;
+  --primary-hover: #5c1620;
   --secondary-color: #64748b;
-  --accent-color: #fb7185;
+  --accent-color: #a34a56;
   --text-primary: #1a0f12;
   --text-secondary: #6b555a;
   --text-light: #8a7075;
   --background-primary: #ffffff;
   --background-secondary: #faf5f6;
-  --background-accent: #fff1f2;
+  --background-accent: #f6e9eb;
   --border-color: #e2e8f0;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --gradient-primary: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
-  --gradient-accent: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
-  --gradient-subtle: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  --gradient-primary: linear-gradient(135deg, #5c1620 0%, #7b1e2b 100%);
+  --gradient-accent: linear-gradient(135deg, #a34a56 0%, #7b1e2b 100%);
+  --gradient-subtle: linear-gradient(135deg, #f6e9eb 0%, #edd5d9 100%);
   --border-radius: 12px;
   --border-radius-lg: 16px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -411,7 +411,7 @@ code {
 }
 
 .copy-bibtex-btn.copied {
-  background: #10b981;
+  background: #2c5282;
 }
 
 .copy-bibtex-btn.copied .copy-text::after {

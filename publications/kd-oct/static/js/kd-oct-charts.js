@@ -2,9 +2,11 @@
 (function () {
   "use strict";
   var C = {
-    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(2,132,199,0.12)",
-    ours: "#0284c7", soft: "#38bdf8", gold: "#7dd3fc", gray: "#94a3b8",
-    dark: "#0369a1", peach: "#e0f2fe", fill: "#bae6fd", line: "#7dd3fc"
+    ink: "#1a1a1a", muted: "#64748b", grid: "rgba(123,30,43,0.12)",
+    ours: "#7b1e2b", soft: "#a34a56", gold: "#2c5282", gray: "#64748b",
+    dark: "#5c1620", peach: "#f6e9eb", fill: "#edd5d9", line: "#a34a56",
+    prompt: "#64748b", probe: "#7b1e2b", probeSoft: "#2c5282", blue: "#2c5282",
+    d: "#64748b", v: "#2c5282", dv: "#7b1e2b"
   };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -93,17 +95,24 @@
     });
   }
 
+  var _kdArrN = 0;
   function defsMarkers(svg) {
+    _kdArrN += 1;
+    var id = "kdArr" + _kdArrN;
+    var idDark = "kdArrDark" + _kdArrN;
     var defs = el("defs");
     defs.appendChild(el("marker", {
-      id: "kdArr", viewBox: "0 0 10 10", refX: 9, refY: 5,
-      markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"
+      id: id, viewBox: "0 0 10 10", refX: 9, refY: 5,
+      markerWidth: 8, markerHeight: 8, markerUnits: "userSpaceOnUse", orient: "auto"
     }, [el("path", { d: "M0 0 L10 5 L0 10 z", fill: C.line })]));
     defs.appendChild(el("marker", {
-      id: "kdArrDark", viewBox: "0 0 10 10", refX: 9, refY: 5,
-      markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"
+      id: idDark, viewBox: "0 0 10 10", refX: 9, refY: 5,
+      markerWidth: 8, markerHeight: 8, markerUnits: "userSpaceOnUse", orient: "auto"
     }, [el("path", { d: "M0 0 L10 5 L0 10 z", fill: C.ours })]));
     svg.appendChild(defs);
+    svg._kdArr = id;
+    svg._kdArrDark = idDark;
+    return { arr: id, dark: idDark };
   }
 
   /* ---- Fig 1: architecture blocks (SVG, paper-faithful) ---- */
@@ -201,7 +210,7 @@
       var bg = el("rect", {
         x: 8, y: 4, width: rowW - 8, height: rowH - 10, rx: 14,
         fill: row.ours ? "#fff8f9" : "#fff",
-        stroke: row.ours ? "rgba(2,132,199,0.32)" : "rgba(2,132,199,0.10)",
+        stroke: row.ours ? "rgba(123,30,43,0.32)" : "rgba(123,30,43,0.10)",
         "stroke-width": row.ours ? 1.6 : 1,
         class: "blk-bg", opacity: 0
       });
@@ -230,7 +239,7 @@
           " L " + x1 + " " + yTop + " L " + x1 + " " + yMid;
         var path = el("path", {
           d: d, fill: "none", stroke: C.line, "stroke-width": 1.7,
-          "marker-end": "url(#kdArr)", class: "blk-res",
+          "marker-end": "url(#" + ui.svg._kdArr + ")", class: "blk-res",
           "stroke-dasharray": "6 5", opacity: 0
         });
         g.appendChild(path);
@@ -244,7 +253,7 @@
       }, [row.dim]));
       g.appendChild(el("line", {
         x1: 72, y1: boxY + boxH / 2, x2: startX - 4, y2: boxY + boxH / 2,
-        stroke: C.line, "stroke-width": 1.7, "marker-end": "url(#kdArr)",
+        stroke: C.line, "stroke-width": 1.7, "marker-end": "url(#" + ui.svg._kdArr + ")",
         class: "blk-link", opacity: 0
       }));
 
@@ -254,14 +263,14 @@
         var xB = xs[i + 1] - row.nodes[i + 1].w / 2;
         g.appendChild(el("line", {
           x1: xA, y1: boxY + boxH / 2, x2: xB, y2: boxY + boxH / 2,
-          stroke: C.line, "stroke-width": 1.7, "marker-end": "url(#kdArr)",
+          stroke: C.line, "stroke-width": 1.7, "marker-end": "url(#" + ui.svg._kdArr + ")",
           class: "blk-link", opacity: 0
         }));
       }
       /* exit arrow */
       g.appendChild(el("line", {
         x1: endX, y1: boxY + boxH / 2, x2: endX + 28, y2: boxY + boxH / 2,
-        stroke: C.line, "stroke-width": 1.7, "marker-end": "url(#kdArr)",
+        stroke: C.line, "stroke-width": 1.7, "marker-end": "url(#" + ui.svg._kdArr + ")",
         class: "blk-link", opacity: 0
       }));
 
@@ -296,7 +305,7 @@
           }, [n.t]));
           if (n.sub) {
             ng.appendChild(el("text", {
-              x: cx, y: boxY + 30, "text-anchor": "middle", fill: n.ours ? "#f0f9ff" : C.muted,
+              x: cx, y: boxY + 30, "text-anchor": "middle", fill: n.ours ? "#f6e9eb" : C.muted,
               "font-size": 8.5, "font-weight": 600, "font-family": "Noto Sans,sans-serif"
             }, [n.sub]));
           }
@@ -353,17 +362,38 @@
     var ui = shell(host, W, H);
     defsMarkers(ui.svg);
 
-    /* legend */
-    var leg = el("g", { class: "kd-fade", opacity: 0, transform: "translate(360,18)" });
-    leg.appendChild(el("rect", { x: 0, y: 0, width: 260, height: 36, rx: 8, fill: "#fff",
-      stroke: "rgba(2,132,199,0.18)" }));
-    leg.appendChild(el("circle", { cx: 28, cy: 18, r: 8, fill: "#d9e8f4" }));
-    leg.appendChild(el("text", { x: 28, y: 22, "text-anchor": "middle", "font-size": 11 }, ["❄"]));
-    leg.appendChild(el("text", { x: 44, y: 22, fill: C.ink, "font-size": 12, "font-weight": 700,
+    /* Exact MedProb badges: <i class="fas fa-snowflake|fa-fire"> */
+    function faIcon(x, y, kind) {
+      var frozen = kind === "frozen";
+      var fo = el("foreignObject", {
+        x: x - 14, y: y - 14, width: 28, height: 28,
+        class: "kd-fo-badge",
+        style: "overflow:visible;background:transparent;border:none;"
+      });
+      var root = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+      root.setAttribute("class", "kd-fo-root");
+      root.setAttribute("style", "width:28px;height:28px;margin:0;padding:0;background:transparent;display:grid;place-items:center;");
+      var badge = document.createElementNS("http://www.w3.org/1999/xhtml", "span");
+      badge.setAttribute("class", "mp-badge " + (frozen ? "is-frozen" : "is-train"));
+      badge.setAttribute("title", frozen ? "Frozen" : "Trainable");
+      badge.innerHTML = frozen
+        ? '<i class="fas fa-snowflake" aria-hidden="true"></i>'
+        : '<i class="fas fa-fire" aria-hidden="true"></i>';
+      root.appendChild(badge);
+      fo.appendChild(root);
+      if (window.FontAwesome && FontAwesome.dom && FontAwesome.dom.i2svg) {
+        try { FontAwesome.dom.i2svg({ node: root }); } catch (e) {}
+      }
+      return fo;
+    }
+
+    /* legend — no panel rect */
+    var leg = el("g", { class: "kd-fade", opacity: 0, transform: "translate(340,18)" });
+    leg.appendChild(faIcon(22, 18, "frozen"));
+    leg.appendChild(el("text", { x: 40, y: 22, fill: C.ink, "font-size": 12, "font-weight": 700,
       "font-family": "Noto Sans,sans-serif" }, ["Frozen"]));
-    leg.appendChild(el("circle", { cx: 140, cy: 18, r: 8, fill: "#f6e0e3" }));
-    leg.appendChild(el("text", { x: 140, y: 22, "text-anchor": "middle", "font-size": 11 }, ["🔥"]));
-    leg.appendChild(el("text", { x: 156, y: 22, fill: C.ink, "font-size": 12, "font-weight": 700,
+    leg.appendChild(faIcon(148, 18, "train"));
+    leg.appendChild(el("text", { x: 166, y: 22, fill: C.ink, "font-size": 12, "font-weight": 700,
       "font-family": "Noto Sans,sans-serif" }, ["Trainable"]));
     ui.svg.appendChild(leg);
 
@@ -385,12 +415,7 @@
         x: 28, y: 58, fill: C.ink, "font-size": 13, "font-weight": 700,
         "font-family": "Castoro, Georgia, serif"
       }, [role]));
-      g.appendChild(el("circle", {
-        cx: 188, cy: 54, r: 12, fill: frozen ? "#d9e8f4" : "#f6e0e3"
-      }));
-      g.appendChild(el("text", {
-        x: 188, y: 58, "text-anchor": "middle", "font-size": 12
-      }, [frozen ? "❄" : "🔥"]));
+      g.appendChild(faIcon(188, 54, frozen ? "frozen" : "train"));
 
       var stages = [
         { t: "Data Preparation", c: "#c9a07a" },
@@ -424,15 +449,15 @@
     }));
     var defs = ui.svg.querySelector("defs");
     var grad = el("linearGradient", { id: "kdGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
-    grad.appendChild(el("stop", { offset: "0%", "stop-color": "#0369a1" }));
-    grad.appendChild(el("stop", { offset: "100%", "stop-color": "#0284c7" }));
+    grad.appendChild(el("stop", { offset: "0%", "stop-color": "#5c1620" }));
+    grad.appendChild(el("stop", { offset: "100%", "stop-color": "#7b1e2b" }));
     defs.appendChild(grad);
     hub.appendChild(el("text", {
       x: 130, y: 42, "text-anchor": "middle", fill: "#fff", "font-size": 16,
       "font-weight": 700, "font-family": "Castoro, Georgia, serif"
     }, ["Knowledge Transfer"]));
     hub.appendChild(el("text", {
-      x: 130, y: 68, "text-anchor": "middle", fill: "#f0f9ff", "font-size": 11,
+      x: 130, y: 68, "text-anchor": "middle", fill: "#f6e9eb", "font-size": 11,
       "font-weight": 600, "font-family": "Noto Sans,sans-serif"
     }, ["KL α=0.7 · T=4  +  CE β=0.3"]));
     ui.svg.appendChild(hub);
@@ -440,11 +465,11 @@
     /* Distill / Transfer arrows */
     var a1 = el("path", {
       d: "M 262 180 L 352 180", fill: "none", stroke: C.ours, "stroke-width": 2.4,
-      "marker-end": "url(#kdArrDark)", class: "kd-dash", opacity: 0
+      "marker-end": "url(#" + ui.svg._kdArrDark + ")", class: "kd-dash", opacity: 0
     });
     var a2 = el("path", {
       d: "M 628 180 L 718 180", fill: "none", stroke: C.ours, "stroke-width": 2.4,
-      "marker-end": "url(#kdArrDark)", class: "kd-dash", opacity: 0
+      "marker-end": "url(#" + ui.svg._kdArrDark + ")", class: "kd-dash", opacity: 0
     });
     ui.svg.appendChild(a1);
     ui.svg.appendChild(a2);
@@ -483,12 +508,12 @@
     }, ["Data"]));
     data.appendChild(el("path", {
       d: "M 410 378 L 150 378 L 150 282", fill: "none", stroke: C.ours,
-      "stroke-width": 1.8, "stroke-dasharray": "5 4", "marker-end": "url(#kdArrDark)",
+      "stroke-width": 1.8, "stroke-dasharray": "5 4", "marker-end": "url(#" + ui.svg._kdArrDark + ")",
       class: "kd-dash"
     }));
     data.appendChild(el("path", {
       d: "M 570 378 L 830 378 L 830 282", fill: "none", stroke: C.ours,
-      "stroke-width": 1.8, "stroke-dasharray": "5 4", "marker-end": "url(#kdArrDark)",
+      "stroke-width": 1.8, "stroke-dasharray": "5 4", "marker-end": "url(#" + ui.svg._kdArrDark + ")",
       class: "kd-dash"
     }));
     ui.svg.appendChild(data);
@@ -544,7 +569,7 @@
     legend.className = "chart-legend";
     legend.innerHTML =
       '<span><i style="background:#94a3b8"></i>Prior / baselines</span>' +
-      '<span><i style="background:#0284c7"></i>KD-OCT (ours)</span>';
+      '<span><i style="background:#7b1e2b"></i>KD-OCT (ours)</span>';
     ui.wrap.insertBefore(legend, ui.svg);
 
     for (var i = 0; i <= 5; i++) {
@@ -778,22 +803,25 @@
   }
 
   function arrow(svg, x1, y1, x2, y2) {
-    /* shorten slightly so marker sits on target edge */
+    /* keep shaft visible in the gap between rects; tip stops just before target */
     var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy) || 1;
     var ux = dx / len, uy = dy / len;
-    var sx = x1 + ux * 2, sy = y1 + uy * 2;
-    var ex = x2 - ux * 6, ey = y2 - uy * 6;
+    var endTrim = len < 28 ? Math.max(2, len * 0.2) : 8;
+    var sx = x1, sy = y1;
+    var ex = x2 - ux * endTrim, ey = y2 - uy * endTrim;
+    var mid = svg._kdArr || "kdArr";
     svg.appendChild(el("line", {
       x1: sx, y1: sy, x2: ex, y2: ey,
-      stroke: C.line, "stroke-width": 2, "marker-end": "url(#kdArr)",
+      stroke: C.line, "stroke-width": 2.2, "marker-end": "url(#" + mid + ")",
       class: "sc-link", opacity: 0
     }));
   }
 
   function arrowPath(svg, d) {
+    var mid = svg._kdArr || "kdArr";
     svg.appendChild(el("path", {
       d: d, fill: "none", stroke: C.line, "stroke-width": 2,
-      "marker-end": "url(#kdArr)", class: "sc-link", opacity: 0
+      "marker-end": "url(#" + mid + ")", class: "sc-link", opacity: 0
     }));
   }
 
@@ -838,8 +866,8 @@
     }, ["OCT scans"]));
     ui.svg.appendChild(stack);
 
-    var trainSet = chip(ui.svg, 200, 95, 150, 40, "Training Set", { fill: "#f0f9ff", stroke: C.ours });
-    var testSet = chip(ui.svg, 200, 175, 150, 40, "Test Set", { fill: "#f0f9ff", stroke: C.ours });
+    var trainSet = chip(ui.svg, 200, 95, 150, 40, "Training Set", { fill: "#f6e9eb", stroke: C.ours });
+    var testSet = chip(ui.svg, 200, 175, 150, 40, "Test Set", { fill: "#f6e9eb", stroke: C.ours });
     arrow(ui.svg, 140, 140, trainSet.x, trainSet.cy);
     arrow(ui.svg, 140, 155, testSet.x, testSet.cy);
 
@@ -888,10 +916,10 @@
       { t: "ToTensor", w: 70 }, { t: "Erase", w: 54 }, { t: "Normalize", w: 74 }
     ];
     var boxes1 = [], boxes2 = [];
-    var tx = 180, gap = 14;
+    var tx = 180, gap = 22;
     row1.forEach(function (step) {
       var b = chip(ui.svg, tx, 66, step.w, 32, step.t, {
-        fill: step.t === "RandAugment" ? "#bae6fd" : C.fill,
+        fill: step.t === "RandAugment" ? "#edd5d9" : C.fill,
         stroke: step.t === "RandAugment" ? C.ours : C.line, fs: 10
       });
       boxes1.push(b);
@@ -904,19 +932,21 @@
 
     tx = 180;
     row2.forEach(function (step) {
-      var b = chip(ui.svg, tx, 118, step.w, 32, step.t, { fs: 10 });
+      var b = chip(ui.svg, tx, 128, step.w, 32, step.t, { fs: 10 });
       boxes2.push(b);
       tx += step.w + gap;
     });
+    /* wrap between row1/row2 rects: down from HFlip, across gap, into left of VFlip */
     var last1 = boxes1[boxes1.length - 1];
-    var wrapMidY = (last1.cy + boxes2[0].cy) / 2;
+    var first2 = boxes2[0];
+    var wrapMidY = (last1.b + first2.y) / 2;
+    var gapX = first2.x - 18;
     arrowPath(ui.svg,
-      "M " + last1.r + " " + last1.cy +
-      " L " + (last1.r + 16) + " " + last1.cy +
-      " L " + (last1.r + 16) + " " + wrapMidY +
-      " L " + (boxes2[0].x - 16) + " " + wrapMidY +
-      " L " + (boxes2[0].x - 16) + " " + boxes2[0].cy +
-      " L " + boxes2[0].x + " " + boxes2[0].cy
+      "M " + last1.cx + " " + last1.b +
+      " L " + last1.cx + " " + wrapMidY +
+      " L " + gapX + " " + wrapMidY +
+      " L " + gapX + " " + first2.cy +
+      " L " + first2.x + " " + first2.cy
     );
     for (i = 0; i < boxes2.length - 1; i++) {
       arrow(ui.svg, boxes2[i].r, boxes2[i].cy, boxes2[i + 1].x, boxes2[i + 1].cy);
@@ -951,7 +981,15 @@
     var toTen = chip(ui.svg, 700, 212, 90, 34, "ToTensor", { fs: 11 });
     var norm = chip(ui.svg, 820, 212, 90, 34, "Normalize", { fs: 11 });
     arrow(ui.svg, valBtn.r, valBtn.cy, resize.x, resize.cy);
-    arrow(ui.svg, resize.r, resize.cy, toTen.x, toTen.cy);
+    (function () {
+      var mid = ui.svg._kdArr || "kdArr";
+      var x1 = resize.r + 2, y = resize.cy, x2 = toTen.x - 6;
+      ui.svg.appendChild(el("line", {
+        x1: x1, y1: y, x2: x2, y2: y,
+        stroke: C.line, "stroke-width": 2, "stroke-dasharray": "6 5",
+        "marker-end": "url(#" + mid + ")", class: "sc-link", opacity: 0
+      }));
+    })();
     arrow(ui.svg, toTen.r, toTen.cy, norm.x, norm.cy);
     ui.svg.appendChild(el("text", {
       x: (resize.r + toTen.x) / 2, y: resize.cy - 12, "text-anchor": "middle", fill: C.muted,
@@ -984,7 +1022,7 @@
     var tBoxes = [];
     tta.forEach(function (lab, i) {
       var y = 338 + i * 34;
-      tBoxes.push(chip(ui.svg, 160, y, 540, 28, lab, { fs: 11, fill: i === 0 ? "#f0f9ff" : "#fff" }));
+      tBoxes.push(chip(ui.svg, 160, y, 540, 28, lab, { fs: 11, fill: i === 0 ? "#f6e9eb" : "#fff" }));
     });
     var forkX = 130;
     var forkY = (tBoxes[0].cy + tBoxes[tBoxes.length - 1].cy) / 2;
@@ -1044,7 +1082,7 @@
       x: 62, y: 72, "text-anchor": "middle", fill: C.muted, "font-size": 11,
       "font-weight": 700, "font-family": "Noto Sans,sans-serif", class: "sc-fade", opacity: 0
     }, ["384×384"]));
-    var inet = chip(ui.svg, 130, 90, 110, 40, "ImageNet", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
+    var inet = chip(ui.svg, 130, 90, 110, 40, "ImageNet", { fill: "#edd5d9", stroke: C.ours, fs: 12 });
     arrow(ui.svg, tin.r, tin.cy, inet.x, inet.cy);
     ui.svg.appendChild(el("text", {
       x: inet.cx, y: inet.b + 14, "text-anchor": "middle", fill: C.muted, "font-size": 10,
@@ -1105,7 +1143,7 @@
     arrow(ui.svg, stageBoxes[0].cx, stageBoxes[0].b, stageBoxes[2].cx, stageBoxes[2].y);
 
     var pool = chip(ui.svg, 780, 78, 90, 32, "AvgPool", { fs: 12 });
-    var fc = chip(ui.svg, 770, 128, 110, 32, "FC 1536→3", { fs: 11, fill: "#bae6fd", stroke: C.ours });
+    var fc = chip(ui.svg, 770, 128, 110, 32, "FC 1536→3", { fs: 11, fill: "#edd5d9", stroke: C.ours });
     arrowPath(ui.svg,
       "M " + stageBoxes[3].r + " " + stageBoxes[3].cy +
       " L " + (stageBoxes[3].r + 20) + " " + stageBoxes[3].cy +
@@ -1123,9 +1161,9 @@
       arrow(ui.svg, fc.r, fc.cy, c.x, c.cy);
     });
 
-    chip(ui.svg, 40, 390, 120, 36, "Focal Loss", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
-    chip(ui.svg, 180, 390, 80, 36, "SWA", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
-    chip(ui.svg, 280, 390, 160, 36, "Heavy Aug + TTA", { fill: "#bae6fd", stroke: C.ours, fs: 12 });
+    chip(ui.svg, 40, 390, 120, 36, "Focal Loss", { fill: "#edd5d9", stroke: C.ours, fs: 12 });
+    chip(ui.svg, 180, 390, 80, 36, "SWA", { fill: "#edd5d9", stroke: C.ours, fs: 12 });
+    chip(ui.svg, 280, 390, 160, 36, "Heavy Aug + TTA", { fill: "#edd5d9", stroke: C.ours, fs: 12 });
     ui.svg.appendChild(el("text", {
       x: 520, y: 412, fill: C.muted, "font-size": 11, "font-weight": 600,
       "font-family": "Noto Sans,sans-serif", class: "sc-fade", opacity: 0
