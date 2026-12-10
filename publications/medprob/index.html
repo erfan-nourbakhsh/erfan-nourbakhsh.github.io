@@ -57,6 +57,7 @@
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
   <script defer src="static/js/medprob-charts.js"></script>
+  <script defer src="static/js/medprob-overview.js?v=8"></script>
 
   <script type="application/ld+json">
 {
@@ -1430,6 +1431,173 @@
       .mp-net { width: 132px; height: 64px; }
       .mp-net.is-probe { width: 140px; height: 72px; }
     }
+
+    /* ===== Interactive overview (ov-*) ===== */
+    .ov { --b: #7b1e2b; --b-deep: #5c1620; --b-soft: #f6e9eb; --steel: #2c5282; --ink2: #2b1b1f; --mut: #6b555a;
+      --snow: #3b82c4; --fire: #d9480f; --up: #2f855a; --down: #c53030; display: grid; gap: 1.2rem; }
+    .ov-k { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #8a6f75; }
+    .ov-seg { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.22rem; background: #f4eeef; border-radius: 999px; border: 1px solid rgba(123,30,43,0.1); }
+    .ov-seg button { border: 0; background: transparent; color: #5a4449; font: inherit; font-size: 0.78rem; font-weight: 700;
+      padding: 0.32rem 0.75rem; border-radius: 999px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .ov-seg button:hover { background: #fff; }
+    .ov-seg button.is-on { background: var(--b); color: #fff; box-shadow: 0 4px 10px rgba(123,30,43,0.22); }
+    .ov-btn { font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; border-radius: 999px; padding: 0.32rem 0.8rem;
+      border: 1.5px solid var(--b); color: var(--b); background: #fff; transition: background 0.2s, color 0.2s; }
+    .ov-btn:hover { background: var(--b); color: #fff; }
+    .ov-dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.3rem; }
+    .ov-dot.is-up { background: var(--up); } .ov-dot.is-down { background: var(--down); }
+    .ov-seg button.is-on .ov-dot { background: #fff; }
+
+    /* settings flow */
+    .ov-flow { background: linear-gradient(180deg, #eef4fb, #fff 70%); border: 1.5px solid rgba(44,82,130,0.25); border-radius: 18px; padding: 1rem; }
+    .ov-flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 0.9rem; }
+    .ov-flow-head .ov-k { margin-right: auto; }
+    .ov-stage { display: grid; grid-template-columns: 150px 1fr; gap: 0.8rem; align-items: center; }
+    .ov-prompt { display: grid; gap: 0.2rem; justify-items: stretch; text-align: center; background: #fff; border: 2px solid var(--steel);
+      border-radius: 14px; padding: 0.6rem; box-shadow: 0 8px 20px rgba(44,82,130,0.12); }
+    .ov-prompt-t { font-weight: 800; font-size: 0.9rem; color: var(--ink2); margin-bottom: 0.2rem; }
+    .ov-pb { display: grid; place-items: center; gap: 0.2rem; font-size: 0.74rem; font-weight: 700; color: #fff; border-radius: 8px;
+      padding: 0.4rem; background: linear-gradient(135deg, #3d8fd1, #2c6aa8); }
+    .ov-flow.is-in .ov-pb { animation: ov-pop 0.45s cubic-bezier(0.34,1.56,0.64,1) backwards; animation-delay: calc(var(--j) * 120ms); }
+    .ov-pb.is-img img { width: 100%; max-width: 92px; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 2px solid rgba(255,255,255,0.7); }
+    .ov-pb.is-img em { font-style: normal; }
+    .ov-plus { font-weight: 800; color: var(--steel); line-height: 1; font-size: 0.8rem; }
+    .ov-abcd { display: flex; gap: 0.2rem; }
+    .ov-abcd b { width: 1.2rem; height: 1.2rem; display: grid; place-items: center; background: #fff; color: var(--steel); border-radius: 4px; font-size: 0.66rem; }
+    @keyframes ov-pop { from { opacity: 0; transform: scale(0.7); } }
+
+    .ov-pipe { display: flex; align-items: center; gap: 0; min-height: 190px; padding: 0.4rem; border: 2px solid rgba(44,82,130,0.35);
+      border-radius: 14px; background: #fff; overflow-x: auto; }
+    .ov-pipe > :first-child { margin-left: auto; }
+    .ov-pipe > :last-child { margin-right: auto; }
+    .ov-ft { padding: 0 0.2rem; }
+    .ov-arr { flex: 0 0 26px; height: 3px; background: rgba(44,82,130,0.2); position: relative; border-radius: 2px; }
+    .ov-arr::after { content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%); border: 5px solid transparent; border-left-color: var(--steel); border-right: 0; }
+    .ov-arr i { position: absolute; inset: 0; background: var(--steel); transform-origin: left; transform: scaleX(1); border-radius: 2px; }
+    .ov-pipe.is-run .ov-arr i { animation: ov-draw 0.35s ease backwards; animation-delay: calc(var(--s) * 260ms); }
+    @keyframes ov-draw { from { transform: scaleX(0); } }
+    .ov-pipe.is-run .ov-box, .ov-pipe.is-run .ov-ans, .ov-pipe.is-run .ov-gen, .ov-pipe.is-run .ov-ft {
+      animation: ov-pop 0.4s ease backwards; animation-delay: calc(var(--s, 0) * 260ms + 130ms); }
+    .ov-box { position: relative; flex: 0 0 auto; display: grid; justify-items: center; gap: 0.3rem; border-radius: 12px; padding: 0.55rem 0.6rem 0.5rem;
+      background: #f7f9fc; border: 1.5px solid rgba(44,82,130,0.3); }
+    .ov-box-t { font-size: 0.72rem; font-weight: 800; color: var(--ink2); }
+    .ov-box small { font-size: 0.6rem; color: #8a6f75; }
+    .ov-state { position: absolute; top: -9px; right: -9px; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.66rem; background: #fff; color: var(--snow); border: 1.5px solid currentColor; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .ov-box.is-train .ov-state, .ov-state.is-fire { color: var(--fire); }
+    .ov-box.is-train { border-color: rgba(217,72,15,0.45); background: #fff6f0; }
+    .ov-box.is-train .ov-state { animation: ov-flicker 1.2s ease-in-out infinite; }
+    @keyframes ov-flicker { 50% { transform: scale(1.15); } }
+    .ov-net { display: flex; gap: 0.45rem; align-items: center; }
+    .ov-net span { display: grid; gap: 0.22rem; }
+    .ov-net i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--b); opacity: 0.85; }
+    .ov-net span:nth-child(2) i, .ov-net span:nth-child(3) i { background: var(--steel); }
+    .ov-pipe.is-run .ov-net i { animation: ov-fire 1.4s ease-in-out infinite; animation-delay: calc(var(--k) * 60ms); }
+    @keyframes ov-fire { 50% { transform: scale(1.35); opacity: 1; } }
+    .ov-layers { display: flex; gap: 0.25rem; align-items: flex-end; }
+    .ov-layer { font: inherit; cursor: pointer; width: 1.45rem; height: 4.2rem; border-radius: 6px; border: 0; padding: 0 0 0.2rem;
+      background: linear-gradient(180deg, #3d8fd1, #2c6aa8); color: #fff; display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0.55; transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .ov-layer span { font-size: 0.55rem; font-weight: 800; }
+    .ov-layer:hover { opacity: 0.9; transform: translateY(-2px); }
+    .ov-layer.is-on { opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink2); transform: translateY(-3px); }
+    .ov-box.is-probe { background: #eef8f2; border-color: rgba(47,133,90,0.4); }
+    .ov-box.is-probe code { font-size: 0.62rem !important; background: #fff !important; padding: 0.15rem 0.35rem !important; border-radius: 5px; color: var(--ink2) !important; }
+    .ov-probs { display: grid; gap: 0.15rem; width: 100%; min-width: 92px; }
+    .ov-probs span { display: flex; align-items: center; gap: 0.25rem; font-size: 0.6rem; }
+    .ov-probs em { font-style: normal; font-weight: 800; width: 0.7rem; color: #4a5568; }
+    .ov-probs i { height: 6px; width: var(--w); border-radius: 3px; background: #a0aec0; }
+    .ov-pipe.is-run .ov-probs i { animation: ov-grow 0.6s ease backwards; animation-delay: 0.8s; }
+    @keyframes ov-grow { from { width: 0; } }
+    .ov-probs .is-top i { background: var(--up); }
+    .ov-probs .is-top em { color: var(--up); }
+    .ov-gen { flex: 0 0 auto; display: grid; gap: 0.2rem; text-align: center; font-size: 0.62rem; color: #8a6f75; font-weight: 700; }
+    .ov-gen code { font-size: 0.66rem !important; background: #f4f6fa !important; color: var(--ink2) !important; padding: 0.3rem 0.4rem !important; border-radius: 6px; white-space: nowrap; }
+    .ov-ft { flex: 0 0 auto; display: grid; justify-items: center; gap: 0.2rem; font-size: 0.62rem; font-weight: 700; color: var(--fire); text-align: center; line-height: 1.2; }
+    .ov-ft i, .ov-ft svg { font-size: 1.1rem; }
+    .ov-ans { flex: 0 0 auto; display: grid; justify-items: center; gap: 0.2rem; padding: 0.45rem 0.6rem; border-radius: 10px; background: #fff;
+      border: 1.5px solid rgba(0,0,0,0.12); font-size: 0.64rem; font-weight: 800; color: var(--ink2); }
+    .ov-ans b { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 6px; color: #fff; font-size: 0.95rem; background: var(--down); }
+    .ov-pipe.is-probe .ov-ans b { background: var(--up); }
+    .ov-pipe.is-ft .ov-ans b { background: var(--b); }
+    .ov-info { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; margin-top: 0.85rem; }
+    .ov-info-main b { color: var(--ink2); font-size: 0.95rem; }
+    .ov-info-main b i, .ov-info-main b svg { color: var(--b); }
+    .ov-info-main span { font-size: 0.72rem; font-weight: 700; color: #8a6f75; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ov-info-main p { margin: 0.3rem 0 0; font-size: 0.84rem; line-height: 1.5; color: var(--mut); }
+    .ov-stat { text-align: right; max-width: 220px; }
+    .ov-stat b { display: block; font-family: Castoro, Georgia, serif; font-size: 1.6rem; color: var(--b); line-height: 1.1; }
+    .ov-stat span { font-size: 0.7rem; color: #8a6f75; }
+    .ov-legend { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.7rem; color: #9a8287; }
+    .ov-legend span:nth-child(1) svg, .ov-legend span:nth-child(1) i { color: var(--snow); }
+    .ov-legend span:nth-child(2) svg, .ov-legend span:nth-child(2) i { color: var(--fire); }
+
+    /* model zoo */
+    .ov-zoo { background: #fffaf0; border: 1.5px solid rgba(183,121,31,0.3); border-radius: 18px; padding: 1rem; }
+    .ov-zoo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .ov-sum { margin: 0.25rem 0 0; font-size: 0.84rem; color: var(--mut); max-width: 520px; line-height: 1.45; }
+    .ov-sum b { color: var(--up); }
+    .ov-pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .ov-pair { display: grid; gap: 0.35rem; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; padding: 0.6rem;
+      border-left: 4px solid var(--up); box-shadow: 0 4px 12px rgba(40,20,25,0.05); transition: box-shadow 0.25s, transform 0.25s;
+      animation: ov-pop 0.4s ease backwards; animation-delay: calc(var(--i) * 50ms); }
+    .ov-pair.is-down { border-left-color: var(--down); }
+    .ov-pair:hover { box-shadow: 0 12px 24px rgba(40,20,25,0.12); }
+    .ov-pair.is-hide { display: none; }
+    .ov-model { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.45rem; border-radius: 10px; text-decoration: none !important;
+      color: var(--ink2); border: 1.5px solid #e9c46a; background: #fff9e8; transition: transform 0.2s, box-shadow 0.2s; }
+    .ov-model.is-med { border-color: #e8a3a3; background: #fdf0ef; }
+    .ov-model:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .ov-mname { white-space: nowrap; }
+    .ov-mname a { color: inherit !important; text-decoration: none !important; }
+    .ov-mname a:hover { color: var(--b) !important; text-decoration: underline !important; }
+    .ov-sizes { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
+    .ov-sizes a { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.64rem; font-weight: 800; color: #5a4449 !important;
+      text-decoration: none !important; background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 999px; padding: 0.12rem 0.4rem;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+    .ov-sizes a:hover { border-color: var(--b); color: var(--b) !important; transform: translateY(-1px); }
+    .ov-sizes img { width: 11px; height: 11px; }
+    .ov-sizes svg, .ov-sizes i { font-size: 0.6rem; }
+    .ov-logo { position: relative; flex: none; width: 2rem; height: 2rem; border-radius: 8px; background: #fff; display: grid; place-items: center; border: 1px solid rgba(0,0,0,0.06); }
+    .ov-logo img { width: 1.4rem; height: 1.4rem; }
+    .ov-logo.is-own { overflow: hidden; }
+    .ov-logo.is-emoji { font-size: 1.35rem; line-height: 1; }
+    .ov-logo.is-own img[src*="flamingo"] { object-fit: contain; padding: 2px; box-sizing: border-box; }
+    .ov-logo.is-own img, .ov-logo img[src$=".png"] { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+    .ov-logo.is-med img { width: 1.1rem; height: 1.1rem; opacity: 0.8; }
+    .ov-logo.is-med svg, .ov-logo.is-med i { position: absolute; right: -5px; bottom: -5px; font-size: 0.6rem; color: #fff; background: var(--b);
+      border-radius: 50%; padding: 3px; width: 0.95rem !important; height: 0.95rem; box-sizing: border-box; }
+    .ov-mname { display: grid; font-size: 0.82rem; font-weight: 800; line-height: 1.2; }
+    .ov-mname small { font-size: 0.6rem; font-weight: 700; color: #9a8287; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ov-arrow { display: flex; align-items: center; gap: 0.4rem; padding-left: 0.9rem; position: relative; min-height: 1.6rem; }
+    .ov-arrow::before { content: ""; position: absolute; left: 1.4rem; top: -0.35rem; bottom: -0.35rem; width: 2px; background: #d6cbcd; }
+    .ov-arrow::after { content: ""; position: absolute; left: calc(1.4rem - 4px); bottom: -0.4rem; border: 5px solid transparent; border-top-color: #d6cbcd; border-bottom: 0; }
+    .ov-deltas { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-left: 1.2rem; }
+    .ov-delta { position: relative; overflow: hidden; display: inline-flex; gap: 0.25rem; align-items: center; font-size: 0.68rem; font-weight: 800;
+      padding: 0.15rem 0.45rem; border-radius: 999px; background: #eef8f2; color: var(--up); }
+    .ov-delta.is-down { background: #fdf0ef; color: var(--down); }
+    .ov-delta em { font-style: normal; color: #6b555a; font-weight: 700; }
+    .ov-delta i { position: absolute; left: 0; bottom: 0; height: 2px; width: var(--w); background: currentColor; }
+    .ov-line { display: none; }
+    .ov-note { font-size: 0.68rem; color: #b7791f; font-weight: 700; }
+
+    @media screen and (max-width: 900px) {
+      .ov-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ov-stage { grid-template-columns: 1fr; }
+      .ov-prompt { grid-template-columns: repeat(7, auto); align-items: center; justify-content: center; gap: 0.3rem; }
+      .ov-prompt-t { grid-column: 1 / -1; }
+      .ov-pb.is-img img { max-width: 48px; }
+      .ov-info { grid-template-columns: 1fr; }
+      .ov-stat { text-align: left; max-width: none; }
+    }
+    @media screen and (max-width: 560px) {
+      .ov-pairs { grid-template-columns: 1fr; }
+      .ov-prompt { grid-template-columns: repeat(4, auto); }
+      .ov-prompt .ov-plus { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ov *, .ov *::before, .ov *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1573,16 +1741,13 @@
       </p>
     </div>
     <div class="paper-figure is-wide">
-      <div class="frame">
-        <img class="live-fig" src="static/images/overview.png"
-             alt="Overview of MedProb: evaluated VLMs and prompting, probing, and fine-tuned prompting settings.">
-      </div>
+      <div class="ov-host" data-mp="overview" aria-label="Interactive overview of MedProb: evaluation settings and evaluated VLM pairs"></div>
       <p class="fig-caption">
         <span class="fig-label">Figure 2.</span>
         Overview of the MedProb evaluation framework.
-        <strong>Left:</strong> general-purpose and medical VLMs evaluated, grouped by backbone.
-        <strong>Right:</strong> prompts with system prompt, medical image, clinical question, and options (A-D), under three settings:
-        direct prompting (top), MedProb linear probing of frozen hidden states (middle), and fine-tuned then prompted VLMs (bottom).
+        <strong>Top:</strong> a prompt of system prompt, medical image, clinical question, and options (A-D), under three settings:
+        direct prompting, MedProb linear probing of frozen hidden states, and fine-tuned then prompted VLMs.
+        <strong>Bottom:</strong> evaluated general-purpose VLMs paired with their medical counterparts; each model links to its paper or release.
       </p>
     </div>
   </div>
