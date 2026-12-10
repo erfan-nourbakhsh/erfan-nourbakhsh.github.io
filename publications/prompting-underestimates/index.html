@@ -57,6 +57,7 @@
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/index.js"></script>
   <script defer src="static/js/pu-charts.js"></script>
+  <script defer src="static/js/pu-overview.js?v=2"></script>
 
   <script type="application/ld+json">
 {
@@ -1026,6 +1027,133 @@
       .pu-mot-split { display: none; }
     }
 
+    /* ===== Interactive overview (pu-ov-*) ===== */
+    .pu-ov { --b: #7b1e2b; --b2: #5c1620; --steel: #2c5282; --gray: #64748b; --ink2: #1a1a1a; --mut: #64748b;
+      --snow: #3b82c4; --fire: #d9480f; --ok: #2f855a; display: grid; gap: 0.9rem; text-align: left; }
+    .pu-ov-k { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6f75; }
+    .pu-ov-bar { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; }
+    .pu-ov-ctl { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .pu-ov-seg { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; padding: 0.2rem; background: #f4eeef; border-radius: 999px; border: 1px solid rgba(123,30,43,0.1); }
+    .pu-ov-seg button, .pu-ov-tabs button, .pu-ov-btn, .pu-ov-vars button { font: inherit; cursor: pointer; }
+    .pu-ov-seg button { border: 0; background: transparent; color: #5a4449; font-size: 0.76rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px; transition: background 0.2s, color 0.2s; }
+    .pu-ov-seg button:hover { background: #fff; }
+    .pu-ov-seg button.is-on { background: var(--b); color: #fff; box-shadow: 0 4px 10px rgba(123,30,43,0.22); }
+    .pu-ov-seg button b { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.72rem; }
+    .pu-ov-grid3 { display: grid; grid-template-columns: 1fr 0.9fr 1.1fr; gap: 0.8rem; align-items: stretch; }
+    .pu-ov-col { display: grid; gap: 0.8rem; align-content: start; }
+    .pu-ov-card { position: relative; background: #fff; border: 2px solid #2b2b2b; border-radius: 12px; padding: 0.7rem 0.75rem; box-shadow: 0 6px 16px rgba(30,20,25,0.06);
+      transition: opacity 0.3s, filter 0.3s, border-color 0.3s; }
+    .pu-ov-card.is-off { opacity: 0.38; filter: grayscale(0.8); border-style: dashed; }
+    .pu-ov-ch { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .pu-ov-ch b { font-size: 0.9rem; color: var(--ink2); }
+    .pu-ov-n { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.68rem; font-weight: 800; color: #fff; background: var(--b); flex: none; }
+    .pu-ov-tag { margin-left: auto; font-size: 0.62rem; font-weight: 700; color: #8a6f75; text-transform: uppercase; letter-spacing: 0.05em; }
+    .pu-ov-btn { margin-left: auto; border: 1.5px solid var(--b); color: var(--b); background: #fff; border-radius: 999px; font-size: 0.68rem; font-weight: 800; padding: 0.2rem 0.6rem; transition: background 0.2s, color 0.2s; }
+    .pu-ov-btn:hover { background: var(--b); color: #fff; }
+    .pu-ov-note { margin: 0.45rem 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--mut); }
+    .pu-ov-rows { display: grid; gap: 0.25rem; }
+    .pu-ov-row { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.7rem; }
+    .pu-ov-row span { font-weight: 800; color: var(--ink2); white-space: nowrap; }
+    .pu-ov-row code { background: none !important; padding: 0 !important; color: #333 !important; font-size: 0.7rem !important; white-space: nowrap; }
+    .pu-ov-row code i { font-style: normal; margin-right: 0.3em; }
+    .pu-ov-row em { font-style: normal; display: inline-block; transition: color 0.3s; }
+    .pu-ov-raw.is-fmt .pu-ov-row em { color: var(--b); animation: puOvFlip 0.45s ease backwards; animation-delay: calc(var(--j) * 70ms); }
+    .pu-ov-raw.is-fmt .pu-ov-row code i { margin: 0 0.3em; }
+    @keyframes puOvFlip { from { opacity: 0; transform: rotateX(90deg); } }
+    .pu-ov-plot { width: 100%; height: auto; display: block; background: #fafbfc; border-radius: 6px; }
+    .pu-ov-grid { stroke: rgba(0,0,0,0.07); stroke-width: 1; }
+    .pu-ov-wave { fill: none; stroke-width: 1.6; stroke-dasharray: 900; stroke-dashoffset: 0; }
+    .pu-ov-plot.is-draw .pu-ov-wave { animation: puOvDraw 1.4s ease backwards; animation-delay: var(--d); }
+    @keyframes puOvDraw { from { stroke-dashoffset: 900; } }
+    .pu-ov-plot.is-draw .pu-ov-px { animation: puOvFade 0.5s ease backwards; animation-delay: var(--d); }
+    @keyframes puOvFade { from { opacity: 0; } }
+    .pu-ov-mid .pu-ov-card { height: 100%; display: flex; flex-direction: column; }
+    .pu-ov-stack { display: grid; gap: 0.15rem; justify-items: center; padding: 0.55rem; border: 1.5px dashed #555; border-radius: 10px; margin-bottom: 0.65rem; }
+    .pu-ov-pb { width: 100%; display: grid; grid-template-columns: auto 1fr; column-gap: 0.45rem; align-items: center; padding: 0.35rem 0.5rem; border-radius: 8px;
+      background: #f6e9eb; color: var(--b2); font-size: 0.78rem; font-weight: 800; transition: opacity 0.3s, transform 0.3s; }
+    .pu-ov-pb small { grid-column: 2; font-size: 0.6rem; font-weight: 600; color: #8a6f75; }
+    .pu-ov-pb[data-p="ts"] { background: #eef1f5; color: #3c4a5c; }
+    .pu-ov-pb[data-p="img"] { background: #e8eff8; color: var(--steel); }
+    .pu-ov-pb.is-off, .pu-ov-plus.is-off { opacity: 0.25; transform: scale(0.96); text-decoration: line-through; }
+    .pu-ov-plus { font-weight: 800; line-height: 1; color: #555; font-size: 0.85rem; }
+    .pu-ov-tabs { margin-top: auto; display: grid; gap: 0.35rem; }
+    .pu-ov-tabs button { display: flex; align-items: center; gap: 0.45rem; border: 1.5px solid rgba(0,0,0,0.15); background: #fff; color: #444; border-radius: 10px;
+      padding: 0.45rem 0.6rem; font-size: 0.78rem; font-weight: 700; transition: all 0.2s; }
+    .pu-ov-tabs button b { margin-left: auto; font-size: 0.66rem; letter-spacing: 0.05em; }
+    .pu-ov-tabs button:hover { border-color: var(--b); }
+    .pu-ov-tabs button.is-on { background: var(--b); border-color: var(--b); color: #fff; box-shadow: 0 6px 14px rgba(123,30,43,0.25); }
+    .pu-ov-tabs button[data-mode="PBC"].is-on { background: #475569; border-color: #475569; box-shadow: 0 6px 14px rgba(71,85,105,0.25); }
+    .pu-ov-para { height: 100%; }
+    .pu-ov-robust { display: grid; gap: 0.45rem; }
+    .pu-ov-loop { border-radius: 10px; padding: 0.45rem 0.55rem; font-size: 0.68rem; color: #555; display: grid; gap: 0.3rem; }
+    .pu-ov-loop.is-n { border: 2px dashed #2f855a; background: #f2faf5; }
+    .pu-ov-loop.is-z { border: 2px dashed #c53030; background: #fdf3f3; }
+    .pu-ov-x { font-weight: 800; font-size: 0.78rem; }
+    .pu-ov-loop.is-n .pu-ov-x { color: #2f855a; } .pu-ov-loop.is-z .pu-ov-x { color: #c53030; }
+    .pu-ov-vars { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+    .pu-ov-vars button { width: 1.45rem; height: 1.45rem; border-radius: 6px; border: 1px solid rgba(47,133,90,0.4); background: #fff; color: #2f855a; font-size: 0.64rem; font-weight: 800; padding: 0; transition: all 0.2s; }
+    .pu-ov-vars button:hover { transform: translateY(-1px); }
+    .pu-ov-vars button.is-on { background: #2f855a; color: #fff; }
+    .pu-ov-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.2rem; max-width: 190px; }
+    .pu-ov-dots i { aspect-ratio: 1; border-radius: 50%; background: #c53030; opacity: 0.25; }
+    .pu-ov-para.is-run .pu-ov-dots i { animation: puOvDot 0.3s ease forwards; animation-delay: calc(var(--z) * 55ms); }
+    @keyframes puOvDot { to { opacity: 0.85; } }
+    .pu-ov-flow { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #333; }
+    .pu-ov-bot { width: 2rem; height: 2rem; border-radius: 8px; display: grid; place-items: center; background: #eef1f5; color: #475569; font-size: 1rem; }
+    .pu-ov-bot.is-ping { animation: puOvPing 0.5s ease; }
+    @keyframes puOvPing { 50% { transform: scale(1.2) rotate(-8deg); } }
+    .pu-ov-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.55rem; }
+    .pu-ov-kpis div { background: #f7f7f8; border-radius: 8px; padding: 0.4rem 0.5rem; }
+    .pu-ov-kpis b { display: block; font-family: Castoro, Georgia, serif; font-size: 1.15rem; color: #475569; }
+    .pu-ov-kpis span { font-size: 0.62rem; color: var(--mut); line-height: 1.3; display: block; }
+    .pu-ov-probe { display: grid; gap: 0.5rem; justify-items: start; }
+    .pu-ov-layers { display: flex; align-items: center; gap: 0.22rem; }
+    .pu-ov-layers .pu-ov-bot { margin-right: 0.3rem; background: #f6e9eb; color: var(--b); }
+    .pu-ov-layers > i { width: 0.75rem; height: 2.4rem; border-radius: 4px; background: #8b8fd6; opacity: 0.75; }
+    .pu-ov-layers > i.is-last { opacity: 1; background: var(--b); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--b); }
+    .pu-ov-para.is-run .pu-ov-layers > i { animation: puOvRise 0.35s ease backwards; animation-delay: calc(var(--l) * 70ms); }
+    @keyframes puOvRise { from { transform: scaleY(0.2); opacity: 0; } }
+    .pu-ov-tok { font-size: 0.7rem; color: #444; }
+    .pu-ov-tok svg, .pu-ov-tok i { color: var(--snow); }
+    .pu-ov-tok code { font-size: 0.7rem !important; padding: 0.05rem 0.3rem !important; }
+    .pu-ov-lin { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; flex-wrap: wrap; }
+    .pu-ov-lin-in { display: grid; gap: 0.18rem; }
+    .pu-ov-lin-in i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #3b82c4; }
+    .pu-ov-lin-box { background: #fde8e8; border: 1.5px dashed #c98b8b; border-radius: 8px; padding: 0.35rem 0.5rem; font-weight: 800; color: var(--b2); font-size: 0.72rem; }
+    .pu-ov-lin-box svg, .pu-ov-lin-box i { color: var(--fire); }
+    .pu-ov-para.is-run .pu-ov-lin { animation: puOvFade 0.5s ease 0.6s backwards; }
+    .pu-ov-facts { margin: 0.6rem 0 0 !important; padding-left: 1rem !important; font-size: 0.68rem; line-height: 1.45; color: var(--mut); }
+    .pu-ov-facts li { margin: 0.1rem 0 !important; }
+    .pu-ov-res { background: #fff; border: 1.5px solid rgba(123,30,43,0.15); border-radius: 14px; padding: 0.75rem 0.85rem; }
+    .pu-ov-res-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; justify-content: space-between; margin-bottom: 0.6rem; }
+    .pu-ov-bars { display: grid; gap: 0.4rem; }
+    .pu-ov-brow { display: grid; grid-template-columns: 8.5rem 1fr 3rem; align-items: center; gap: 0.6rem; font-size: 0.76rem; transition: opacity 0.25s; }
+    .pu-ov-brow span { font-weight: 700; color: #444; }
+    .pu-ov-brow b { text-align: right; font-variant-numeric: tabular-nums; }
+    .pu-ov-track { height: 0.7rem; border-radius: 999px; background: #f1edee; overflow: hidden; }
+    .pu-ov-track i { display: block; height: 100%; width: var(--w); border-radius: 999px; transition: width 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .pu-ov-bars.is-run .pu-ov-track i { animation: puOvGrow 0.8s cubic-bezier(0.22,1,0.36,1) backwards; }
+    @keyframes puOvGrow { from { width: 0; } }
+    .pu-ov-brow.is-pbc i { background: #64748b; } .pu-ov-brow.is-pbc b { color: #475569; }
+    .pu-ov-brow.is-rp i { background: var(--b); } .pu-ov-brow.is-rp b { color: var(--b); }
+    .pu-ov-brow.is-sota i { background: repeating-linear-gradient(45deg, #2c5282 0 6px, #3d6a94 6px 12px); } .pu-ov-brow.is-sota b { color: var(--steel); }
+    .pu-ov-brow.is-cur span { color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+    .pu-ov-ds-desc { margin: 0.6rem 0 0; font-size: 0.74rem; color: var(--mut); line-height: 1.5; }
+    .pu-ov-ds-desc a { color: var(--b) !important; }
+    .pu-ov-ds-desc a svg, .pu-ov-ds-desc a i { font-size: 0.6rem; }
+    .pu-ov-gap { display: inline-block; margin-left: 0.3rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: #f6e9eb; color: var(--b2); font-weight: 700; }
+    .pu-ov-src { color: #9a8287; white-space: nowrap; }
+    @media screen and (max-width: 900px) {
+      .pu-ov-grid3 { grid-template-columns: 1fr 1fr; }
+      .pu-ov-grid3 > .pu-ov-col:last-child { grid-column: 1 / -1; }
+    }
+    @media screen and (max-width: 600px) {
+      .pu-ov-grid3 { grid-template-columns: 1fr; }
+      .pu-ov-brow { grid-template-columns: 6.5rem 1fr 2.6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pu-ov *, .pu-ov *::before, .pu-ov *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1165,13 +1293,11 @@
       </p>
     </div>
     <div class="paper-figure is-wide">
-      <div class="frame">
-        <img class="live-fig" src="static/images/overview.png"
-             alt="Overview of prompting versus probing paradigms for time series with digit and visual modalities.">
-      </div>
+      <div class="pu-ov-host" data-pu="overview" aria-label="Interactive overview of prompting versus probing for time series classification"></div>
       <p class="fig-caption">
         <span class="fig-label">Figure 2.</span>
         Overview of prompting vs. probing paradigms. Raw time series are transformed into digit-based text representations and visualizations which are incorporated into prompts for direct prediction or probing.
+        Pick a modality, model, and dataset; switch between prompting (with its N=10 wording and Z=20 sampling robustness runs) and linear probing. F1 values are from Tables 1, 2, and 7.
       </p>
     </div>
   </div>
