@@ -1,0 +1,673 @@
+
+
+===== PAGE 1 =====
+2024 20th CSI International Symposium on Artificial Intelligence and Signal Processing (AISP) 21-22 February, 2024, Mazandaran University 
+of Science and Technology, Babol, Iran 
+ 
+ 
+979-8-3503-8394-2/24/$31.00 ©2024 IEEE 
+ConHGNN-SUM: A Contextualized Heterogeneous 
+Graph Neural Network for Extractive Text 
+Summarization 
+ 
+ 
+ 
+ 
+Abstract— Text summarization is a valuable method for 
+extracting important details from large volumes of text data, 
+facilitating tasks like text data analysis. Various text 
+summarization techniques have been developed over time, with 
+some focusing on selecting and summarizing short sentences, while 
+others overlook the semantic relationship between sentences. 
+Extractive document summarization involves learning cross-
+sentence relations, a critical aspect that has been extensively 
+explored using various approaches. One effective method is to 
+employ neural networks based on graphs, which offer an intricate 
+structure capable of obtaining relations among sentences. In this 
+paper, we present a contextualized heterogeneous graph neural 
+network for extractive text summarization (ConHGNN-SUM), 
+incorporating semantic nodes that extend beyond individual 
+sentences, and emphasizes the importance of capturing the 
+relationship between selected sentences as a final step in the 
+summarization process. These extra nodes function as 
+intermediaries connecting sentences and enhancing the 
+interrelationships between them. Our model enhances 
+conventional graph-based extractive methods and delivers 
+comparable performance to other advanced systems for extractive 
+summarization.  
+Keywords— Extractive Text Summarization, Graph Neural 
+Networks, Natural Language Processing(NLP) 
+I. INTRODUCTION  
+Within the realm of extractive document summarization, the 
+objective is to excerpt pertinent sentences taken directly from 
+the source documents and arrange them into a concise summary. 
+In the last several years, the application of deep neural networks 
+to this task has yielded notable achievements (Arumae and Liu. 
+[3]; Zhong et al. [4]; Narayan et al. [2]; Liu and Lapata. [5]; 
+Cheng and Lapata. [1]). Prior models predominantly adopt the 
+framework of the encoder-decoder, with every sentence being 
+encoded by various neural components. 
+In order to choose relevant sentences to be summarized, it is 
+essential to take sentence connections into account. Currently, 
+many models rely on recurrent neural networks (RNNs) to 
+record these relationships (Zhou et al. [7]; Cheng and Lapata. 
+[1]; Nallapati et al. [6]). But RNN-driven models struggle to 
+seize extended-distance dependencies among sentences, 
+particularly in lengthy documents. Modeling sentence relations 
+with a graph structure is an alternate method. But it is difficult 
+to find a graph structure that works well for summarization. 
+Previous methods have used cosine similarity among sentences 
+to create connection graphs, such as TextRank by Mihalcea and 
+Tarau. [9] and LexRank by Erkan and Radev. [8]. More recent 
+approaches consider discourse inter-sentential relationships, 
+such as the Rhetorical Structure Theory (RST) graph by Xu et 
+al. [11] and the Approximate Discourse Graph (ADG) with 
+personalized features of sentences by Yasunaga et al. [10]. 
+Nevertheless, these methods often depend on external resources 
+and face error propagation issues. One simpler method would be 
+to construct a sentence-level fully connected graph. The 
+Transformer encoder (Vaswani et al. [12]) employed in previous 
+studies (Liu and Lapata. [5]); Zhong et al. [13]) is regarded as a 
+form of this approach, as it learns pairwise interactions between 
+sentences. Despite their achievements, constructing the best 
+graph structure for summarization is still up for debate. 
+Also, in another study by Danqing Wang and Pengfei Liu. 
+[39], they suggested an extractive summarization method using 
+a heterogeneous graph network. Rather than just using nodes at 
+the sentence level, they introduced additional semantic sections 
+as graph nodes to improve sentence-to-sentence linkages. These 
+extra nodes served as intermediaries connecting sentences and 
+could be seen as representing specialized relationships between 
+the sentences they connected. During the message-passing 
+process on the heterogeneous graph, both the additional nodes 
+and the sentence nodes were iteratively updated. 
+While more sophisticated elements such as entities or topics 
+were employed, they opted for simplicity by utilizing words as 
+the fundamental semantic units for this investigation. Every 
+sentence was linked to the words it contained, and there were no 
+direct connections between all pairings of words or sentences. 
+The resulting heterogeneous graph of words and sentences 
+offers several benefits. Firstly, it enabled different sentences to 
+interact with one another, considering clear word information 
+that overlaps. Additionally, the word nodes could gather 
+information derived from sentences and undergo updates, 
+distinguishing their approach from previous models that 
+typically maintained the words unchanged within the 
+Hamidreza Baradaran Kashani 
+Artificial Intelligence Department 
+Faculty of Computer Engineering 
+University of Isfahan 
+Isfahan, Iran 
+hrb.kashani@eng.ui.ac.ir 
+Seyed Erfan Nourbakhsh  
+Artificial Intelligence Department 
+Faculty of Computer Engineering 
+University of Isfahan 
+Isfahan, Iran 
+erfannourbakhsh2001@gmail.com 
+ 
+2024 20th CSI International Symposium on Artificial Intelligence and Signal Processing (AISP) | 979-8-3503-8394-2/24/$31.00 ©2024 IEEE | DOI: 10.1109/AISP61396.2024.10475307
+Authorized licensed use limited to: University of Texas at San Antonio. Downloaded on December 11,2026 at 21:45:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 2 =====
+embedding layer. Additionally, their technique could effectively 
+leverage information at varying levels of granularity. 
+This research paper introduces an advanced variant of a 
+heterogeneous graph network designed for extractive  
+summarization. Our proposed approach involves lever aging 
+graph processing to enhance the algorithm's context ual 
+understanding. By considering the sentences directly before and 
+after each sentence in a document, we improve the a vailable 
+context for the algorithm. This improvement enables  the 
+algorithm to select the most suitable sentences for generating a 
+concise and effective summary of the text. The code  will be 
+accessed through GitHub 1. 
+II.  PREVIOUS  WORKS 
+Neural networks have significantly advanced extract ive 
+document summarization. Many approaches concentrate on the 
+encoder-decoder framework, utilizing RNNs (Zhou et al. [7]; 
+Cheng and Lapata. [1]; Nallapati et al. [6]) or Tra nsformer 
+encoders (Wang et al. [14]; Zhong et al. [13]) to e ncode 
+sentences sententially. Lately, pre-trained language models, like 
+those mentioned by Xu et al. [15], Zhong et al. [16 ], Liu and 
+Lapata. [5], and Zhong et al. [4], are employed for  contextual 
+word representations in summarization. 
+Another approach for extractive summarization invol ves 
+using a graph structure, which better leverages inf ormation in 
+between sentences, whether linguistic or statistica l. Early 
+methods emphasized on constructing graphs of docume nts 
+based on similarity of content, like TextRank by Mi halcea and 
+Tarau [9] and LexRank by Erkan and Radev [8]. More recent 
+efforts seek to provide the encoder with relational  information 
+through GNNs (Xu et al. [11]; Yasunaga et al. [10]) . These 
+methods are based on a single kind of node, conside ring every 
+document to be a homogeneous graph. Additionally, i n our 
+exploration of extractive summarization, we acknowl edge 
+MemSum, a reinforcement-learning-based summarizer t hat 
+enhances extractive summarization through an Episodic Markov 
+decision-making process with multiple steps. MemSum  
+achieves cutting-edge functionality by considering a 
+comprehensive information set at each iteration, in cluding 
+sentence content, global text context, and extracti on history, 
+leading to high-quality and non-redundant summaries , as 
+validated by human evaluation. 
+When it comes to Natural Language Processing, GNNs and 
+their corresponding learning strategies, such as self-attention by 
+Velickovic et al. [18] and message passing by Gilmer et al. [17], 
+were initially devised for homogeneous graphs where  every 
+node has the same type. But applications in the act ual world 
+frequently entail heterogeneous graphs with multiple node types 
+(Shi et al. [19]). Recent efforts have started to explore modeling 
+these structures. For instance, Tu et al. [20] presented multi-hop 
+reading comprehension using a heterogeneous GNN, wh ile 
+Linmei et al. [21] emphasized on semi-supervised sh ort text 
+classification using topic-entity heterogeneous neural networks. 
+In the context of summarization, Wei [22] proposed a 
+heterogeneous graph made up of nodes for the word, topic, and 
+sentence, employing an iterative updating Markov chain model. 
+                                                           
+1 https://github.com/Erfan2001/ConHGNN-SUM  
+Wang et al. [23] adapted TextRank to their graph, incorporating 
+sentences and keywords to introduce HeteroRank. Bui lding on 
+the successful performance of heterogeneous neural networks 
+based on graphs in various NLP tasks, we bring this approach to 
+extractive text summarization, aiming to enhance no de 
+representations for improved learning. 
+Researchers have explored various approaches for extractive 
+text summarization. In one paper by Zhao [35], they emphasize 
+the importance of understanding inter-sentence rela tionships 
+and introduce a summarization model based on GNNs. By 
+incorporating additional nodes for words and topics, this model 
+effectively captures dependencies between sentences  using a 
+graph representation. Another paper by Lin et al. [36] addresses 
+unsupervised extractive summarization and highlight s the 
+significance of high-quality sentence representatio ns. While 
+previous studies have focused on statistical method s or pre-
+trained language models (PLMs), this paper introduc es a 
+cutting-edge technique named heterogeneous graph embeddings 
+(HGEs), which leverage word-sentence interactions f or 
+unsupervised extractive summarization in Chinese documents. 
+The challenges of sentence-level extractive text 
+summarization are addressed in another paper. Jia e t al. [37] 
+suggested a Hierarchical Attentive Heterogeneous Gr aph 
+model(HAHSum) that captures information at various levels, 
+including words and sentences. It specifically focu ses on 
+redundant dependencies between sentences. In a rela ted work, 
+researchers explore the utilization of graph neural networks for 
+heterogeneous graphs containing diverse nodes and l ink types. 
+Designing GNNs for such graphs is challenging due t o their 
+heterogeneity and rich semantic information. The paper presents 
+an innovative approach that incorporates hierarchical attention, 
+effectively capturing the significance of meta-paths and nodes. 
+III.  METHODOLOGY  
+In the context of extractive summarization, conside ring a 
+document D including n sentences, we can approach it as a task 
+involving sequence labeling, as previously discussed by Liu and 
+Lapata [5] and Narayan et al. [2]. Our objective is to forecast a 
+label sequence, {, …, } ( ∈ {0,1}) represents whether the 
+summary should contain the matching sentence. To establish the 
+ground truth labels, referred to as ORACLE, we empl oy the 
+greedy approach presented by Nallapati et al. [24] and evaluate 
+using the metrics ROUGE  (Lin and Hovy. [25]). 
+In our method, we utilize a heterogeneous graph comprising 
+two different kinds of nodes: fundamental semantic nodes, such 
+as words, acting as relay nodes, and additional dis course 
+sections, like sentences, functioning as supernodes . Every 
+supernode has a connection to the basic nodes it co ntains, with 
+the importance of the relationship reflected in the edge feature. 
+This enables higher-level discourse nodes to establ ish 
+connections with one another through the intermediary of basic 
+nodes. 
+For the sake of simplicity, this paper focuses on using words 
+as the basic semantic nodes. Our proposed model spe cifically 
+deals with a single type of supernode (sentences) f or 
+classification. In the context of a node set indica ted by a graph 
+Authorized licensed use limited to: University of Texas at San Antonio. Downloaded on December 11,2026 at 21:45:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 3 =====
+G = { V, E} with edges denoted as E, the formal representation 
+of our undirected heterogeneous graph is characteri zed as V = 
+	 U 
+, with 	 representing a collection of m distinct words 
+and 
+  corresponding to the n sentences found within the 
+document. The edge weight matrix E, consisting of real values, 
+captures the relationships between nodes, and the non-zero value 
+   (where  ∈ {1, ... , m} and j ∈ {1, ... , n}) shows that the -th 
+word is contained within the -th sentence. 
+ 
+Fig. 1.  Model Overview: Graph initializers, the heterogeneous graph layer, the 
+contextualized section, and the sentence selector a re the four primary parts of 
+the system. 
+Our model, as depicted in Figure 1, comprises four main 
+components: edges and nodes initializers in a graph , the 
+heterogeneous graph layer, the contextualized secti on, and the 
+sentence selector. But Wang [39] employed a three-s tep 
+approach. We extensively examined her model and rec ognized 
+the need to select sentences contextually, promptin g us to 
+incorporate an additional step beyond the three mai n ones 
+outlined in her work. The initializers are responsible for creating 
+and encoding edges and nodes to construct the graph  of 
+documents. The heterogeneous graph layer updates th e 
+representations of nodes by facilitating message passing among 
+sentence and word nodes using the Graph Attention N etwork 
+technique proposed by Velickovic et al. [18]. Subsequently, all 
+sentences within the graph are arranged in a sequen tial manner 
+and subjected to a BiLSTM model to determine which sentences 
+are the most appropriate based on their features. L astly, the 
+representations of the sentence nodes are taken out  to make 
+predictions for summary labels. 
+A.  Graph Initilization 
+We define X w = ×  and X s = × as the word and 
+sentence node input feature matrices, respectively.  Here, 	 
+represents the word embedding's dimension, and 
+ represents 
+the size of every vector that represents a sentence . To extract 
+features, we employ Convolutional Neural Networks (LeCun et 
+al. [26]) using multiple kernel sizes in order to e xtract local n-
+gram features for every sentence  . These features are then 
+combined with the sentence-level feature   obtained from a 
+bidirectional Long Short-Term Memory layer (Hochrei ter and 
+Schmidhuber. [27]). The resulting feature for the sentence node, 
+
+ , is computed by concatenating the BiLSTM global fe ature 
+and the CNN local feature as 
+  = [  ; ]. 
+In order to include details regarding the significa nce of 
+connections between nodes of the sentence and word,  we 
+introduce TF-IDF values into the edge weights. The term 
+frequency ( TF ) represents the frequency of the occurrence of a 
+word  within a sentence . On the other hand, the inverse 
+document frequency ( IDF ) is computed as the reciprocal 
+function of the out-degree of the word . This approach allows 
+us to consider both the local occurrence of a word within a 
+sentence and its overall importance across the document. 
+B.  Heterogeneous Graph Layer 
+Using a graph G that has been constructed with edge 
+features E and node features X w U X s, we employ GAT 
+(Velickovic et al. [18]) in order to update our sem antic nodes' 
+representations. 
+The hidden states of the input nodes are denoted as  ℎ ∈ 
+ , where   ∈ {1,  … , ( m + n)}. To implement the graph 
+attention layer, we have formulated the following design: 
+  =  !"#$%&$’ℎ; $)ℎ*+ (1) 
+ , =
+-./#012 +
+∑ -./ 4015 65∈71  (2) 
+ 8 = 9#∑ , $:ℎ∈;1 + (3) 
+In this formulation, W a, W q, W k, and W v represent 
+adjustable weights, while ,  represents the attention weight 
+between ℎ and ℎ. An expression for the multi-head attention 
+is described below: 
+ 8 = ||)=>  σ#∑ α )∈;1 $)ℎ+ (4) 
+Furthermore, to lessen the problem of the gradient 
+vanishing during multiple iterations, we incorporat e a residual 
+connection. As a result, the ultimate result can be  stated as 
+follows: 
+ ℎA = 8 + ℎ (5) 
+To enhance the GAT layer, we introduce a modification that 
+incorporates scalar edge weights, denoted as  . These weights 
+are arranged in a multi-dimensional embedding space , 
+represented as   ∈ ×C. As a result, formula1 undergoes 
+the following modifications: 
+  =  !"#$%&$’ℎ; $)ℎ;  *+ ( ) 
+For every graph attention layer that follows, we pr esent a 
+position-wise feed-forward ( FFN ) layer, which comprises two 
+linear transformations similar to the structure emp loyed in the 
+Transformer model [12]. 
+Authorized licensed use limited to: University of Texas at San Antonio. Downloaded on December 11,2026 at 21:45:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 4 =====
+In order to promote the transfer of information bet ween 
+nodes of the sentence and word, we employed the inf ormation 
+propagation methodology illustrated in Figure 2, wh ich was 
+previously utilized by Wang [39] in her paper. Foll owing the 
+initialization step, we proceed to update the sente nce nodes by 
+incorporating information from their neighboring wo rd nodes 
+using the GAT  and FFN  layers described above. 
+ "
+←	
+ = EFG 4H
+I, H	I , H	I 6 (7) 
+ H
+ = KKL 4"
+←	
+ + H
+I6 (8) 
+In the given context, HN  = HNI  =XN, H
+I = P and U
+←	
+ ∈
+ × . The notation GAT( H
+I, HNI , HNI ) indicates that H	I  
+serves as the key and value, while that H
+I is utilized as the 
+attention query. 
+Fig. 2.  The comprehensive process for updating word and sen tence nodes 
+within the Heterogeneous Graph Layer. 
+Subsequently, for the word nodes, we derive new 
+representations by leveraging the sentence nodes that have been 
+updated and then updating the sentence nodes repeatedly. Every 
+iteration consists of both an updating procedure fr om word to 
+sentence and from sentence to word. Specifically, f or the R-th 
+iteration, the following is a statement of the process: 
+ "	←
+ST = EFG 4H	S , H
+S, H
+S6 (9) 
+ H	ST = KKL 4"	←
+ST +  H	S 6 (10) 
+ "
+←	
+ST = EFG 4H
+S, H	ST, H	ST6 (11) 
+ H
+ST = KKL 4"
+←	
+ST + H
+S6 (12) 
+As depicted in Figure 2, the word nodes have the ab ility to 
+gather information at the document level derived fr om 
+sentences. As an instance, a word node with a high degree 
+suggests that the word appears in numerous sentence s and is 
+probably going to be an important keyword in the do cument. 
+On the other hand, when it comes to sentence nodes,  those 
+containing more crucial words are more likely to be  chosen as 
+part of the summary. 
+C.  Contextualized Section 
+During this stage, we have exclusively gathered all  the 
+sentence nodes present in the graph, and there is n o further 
+necessity for word nodes. Since we acknowledge that  every 
+document comprises interconnected sentences, we arr ange 
+them in sequence after they go through the model. T his 
+sequence represents the sentences, with the first s entence 
+followed by the second, the third, and so on. Conse quently, a 
+50 ×64  vector is generated. Next, we pass this vector through a 
+bidirectional recurrent neural network, capturing h idden states 
+from the output, resulting in another 50 ×64 vector. Essentially, 
+the characteristics of the second sentence are deri ved from the 
+first sentence and vice versa due to the bidirectio nal nature of 
+the network, which effectively stores previous info rmation 
+from both directions in its memory. 
+D.  Sentence Selector 
+In the final step, we extracted the sentence nodes that are 
+part of the summary derived from the heterogeneous graph. To 
+achieve this, we carried out node classification. T he training 
+objective for the entire system was determined by e mploying 
+cross-entropy loss. 
+IV.  DATASET  
+The CNN/DailyMail dataset, introduced by Nallapati et al. 
+[29] and Hermann et al. [28], acts as a commonly us ed 
+benchmark dataset for single-document summarization . There 
+are 287,227 examples for training, 13,368 examples for 
+validation, and 11,490 examples for testing in the typical 
+dataset split. In terms of data preprocessing, we a dopt the 
+approach followed by Liu and Lapata. [5], which uti lizes the 
+version without anonymity as presented by See et al . [30] to 
+acquire the ground-truth labeling. 
+V.  HYPER -PARAMETERS  
+We impose a vocabulary restriction of 50,000 and se t up 
+tokens using 300-dimensional GloVe embeddings (Pennington 
+et al. [31]). During the creation of word nodes, we  eliminate 
+stop words and punctuation. Additionally, we set a 50-sentence 
+maximum for the input document. In order to remove common 
+noisy words, we further excluded 10% of the vocabul ary 
+throughout the sample due to low TF-IDF scores. The sentence 
+nodes are initialized with a dimension of 
+ = 128, and the edge 
+features   in the GAT e (Graph Attention Network with Edge 
+Features) are set to - = 50. Every GAT layer comprises of 8 
+heads, and the hidden size is U  = 64. The FFN layers have a 
+512 inner hidden size set. 
+VI.  COMPARISON WITH OTHER MODELS  
+The Ext-BiLSTM summarizer , which utilizes a BiLSTM 
+encoder, focuses on learning inter-sentence relatio nships by 
+treating a document as a sequence of sentences. To simplify the 
+process, they removed sentence node initialization directly 
+through classification. This initialization involve s employing a 
+word-level CNN encoder and sentence-level two-layer  
+ 
+Authorized licensed use limited to: University of Texas at San Antonio. Downloaded on December 11,2026 at 21:45:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 5 =====
+BiLSTM. Another way to think about this concept is as ablation 
+research, specifically examining the impact of sent ence node 
+updating in our approach. 
+The Ext-Transformer summarizer  employs a 
+Transformer encoder to find correlations between wo rds in 
+pairs in a way that is solely dependent on data, as  described by 
+Vaswani et al. [12]. In line with the approach taken by Liu and 
+Lapata [5], their standard model is an extractor that is based on 
+a transformer. This model consists of 12 transforme r encoder 
+layers after a word encoder specifically designed for sentences. 
+The Ext-Transformer is recognized as a sentence-lev el, fully 
+connected graph. 
+HETERSUMGRAPH , a model for heterogeneous 
+summarization graphs, establishes relationships amo ng 
+sentences through common words, specifically referr ed to as 
+sentence-word-sentence relationships. In this appro ach, 
+sentences are directly chosen via node categorizati on for the 
+summary. Additionally, HETERSUMGRAPH with trigram 
+blocking reduces redundancy by combining n-gram blocking in 
+the summarization process [39]. 
+ConHGNN-SUM , our model for heterogeneous 
+summarization graph, establishes relationships betw een 
+sentences and their corresponding words, which are represented 
+as sentence-word-sentence relationships. In contrast to previous 
+models, our approach leverages all the sentences in a sequence 
+to extract relevant features for each sentence. We achieve this 
+by utilizing a bidirectional LSTM (BiLSTM) that con siders 
+both preceding and succeeding sentences. Consequent ly, we 
+select sentences for the summary based on node classification. 
+VII.  RESULTS  
+Our model undergoes evaluation on the CNN/DailyMail  
+dataset, where we measure the overlap among the pro duced 
+summaries and the reference summaries using unigram , 
+bigram, and the longest common subsequence metrics (R-1, R-
+2, and R-L). Because of the constraints on computat ional 
+resources, we do not employ pre-trained contextuali zed 
+encoders such as BERT (Devlin et al., [33]) in our model. 
+Consequently, in this evaluation, we solely compare our models 
+with those that do not incorporate BERT to ensure a  fair 
+comparison. 
+The outcomes obtained are presented in Table 1. The  table 
+consists of two parts: the LEAD-3 baseline and the ORACLE 
+upper bound are shown in the first section, while t he outcomes 
+of several additional summarization models are show n in the 
+second. When compared to Ext-BiLSTM, our heterogene ous 
+graphs exhibit significant improvements of over 0.7/0.05/0.7 on 
+R-1, R-2, and R-L, respectively. It shows that the relationships 
+between sentences learned through our sentence-word-sentence 
+structure are superior to the sequential structure employed by 
+Ext-BiLSTM. Additionally, compared to Ext-Transform er, 
+which depends on fully connected relationships, our  models 
+perform better. This shows that our graph architect ure 
+efficiently eliminates nonessential connections amo ng 
+sentences, thereby enhancing the performance of sentence node 
+classification. 
+TABLE I.  THE EFFECTIVENESS OF OUR SUGGESTED MODEL COMPARED 
+TO THE LATEST SUMMARIZATION SYSTEMS ON CNN/D AILY MAIL .(* THE 
+RESULTS OF THIS MODEL ARE DIRECTLY REPORTED FROM [39].) 
+R-L R-2 R-1 Models  
+36.57 17.70 40.3 LEAD-3* [30] 
+48.87 31.24 52.59 ORACLE* [5] 
+36.60 18.20 40.00 REFRESH* [2] 
+37.98 19.01 41.59 NeuSUM* [7] 
+37.90 18.50 41.70 JECS* [11] 
+38.13 18.93 41.85 LSTM+PN* [4] 
+37.90 18.90 42.30 HER [34] 
+38.04  19.03  41.59  Ext-BiLSTM* 
+[39]  
+37.65 18.83 41.33 Ext-Transformer* 
+[39] 
+38.74 19.51 42.31 HSG* [39] 
+39.12 19.81 42.96 MGH-Sum [35] 
+25.64  17.09 39.25 ChatGPT-Ext [40] 
+26.76 13.49 36.50 SummIt [42] 
+35.75 18.37 39.45 BART-JointSR   + 
+Extractive 
+Summaries [41] 
+39.24  19.10  43.15  ConHGNN-SUM  
+ 
+While HETERSUMGRAPH, another model with the 
+aforementioned options, existed, we took a differen t approach 
+in our ConHGNN-SUM model. In our model, we utilized  
+BiLSTM to analyze the contextual features of senten ces 
+without employing Tri-Blokcing. As a result, we achieved more 
+substantial improvements, with approximately 0.8 an d 0.5 
+enhancements observed for R-1 and R-L, respectively. 
+VIII.  CONCLUSION  
+This research paper introduces an innovative strate gy for 
+extractive summarization using a heterogeneous neur al 
+network built on graphs. By incorporating finer sem antic 
+sections into the summarization graph, our model can establish 
+more intricate connections among sentences. Moreove r, our 
+models have demonstrated superior performance on th e 
+CNN/DailyMail dataset in contrast to both non-BERT- based 
+and graph-based models. 
+IX.  LIMITATIONS  
+Because of the restricted availability of computati onal 
+resources, we had to train our model using a small number of 
+epochs. We aim to integrate cutting-edge hardware t echnology 
+and apply inventive approaches at a later stage. 
+X.  FUTURE WORKS 
+In our future work, our objective is to enhance our model by 
+incorporating pre-trained models for section embedd ing. 
+Additionally, we plan to introduce additional types  of nodes, 
+such as name-entity and topic information for each sentence, 
+which could potentially yield better improvements. Moreover, 
+we believe that investigating the contextual relati onships 
+between sentences throughout the sequence at various stages of 
+the model can yield significant results in text summarization. 
+Authorized licensed use limited to: University of Texas at San Antonio. Downloaded on December 11,2026 at 21:45:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 6 =====
+REFERENCES  
+[1]  J. Cheng and M. Lapata, ‘Neural summarization by ex tracting sentences 
+and words’, arXiv preprint arXiv:1603. 07252, 2016.  
+[2]  S. Narayan, S. B. Cohen, and M. Lapata, ‘Ranking se ntences for 
+extractive summarization with reinforcement learnin g’, arXiv preprint 
+arXiv:1802. 08636, 2018. 
+[3]  K. Arumae and F. Liu, ‘Reinforced extractive summar ization with 
+question-focused rewards’, arXiv preprint arXiv:1805. 10392, 2018. 
+[4]  M. Zhong, P. Liu, D. Wang, X. Qiu, and X. Huang, ‘S earching for 
+effective neural extractive summarization: What works and what’s next’, 
+arXiv preprint arXiv:1907. 03491, 2019. 
+[5]  Y. Liu and M. Lapata, ‘Text summarization with pret rained encoders’, 
+arXiv preprint arXiv:1908. 08345, 2019. 
+[6]  R. Nallapati, F. Zhai, and B. Zhou, ‘Summarunner: A  recurrent neural 
+network based sequence model for extractive summari zation of 
+documents’, in Proceedings of the AAAI conference o n artificial 
+intelligence, 2017, vol. 31. 
+[7]  Q. Zhou, N. Yang, F. Wei, S. Huang, M. Zhou, and T.  Zhao, ‘Neural 
+document summarization by jointly learning to score  and select 
+sentences’, arXiv preprint arXiv:1807. 02305, 2018. 
+[8]  G. Erkan and D. R. Radev, ‘Lexrank: Graph-based lex ical centrality as 
+salience in text summarization’, Journal of artificial intelligence research, 
+vol. 22, pp. 457–479, 2004. 
+[9]  R. Mihalcea and P. Tarau, ‘Textrank: Bringing order  into text’, in 
+Proceedings of the 2004 conference on empirical met hods in natural 
+language processing, 2004, pp. 404–411. 
+[10]  M. Yasunaga, R. Zhang, K. Meelu, A. Pareek, K. Srin ivasan, and D. 
+Radev, ‘Graph-based neural multi-document summariza tion’, arXiv 
+preprint arXiv:1706. 06681, 2017. 
+[11]  J. Xu and G. Durrett, ‘Neural extractive text summarization with syntactic 
+compression’, arXiv preprint arXiv:1902. 00863, 2019. 
+[12]  A. Vaswani et al., ‘Attention is all you need’, Adv ances in neural 
+information processing systems, vol. 30, 2017. 
+[13]  M. Zhong, D. Wang, P. Liu, X. Qiu, and X. Huang, ‘A closer look at data 
+bias in neural extractive summarization models’, ar Xiv preprint 
+arXiv:1909. 13705, 2019. 
+[14]  D. Wang, P. Liu, M. Zhong, J. Fu, X. Qiu, and X. Hu ang, ‘Exploring 
+domain shift in extractive text summarization (2019)’, ArXiv abs, 1908. 
+[15]  J. Xu, Z. Gan, Y. Cheng, and J. Liu, ‘Discourse-awa re neural extractive 
+model for text summarization’, arXiv preprint arXiv, 1910. 
+[16]  M. Zhong, P. Liu, Y. Chen, D. Wang, X. Qiu, and X. Huang, ‘Extractive 
+summarization as text matching’, arXiv preprint arX iv:2004. 08795, 
+2020. 
+[17]  J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyal s, and G. E. Dahl, 
+‘Neural message passing for quantum chemistry’, in International 
+conference on machine learning, 2017, pp. 1263–1272. 
+[18]  P. Veličković, G. Cucurull, A. Casanova, A. Romero,  P. Lio, and Y. 
+Bengio, ‘Graph attention networks’, arXiv preprint arXiv:1710. 10903, 
+2017. 
+[19]  C. Shi, Y. Li, J. Zhang, Y. Sun, and S. Y. Philip, ‘A survey of 
+heterogeneous information network analysis’, IEEE T ransactions on 
+Knowledge and Data Engineering, vol. 29, no. 1, pp. 17–37, 2016. 
+[20]  M. Tu, G. Wang, J. Huang, Y. Tang, X. He, and B. Zh ou, ‘Multi-hop 
+reading comprehension across multiple documents by reasoning over 
+heterogeneous graphs’, arXiv preprint arXiv:1905. 07374, 2019. 
+[21]  H. Linmei, T. Yang, C. Shi, H. Ji, and X. Li, ‘Hete rogeneous graph 
+attention networks for semi-supervised short text c lassification’, in 
+Proceedings of the 2019 conference on empirical met hods in natural 
+language processing and the 9th international joint conference on natural 
+language processing (EMNLP-IJCNLP), 2019, pp. 4821–4830. 
+[22]  Y. Wei, ‘Document summarization method based on het erogeneous 
+graph’, in 2012 9th International Conference on Fuz zy Systems and 
+Knowledge Discovery, 2012, pp. 1285–1289. 
+[23]  H.-Y. Wang, J.-W. Chang, and J.-W. Huang, ‘User int ention-based 
+document summarization on heterogeneous sentence ne tworks’, in 
+Database Systems for Advanced Applications: 24th In ternational 
+Conference, DASFAA 2019, Chiang Mai, Thailand, April 22--25, 2019, 
+Proceedings, Part II 24, 2019, pp. 572–587. 
+[24]  R. Nallapati, B. Zhou, C. Gulcehre, B. Xiang, and O thers, ‘Abstractive 
+text summarization using sequence-to-sequence rnns and beyond’, arXiv 
+preprint arXiv:1602. 06023, 2016. 
+[25]  C.-Y. Lin and E. Hovy, ‘Automatic evaluation of summaries using n-gram 
+co-occurrence statistics’, in Proceedings of the 20 03 human language 
+technology conference of the North American chapter  of the association 
+for computational linguistics, 2003, pp. 150–157. 
+[26]  Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ‘Gradient-based learning 
+applied to document recognition’, Proceedings of th e IEEE, vol. 86, no. 
+11, pp. 2278–2324, 1998. 
+[27]  S. Hochreiter and J. Schmidhuber, ‘Long short-term memory’, Neural 
+computation, vol. 9, no. 8, pp. 1735–1780, 1997. 
+[28]  K. M. Hermann, Karl Moritz, Tomas Kocisky, Edward G refenstette, 
+Lasse Espeholt, Will Kay, Mustafa Suleyman, and Phi l Blunsom., 
+‘Teaching machines to read and comprehend’, Advance s in neural 
+information processing systems, vol. 28, 2015. 
+[29]  R. Nallapati, B. Zhou, C. Gulcehre, and B. Xiang, ‘ Abstractive text 
+summarization using sequence-to-sequence rnns and b eyond’, arXiv 
+preprint arXiv:1602. 06023, 2016. 
+[30]  A. See, P. J. Liu, and C. D. Manning, ‘Get to the p oint: Summarization 
+with pointer-generator networks’, arXiv preprint ar Xiv:1704. 04368, 
+2017. 
+[31]  J. Pennington, R. Socher, and C. D. Manning, ‘Glove: Global vectors for 
+word representation’, in Proceedings of the 2014 conference on empirical 
+methods in natural language processing (EMNLP), 2014, pp. 1532–1543. 
+[32]  D. P. Kingma and J. Ba, ‘Adam: A method for stochas tic optimization’, 
+arXiv preprint arXiv:1412. 6980, 2014. 
+[33]  J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, ‘Bert: Pre-training of 
+deep bidirectional transformers for language unders tanding’, arXiv 
+preprint arXiv:1810. 04805, 2018. 
+[34]  L. Luo, X. Ao, Y. Song, F. Pan, M. Yang, and Q. He, ‘Reading like HER: 
+Human reading inspired extractive summarization’, in Proceedings of the 
+2019 Conference on Empirical Methods in Natural Language Processing 
+and the 9th International Joint Conference on Natur al Language 
+Processing (EMNLP-IJCNLP), 2019, pp. 3033–3043. 
+[35]  H. Zhao, W. Zhang, M. Huang, S. Feng, and Y. Wu, ‘A Multi-Granularity 
+Heterogeneous Graph for Extractive Text Summarizati on’, Electronics, 
+vol. 12, no. 10, p. 2184, 2023. 
+[36]  C. Lin, Y. Liu, S. An, and D. Yin, ‘Unsupervised Ex tractive 
+Summarization With Heterogeneous Graph Embeddings f or Chinese 
+Documents’, in ICASSP 2023-2023 IEEE International Conference on 
+Acoustics, Speech and Signal Processing (ICASSP), 2023, pp. 1–5. 
+[37]  R. Jia, Y. Cao, H. Tang, F. Fang, C. Cao, and S. Wang, ‘Neural extractive 
+summarization with hierarchical attentive heterogeneous graph network’, 
+in Proceedings of the 2020 Conference on Empirical Methods in Natural 
+Language Processing (EMNLP), 2020, pp. 3622–3631. 
+[38]  X. Wang, Houye Ji, Chuan Shi, Bai Wang, Yanfang Ye,  Peng Cui, and 
+Philip S. Yu., ‘Heterogeneous graph attention netwo rk’, in The world 
+wide web conference, 2019, pp. 2022–2032. 
+[39]  D. Wang, P. Liu, Y. Zheng, X. Qiu, and X. Huang, ‘Heterogeneous graph 
+neural networks for extractive document summarizati on’, arXiv preprint 
+arXiv:2004. 12393, 2020. 
+[40]  H. Zhang, X. Liu, and J. Zhang, ‘Extractive summarization via chatgpt for 
+faithful summary generation’, arXiv preprint arXiv:2304. 04193, 2023. 
+[41]  G. Bao and Y. Zhang, ‘A General Contextualized Rewr iting Framework 
+for Text Summarization’, IEEE/ACM Transactions on A udio, Speech, 
+and Language Processing, 2023. 
+[42]  H. Zhang, X. Liu, and J. Zhang, ‘SummIt: Iterative Text Summarization 
+via ChatGPT’, arXiv preprint arXiv:2305. 14835, 2023.
+ 
+Authorized licensed use limited to: University of Texas at San Antonio. Downloaded on December 11,2026 at 21:45:30 UTC from IEEE Xplore.  Restrictions apply. 
