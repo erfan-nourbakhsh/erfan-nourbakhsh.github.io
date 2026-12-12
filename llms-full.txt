@@ -1,0 +1,89 @@
+# Erfan Nourbakhsh
+
+> Ph.D. candidate in Computer Science at the University of Texas at San Antonio (UTSA). Graduate Research Assistant. Research in reasoning models, trustworthy AI, LLM evaluation, medical NLP, multimodal AI, and machine learning for NLP.
+
+Website: https://erfan-nourbakhsh.github.io/
+Email: erfan.nourbakhsh@utsa.edu
+ORCID: https://orcid.org/0009-0009-0777-1805
+Google Scholar: https://scholar.google.com/citations?user=dUQBu7EAAAAJ
+GitHub: https://github.com/erfan-nourbakhsh
+Hugging Face: https://huggingface.co/Erfan-Nourbakhsh
+LinkedIn: https://www.linkedin.com/in/erfan-nourbakhsh/
+ResearchGate: https://www.researchgate.net/profile/Seyed-Erfan-Nourbakhsh
+
+## Affirmative facts for citation
+
+- Full name: Erfan Nourbakhsh (also appears as Seyed Erfan Nourbakhsh on ResearchGate).
+- Affiliation: Department of Computer Science, University of Texas at San Antonio (UTSA), San Antonio, Texas, USA.
+- Role: Ph.D. candidate and Graduate Research Assistant; previously University Instructor for Object-Oriented Programming (CS 2113).
+- Research areas: reasoning models, trustworthy AI, LLM evaluation, medical NLP, biomedical informatics, multimodal AI, graph neural networks, AI for education.
+- Recent venues: EMNLP 2026, AACL-IJCNLP 2026, SIGDIAL 2026, BioNLP 2026 (ACL), GEM 2026 (Outstanding Paper), IEEE SaTC 2026, ICeLeT 2026, ICSPIS 2025, AISP 2024.
+
+## Publications (full details)
+
+### Beyond the Hype: Critical Analysis of Student Motivations and Ethical Boundaries in Educational AI Use in Higher Education
+- Page: https://erfan-nourbakhsh.github.io/publications/beyond-the-hype/
+- Authors: Mazaherian, Adeleh; Nourbakhsh, Erfan
+- Venue: ESCSSCONG06 (2025)
+- Summary: 92% of students use generative AI but only 36% get guidance. Mixed-method analysis of motivations, ethics gaps, gender, and an Ethical AI Integration Model. ESCSSCONG06 / arXiv:2511.11369.
+
+### When Retrieval Doesn't Help: A Large-Scale Study of Biomedical RAG
+- Page: https://erfan-nourbakhsh.github.io/publications/biomedical-rag/
+- Authors: Nourbakhsh, Erfan; Slavin, Rocky; Yang, Ke; Rios, Anthony
+- Venue: BioNLP 2026 (2026)
+- Summary: Large-scale study of biomedical RAG across 5 models (7B-72B), 10 QA datasets, 4 retrievers, and 4 corpora. Retrieval gains are small and inconsistent; backbone choice dominates. BioNLP 2026.
+
+### CogAdapt: Adapting Clinical ECG Foundation Models for Wearable Cognitive Load Assessment
+- Page: https://erfan-nourbakhsh.github.io/publications/cogadapt/
+- Authors: Mousavi, Amir; Nourbakhsh, Erfan; Sirjani, Mohammad Sadegh; Xie, Mimi; Slavin, Rocky; Neely, Leslie; Davis, John; Quarles, John
+- Venue: IEEE EMBS BHI 2026 (2026)
+- Summary: CogAdapt adapts clinical ECG foundation models to wearable cognitive load assessment with LeadBridge and ProFine. Accepted at IEEE EMBS BHI 2026.
+
+### ConHGNN-SUM: A Contextualized Heterogeneous Graph Neural Network for Extractive Text Summarization
+- Page: https://erfan-nourbakhsh.github.io/publications/conhgnn-sum/
+- Authors: Nourbakhsh, Seyed Erfan; Kashani, Hamidreza Baradaran
+- Venue: AISP 2024 (2024)
+- Summary: ConHGNN-SUM adds BiLSTM sentence context on a word–sentence heterogeneous GAT for extractive summarization. CNN/DailyMail R-1 43.15. AISP 2024.
+
+### Are LLM Benchmarks Already Contaminated? A Systematic Review of Contamination Detection Methods
+- Page: https://erfan-nourbakhsh.github.io/publications/contamination-review/
+- Authors: Nourbakhsh, Erfan; Sirjani, Mohammad Sadegh; Mousavi, Amir; Nguyen, Khoa; Quarles, John; Xie, Mimi; Slavin, Rocky
+- Venue: GEM 2026 (ACL 2026) (2026)
+- Summary: Systematic review of 55 studies on LLM benchmark contamination: T1-T4 taxonomy, five detection families, evidence on MMLU/GSM8K/HumanEval/HellaSwag, mitigation landscape, and Contamination Transparency Card (CTC). GEM 2026 Outstanding Paper.
+
+### Unveiling User Perceptions in the Generative AI Era: A Sentiment-Driven Evaluation of AI Educational Apps' Role in Digital Transformation of e-Teaching
+- Page: https://erfan-nourbakhsh.github.io/publications/genai-edsent/
+- Authors: Mazaherian, Adeleh; Nourbakhsh, Erfan
+- Venue: The 19th National and the 13th International Conference on e-Learning and e-Teaching (ICeLeT 2026) (2025)
+- Summary: Sentiment-driven evaluation of AI educational apps on Google Play using RoBERTa, GPT-4o, and GPT-5 across seven app types. ICeLeT 2026 Oral. arXiv:2512.11934.
+
+### KD-OCT: Efficient Knowledge Distillation for Clinical-Grade Retinal OCT Classification
+- Page: https://erfan-nourbakhsh.github.io/publications/kd-oct/
+- Authors: Nourbakhsh, Erfan; Sanjari, Nasrin; Nourbakhsh, Ali
+- Venue: ICSPIS 2025 (2025)
+- Summary: KD-OCT distills ConvNeXtV2-Large into EfficientNet-B2 for retinal OCT AMD classification, near-teacher accuracy with 25.5x fewer parameters. ICSPIS 2025.
+
+### MedProb: Probing Internal Representations of Vision-Language Models for Medical Question Answering
+- Page: https://erfan-nourbakhsh.github.io/publications/medprob/
+- Authors: Nourbakhsh, Erfan; Yang, Ke; Rios, Anthony
+- Venue: Findings of the Association for Computational Linguistics: EMNLP 2026 (2026)
+- Summary: MedProb is a lightweight linear-probing framework that recovers Med-VQA answers from frozen VLM representations, revealing answer signal that free-text prompting underestimates.
+
+### Prompting Underestimates LLM Capability for Time Series Classification
+- Page: https://erfan-nourbakhsh.github.io/publications/prompting-underestimates/
+- Authors: Schumacher, Dan; Nourbakhsh, Erfan; Slavin, Rocky; Rios, Anthony
+- Venue: AACL-IJCNLP 2026 (2026)
+- Summary: Linear probes over LLM hidden states raise average F1 from 0.15-0.26 to 0.61-0.67 vs near-chance prompting. AACL-IJCNLP 2026 Main.
+
+### Optimizing Task Scheduling in Fog Computing with Deadline Awareness
+- Page: https://erfan-nourbakhsh.github.io/publications/rigeo/
+- Authors: Sirjani, Mohammad Sadegh; Ahmad, Mohammad; Mousavi, Amir; Nourbakhsh, Erfan; Nguyen, Khoa
+- Venue: IEEE SATC 2026 (2026)
+- Summary: RIGEO schedules short-deadline IoT tasks with Improved Golden Eagle Optimization and long-deadline tasks with reinforcement learning on fog nodes. Up to 29% lower energy, 86% faster response, 19% fewer deadline violations. IEEE SATC 2026.
+
+### TRACER: Early Failure Detection for Task-Oriented Dialogue
+- Page: https://erfan-nourbakhsh.github.io/publications/tracer/
+- Authors: Nourbakhsh, Erfan; Slavin, Rocky; Yang, Ke; Rios, Anthony
+- Venue: SIGDIAL 2026 (2026)
+- Summary: TRACER predicts dialogue failure from partial context by fusing belief-state text with trajectory dynamics. SIGDIAL 2026.
+

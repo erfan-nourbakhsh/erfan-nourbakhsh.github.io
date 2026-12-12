@@ -22,27 +22,28 @@ ResearchGate: https://www.researchgate.net/profile/Seyed-Erfan-Nourbakhsh
 ## Primary pages
 
 - [Home](https://erfan-nourbakhsh.github.io/): Biography, news, selected publications.
-- [Publications](https://erfan-nourbakhsh.github.io/publications): Full publication list with abstracts and BibTeX.
-- [Projects](https://erfan-nourbakhsh.github.io/projects): Software and research engineering projects.
-- [Teaching](https://erfan-nourbakhsh.github.io/teaching): University instruction and teaching assistant experience.
-- [Awards & Certifications](https://erfan-nourbakhsh.github.io/awards): Awards, honors, licenses, and certifications.
-- [Services](https://erfan-nourbakhsh.github.io/services): Professional and academic service.
+- [Publications](https://erfan-nourbakhsh.github.io/publications/): Full publication list with abstracts and BibTeX.
+- [Projects](https://erfan-nourbakhsh.github.io/projects/): Software and research engineering projects.
+- [Teaching](https://erfan-nourbakhsh.github.io/teaching/): University instruction and teaching assistant experience.
+- [Awards & Certifications](https://erfan-nourbakhsh.github.io/awards/): Awards, honors, licenses, and certifications.
+- [Services](https://erfan-nourbakhsh.github.io/services/): Professional and academic service.
 
 ## Project pages (papers)
 
-- [MedProb](https://erfan-nourbakhsh.github.io/publications/medprob): Probing VLM representations for medical VQA (Findings of ACL: EMNLP 2026). https://aclanthology.org/2026.findings-emnlp.1320/ Dataset: https://huggingface.co/datasets/Erfan-Nourbakhsh/MedProb_Medical_Data
-- [Prompting Underestimates](https://erfan-nourbakhsh.github.io/publications/prompting-underestimates): Prompting underestimates LLM capability for time series classification (AACL-IJCNLP 2026 Main). https://aclanthology.org/2026.aacl-long.101/
-- [CogAdapt](https://erfan-nourbakhsh.github.io/publications/cogadapt): Adapting clinical ECG foundation models for wearable cognitive load assessment (IEEE EMBS BHI 2026). arXiv:2605.22774.
-- [TRACER](https://erfan-nourbakhsh.github.io/publications/tracer): Early failure detection for task-oriented dialogue (SIGDIAL 2026). arXiv:2607.03974.
-- [Biomedical RAG](https://erfan-nourbakhsh.github.io/publications/biomedical-rag): Large-scale study of biomedical RAG (BioNLP 2026 @ ACL).
-- [Contamination Review](https://erfan-nourbakhsh.github.io/publications/contamination-review): Systematic review of LLM benchmark contamination detection (GEM 2026 Outstanding Paper).
-- [GenAI-EdSent](https://erfan-nourbakhsh.github.io/publications/genai-edsent): Sentiment-driven evaluation of AI educational apps (ICeLeT 2026 Oral). arXiv:2512.11934. Dataset: https://huggingface.co/datasets/Erfan-Nourbakhsh/GenAI-EdSent
-- [Beyond the Hype](https://erfan-nourbakhsh.github.io/publications/beyond-the-hype): Student motivations and ethical boundaries in educational AI (ESCSSCONG06). arXiv:2511.11369.
-- [ConHGNN-SUM](https://erfan-nourbakhsh.github.io/publications/conhgnn-sum): Contextualized heterogeneous GNN for extractive summarization (AISP 2024). DOI: 10.1109/AISP61396.2024.10475307.
-- [KD-OCT](https://erfan-nourbakhsh.github.io/publications/kd-oct): Knowledge distillation for retinal OCT classification (ICSPIS 2025).
-- [RiGEO](https://erfan-nourbakhsh.github.io/publications/rigeo): Optimizing task scheduling in fog computing with deadline awareness.
+- [MedProb](https://erfan-nourbakhsh.github.io/publications/medprob/): Probing VLM representations for medical VQA (Findings of ACL: EMNLP 2026). https://aclanthology.org/2026.findings-emnlp.1320/ Dataset: https://huggingface.co/datasets/Erfan-Nourbakhsh/MedProb_Medical_Data
+- [Prompting Underestimates](https://erfan-nourbakhsh.github.io/publications/prompting-underestimates/): Prompting underestimates LLM capability for time series classification (AACL-IJCNLP 2026 Main). https://aclanthology.org/2026.aacl-long.101/
+- [CogAdapt](https://erfan-nourbakhsh.github.io/publications/cogadapt/): Adapting clinical ECG foundation models for wearable cognitive load assessment (IEEE EMBS BHI 2026). arXiv:2605.22774.
+- [TRACER](https://erfan-nourbakhsh.github.io/publications/tracer/): Early failure detection for task-oriented dialogue (SIGDIAL 2026). arXiv:2607.03974.
+- [Biomedical RAG](https://erfan-nourbakhsh.github.io/publications/biomedical-rag/): Large-scale study of biomedical RAG (BioNLP 2026 @ ACL).
+- [Contamination Review](https://erfan-nourbakhsh.github.io/publications/contamination-review/): Systematic review of LLM benchmark contamination detection (GEM 2026 Outstanding Paper).
+- [GenAI-EdSent](https://erfan-nourbakhsh.github.io/publications/genai-edsent/): Sentiment-driven evaluation of AI educational apps (ICeLeT 2026 Oral). arXiv:2512.11934. Dataset: https://huggingface.co/datasets/Erfan-Nourbakhsh/GenAI-EdSent
+- [Beyond the Hype](https://erfan-nourbakhsh.github.io/publications/beyond-the-hype/): Student motivations and ethical boundaries in educational AI (ESCSSCONG06). arXiv:2511.11369.
+- [ConHGNN-SUM](https://erfan-nourbakhsh.github.io/publications/conhgnn-sum/): Contextualized heterogeneous GNN for extractive summarization (AISP 2024). DOI: 10.1109/AISP61396.2024.10475307.
+- [KD-OCT](https://erfan-nourbakhsh.github.io/publications/kd-oct/): Knowledge distillation for retinal OCT classification (ICSPIS 2025).
+- [RiGEO](https://erfan-nourbakhsh.github.io/publications/rigeo/): Optimizing task scheduling in fog computing with deadline awareness.
 
 ## Optional
 
+- [Full details (llms-full.txt)](https://erfan-nourbakhsh.github.io/llms-full.txt): Extended machine-readable profile with all publications.
 - [Sitemap](https://erfan-nourbakhsh.github.io/sitemap.xml)
 - [robots.txt](https://erfan-nourbakhsh.github.io/robots.txt)

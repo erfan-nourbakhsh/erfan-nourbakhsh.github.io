@@ -1,9 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /grants
-Disallow: /grants/
-Disallow: /pages/
 Disallow: /404.html
+Disallow: /*/_extract/
+Disallow: /serve.py
 
 # Generative / AI crawlers (GEO)
 User-agent: GPTBot
@@ -46,4 +45,3 @@ User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://erfan-nourbakhsh.github.io/sitemap.xml
-Host: https://erfan-nourbakhsh.github.io
