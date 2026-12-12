@@ -1,87 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://erfannourbakhsh.dev/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/cogadapt/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/medprob</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://erfan-nourbakhsh.github.io/publications/prompting-underestimates</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://erfan-nourbakhsh.github.io/publications/cogadapt</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/tracer/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/tracer</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/medprob/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/biomedical-rag</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/prompting-underestimates/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/contamination-review</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/biomedical-rag/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/genai-edsent</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/contamination-review/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/beyond-the-hype</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/publications/kd-oct/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/conhgnn-sum</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://erfan-nourbakhsh.github.io/publications/kd-oct</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/projects/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/publications/rigeo</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/teaching/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/projects</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/awards/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/teaching</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://erfan-nourbakhsh.github.io/awards</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/services/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/services</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://erfannourbakhsh.dev/business/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <loc>https://erfan-nourbakhsh.github.io/business</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://erfan-nourbakhsh.github.io/llms.txt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
