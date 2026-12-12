@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 | Page not found | Erfan Nourbakhsh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7b1e2b">
+<link rel="icon" type="image/png" href="/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1214;
+    --muted: #6b555a;
+    --burgundy: #7b1e2b;
+    --burgundy-deep: #5a1520;
+    --blush: #f6e9eb;
+    --line: rgba(123, 30, 43, 0.18);
+    --paper: #fffaf8;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(123, 30, 43, 0.14), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 100% 100%, rgba(123, 30, 43, 0.08), transparent 50%),
+      linear-gradient(180deg, #fff 0%, var(--paper) 100%);
+    overflow-x: hidden;
+  }
+
+  .noise {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  canvas#field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .stage {
+    width: min(720px, 100%);
+    text-align: center;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--burgundy);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: rise 0.8s var(--ease) 0.05s forwards;
+  }
+  .brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .code-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0 0 1.1rem;
+    opacity: 0;
+    animation: rise 0.9s var(--ease) 0.15s forwards;
+  }
+
+  .digit {
+    font-family: Fraunces, Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-size: clamp(5.5rem, 18vw, 9rem);
+    line-height: 0.9;
+    color: var(--burgundy);
+    min-width: 0.62em;
+    text-shadow: 0 12px 40px rgba(123, 30, 43, 0.18);
+    position: relative;
+  }
+  .digit::after {
+    content: attr(data-ghost);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(123, 30, 43, 0.22);
+    transform: translate(4px, 4px);
+    z-index: -1;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--burgundy-deep);
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    opacity: 0;
+    animation: rise 0.8s var(--ease) 0.28s forwards;
+  }
+  .kicker::before {
+    content: "";
+    width: 1.6rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy));
+  }
+
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+    opacity: 0;
+    animation: rise 0.85s var(--ease) 0.35s forwards;
+  }
+
+  .lede {
+    margin: 0 auto 1.35rem;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    opacity: 0;
+    animation: rise 0.85s var(--ease) 0.42s forwards;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand, .code-row, .kicker, h1, .lede {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <main class="wrap">
+    <div class="stage">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.png" alt="">
+        Erfan Nourbakhsh
+      </a>
+
+      <div class="code-row" aria-hidden="true">
+        <span class="digit" data-target="4" data-ghost="4">0</span>
+        <span class="digit" data-target="0" data-ghost="0">0</span>
+        <span class="digit" data-target="4" data-ghost="4">0</span>
+      </div>
+
+      <p class="kicker">Out of vocabulary</p>
+      <h1>This page is not in the training set</h1>
+      <p class="lede">
+        Nothing matches that path. The route may have moved, the link may be stale, or the model hallucinated a page.
+      </p>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var digits = document.querySelectorAll('.digit');
+
+  if (reduce) {
+    digits.forEach(function (d) { d.textContent = d.getAttribute('data-target'); });
+  } else {
+    digits.forEach(function (d, i) {
+      var target = d.getAttribute('data-target');
+      var steps = 12 + i * 4;
+      var n = 0;
+      var tick = setInterval(function () {
+        d.textContent = String(Math.floor(Math.random() * 10));
+        n += 1;
+        if (n >= steps) {
+          clearInterval(tick);
+          d.textContent = target;
+        }
+      }, 45 + i * 12);
+    });
+  }
+
+  var canvas = document.getElementById('field');
+  if (!canvas || reduce) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var nodes = [];
+  var mouse = { x: -9999, y: -9999 };
+  var raf;
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function seed() {
+    var count = Math.max(28, Math.floor((window.innerWidth * window.innerHeight) / 28000));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: 1.2 + Math.random() * 1.8
+      });
+    }
+  }
+
+  function frame() {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < -20) a.x = w + 20;
+      if (a.x > w + 20) a.x = -20;
+      if (a.y < -20) a.y = h + 20;
+      if (a.y > h + 20) a.y = -20;
+
+      var dx = a.x - mouse.x;
+      var dy = a.y - mouse.y;
+      if (dx * dx + dy * dy < 140 * 140) {
+        a.vx += dx * 0.00015;
+        a.vy += dy * 0.00015;
+      }
+
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j];
+        var ex = a.x - b.x;
+        var ey = a.y - b.y;
+        var dist = Math.sqrt(ex * ex + ey * ey);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(123, 30, 43,' + (0.12 * (1 - dist / 120)) + ')';
+          ctx.lineWidth = 1;
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(123, 30, 43, 0.45)';
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('pointermove', function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  }, { passive: true });
+
+  resize();
+  raf = requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else raf = requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

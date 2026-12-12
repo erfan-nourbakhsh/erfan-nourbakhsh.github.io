@@ -10,3 +10,4 @@ RewriteRule ^pages/(publications|teaching|awards|grants|projects|services)\.html
 RewriteRule ^(publications|teaching|awards|grants|projects|services)\.html$ /$1 [R=301,L]
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
